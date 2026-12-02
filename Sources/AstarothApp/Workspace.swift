@@ -22,6 +22,9 @@ struct SourceSelection: Identifiable {
     var section: WorkspaceSection? = .project
     var selectedDocument: UUID?
     var sourceSelection: SourceSelection?
+    var comparisonTab: ReviewDimension = .overview
+    var selectedFindingID: String?
+    var evidenceDimension = "Todas"
     var busy: String?
     var progress: Double?
     var closing = false
@@ -112,14 +115,14 @@ struct SourceSelection: Identifiable {
                 try Task.checkCancellation(); acquired.append(snapshot); progress = Double(index + 1) / Double(urls.count)
             }
             try Task.checkCancellation()
-            project.documents.append(contentsOf: acquired); project.comparison = nil; project.lastRunAt = nil
+            project.documents.append(contentsOf: acquired); project.comparison = nil; project.lastRunAt = nil; selectedFindingID = nil; evidenceDimension = "Todas"
             selectedDocument = acquired.first?.id; section = .documents; dirty = true
             message = "Adquisición terminada. Originales conservados en solo lectura."
         }
     }
     func remove(_ id: UUID) {
         guard busy == nil else { return }
-        project.documents.removeAll { $0.id == id }; project.comparison = nil; project.lastRunAt = nil
+        project.documents.removeAll { $0.id == id }; project.comparison = nil; project.lastRunAt = nil; selectedFindingID = nil; evidenceDimension = "Todas"
         if selectedDocument == id { selectedDocument = project.documents.first?.id }
         dirty = true; message = "Documento quitado del proyecto."
     }
@@ -129,7 +132,7 @@ struct SourceSelection: Identifiable {
         perform("Comparando representaciones…") { [self] in
             let result = try await ComparisonEngine.compare(left, right, reference: reference, configuration: configuration)
             try Task.checkCancellation()
-            project.comparison = result; project.lastRunAt = Date(); dirty = true; section = .comparison
+            project.comparison = result; project.lastRunAt = Date(); dirty = true; selectedFindingID = nil; comparisonTab = .overview; section = .comparison
             message = "Comparación terminada. Revisa cobertura y fuentes de cada hallazgo."
         }
     }
@@ -160,7 +163,7 @@ struct SourceSelection: Identifiable {
         guard mayReplaceProject() else { return }
         perform("Verificando proyecto…") { [self] in
             let restored = try await ProjectStore.open(url)
-            try Task.checkCancellation(); project = restored; dirty = false
+            try Task.checkCancellation(); project = restored; dirty = false; selectedFindingID = nil; comparisonTab = .overview; evidenceDimension = "Todas"
             selectedDocument = project.documents.first?.id; section = .project; message = "Proyecto reabierto e integridad verificada."
         }
     }
@@ -175,6 +178,18 @@ struct SourceSelection: Identifiable {
             try await ReportExporter.write(snapshot, to: url, format: format)
             message = "Exportación \(format.uppercased()) guardada."
         }
+    }
+    func review(_ dimension: ReviewDimension, finding: Finding? = nil) {
+        comparisonTab = dimension
+        if let finding { selectedFindingID = finding.id }
+        else if project.comparison?.findings.contains(where: { $0.id == selectedFindingID && dimension.includes($0) }) != true {
+            let candidates = project.comparison?.findings.filter(dimension.includes) ?? []
+            selectedFindingID = (dimension == .text ? candidates.first { $0.dimension == "Texto" } : nil)?.id ?? candidates.first?.id
+        }
+        section = .comparison
+    }
+    func showEvidence(_ finding: Finding) {
+        selectedFindingID = finding.id; evidenceDimension = finding.dimension; section = .evidence
     }
     func showSource(_ source: SourceEvidence, at location: Location) {
         let document: DocumentSnapshot? = switch source.side {

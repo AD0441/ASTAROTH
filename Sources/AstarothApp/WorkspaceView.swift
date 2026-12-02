@@ -17,7 +17,7 @@ struct WorkspaceView: View {
             VStack(spacing: 0) {
                 Group {
                     switch workspace.section ?? .project {
-                    case .project: ProjectView(workspace: workspace)
+                    case .project: ProjectDashboard(workspace: workspace)
                     case .documents: DocumentsView(workspace: workspace)
                     case .comparison: ComparisonView(workspace: workspace)
                     case .evidence: EvidenceView(workspace: workspace)
@@ -102,7 +102,7 @@ struct ProjectView: View {
                 }
                 Divider()
                 VStack(alignment: .leading, spacing: 12) {
-                    Label("Referencia común", systemImage: "doc.text.magnifyingglass").font(.headline)
+                    HStack { Label("Referencia común", systemImage: "doc.text.magnifyingglass").font(.headline); HelpButton(topic: .reference) }
                     if let reference = workspace.reference { ProjectDocumentRow(document: reference, workspace: workspace) }
                     else {
                         Text("Opcional. Usa la plantilla, guía o instrumento que compartan los trabajos. El ajuste descuenta solo coincidencias textuales de 3 palabras.")

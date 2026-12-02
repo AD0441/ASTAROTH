@@ -3,7 +3,22 @@ import SwiftUI
 // macOS 14 SwiftUI scenes do not expose an async veto for close/quit.
 // SwiftUI owns the window; this proxy intercepts close and forwards its other delegate messages.
 final class AstarothApplicationDelegate: NSObject, NSApplicationDelegate {
-    weak var workspace: Workspace?
+    weak var workspace: Workspace? { didSet { deliverPendingFiles() } }
+    var presentWorkspace: (() -> Void)?
+    private var pendingFiles: [URL] = []
+    func application(_ application: NSApplication, open urls: [URL]) {
+        pendingFiles.append(contentsOf: urls)
+        deliverPendingFiles()
+    }
+    private func deliverPendingFiles() {
+        guard let workspace, pendingFiles.isEmpty == false else { return }
+        let urls = pendingFiles; pendingFiles.removeAll()
+        presentWorkspace?()
+        if urls.allSatisfy({ $0.pathExtension.lowercased() == "docx" }) {
+            workspace.importDocuments(urls, role: .subject)
+        } else if urls.count == 1, let url = urls.first { workspace.openURL(url) }
+        else { workspace.errorMessage = "Abre un proyecto a la vez, o selecciona hasta dos DOCX." }
+    }
     private var termination: Task<Void, Never>?
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let workspace else { return .terminateNow }

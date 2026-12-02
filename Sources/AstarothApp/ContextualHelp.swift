@@ -1,0 +1,118 @@
+import SwiftUI
+import AstarothAnalysis
+
+enum HelpTopic: String, CaseIterable {
+    case overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
+    var title: String {
+        switch self {
+        case .overview: "¿Qué me muestra este resumen?"
+        case .text: "¿Qué significa la similitud textual?"
+        case .structure: "¿Qué es la estructura de un documento?"
+        case .metadata: "¿Qué son los metadatos?"
+        case .identifiers: "¿Qué son los identificadores internos?"
+        case .resources: "¿Qué compara Recursos?"
+        case .editing: "¿Qué son los rastros de edición?"
+        case .identity: "¿Qué significa que dos archivos sean idénticos?"
+        case .reference: "¿Para qué sirve la referencia común?"
+        case .coverage: "¿Qué significa la cobertura?"
+        case .differences: "¿Qué significa una diferencia de texto?"
+        case .evidence: "¿Cómo reviso una evidencia?"
+        }
+    }
+    var explanation: String {
+        switch self {
+        case .overview: "Reúne lo que la app pudo revisar en los dos documentos. Puedes elegir un análisis y abrir los fragmentos o datos que sustentan cada hallazgo."
+        case .text: "Busca grupos de tres palabras seguidas que aparecen en ambos documentos. El porcentaje compara los grupos compartidos con el conjunto de grupos diferentes encontrados."
+        case .structure: "Es la manera en que se organiza el archivo: párrafos, tablas y algunos estilos indicados en él. Dos textos distintos pueden tener la misma organización."
+        case .metadata: "Son datos que el archivo guarda sobre sí mismo, como un nombre de autor, una fecha o el programa que lo creó. Se muestran tal como quedaron registrados."
+        case .identifiers: "Son pequeñas marcas que Word y otros editores guardan dentro del archivo. A veces se conservan al reutilizar una plantilla o una copia del documento."
+        case .resources: "Compara los datos de las imágenes y otros recursos incorporados que la app puede inspeccionar. Permite ver si un recurso está guardado exactamente igual en ambos archivos."
+        case .editing: "Algunos archivos conservan inserciones, texto eliminado, comentarios o texto marcado como oculto. Aquí puedes revisar los rastros que todavía están guardados."
+        case .identity: "La app calcula una huella a partir de todos los datos del archivo. Si las huellas coinciden, los archivos adquiridos contienen exactamente los mismos datos, aunque sus nombres sean distintos."
+        case .reference: "Es una guía, plantilla o documento base que ambos trabajos podrían compartir. La app muestra cuánto cambia la similitud textual al quitar los grupos de palabras que también están en esa referencia."
+        case .coverage: "Indica qué se pudo revisar y qué quedó sin comprobar. Disponible: se obtuvo el dato. Ausente: se buscó y no se encontró. No soportado: esta versión no lo revisa. No legible o error: no se pudo obtener con seguridad."
+        case .differences: "Se encontró un párrafo que no tiene un equivalente textual exacto en el cuerpo del otro documento, después de aplicar las reglas de comparación."
+        case .evidence: "Es un registro de algo observado en los archivos. Incluye el dato o fragmento, sus documentos de origen y una forma de volver a la fuente para comprobarlo."
+        }
+    }
+    var example: String {
+        switch self {
+        case .overview: "Empieza por Texto; después comprueba si la referencia explica parte de las coincidencias."
+        case .text: "«revisión de documentos» puede coincidir aunque el resto del párrafo sea diferente."
+        case .structure: "Dos trabajos pueden conservar la misma tabla vacía entregada por el docente."
+        case .metadata: "Un nombre de autor puede haberse heredado del equipo o de la plantilla."
+        case .identifiers: "Dos archivos creados desde una misma plantilla pueden conservar algunas marcas iguales."
+        case .resources: "El mismo logotipo institucional puede aparecer legítimamente en muchos trabajos."
+        case .editing: "Una frase tachada mediante control de cambios puede seguir guardada en el archivo."
+        case .identity: "Cambiar solo el nombre del archivo no cambia su huella. Editar su contenido sí puede cambiarla."
+        case .reference: "Si todos recibieron la misma introducción, la referencia ayuda a separar esa parte del resto del texto."
+        case .coverage: "Que no se haya encontrado un autor no significa que alguien lo haya borrado."
+        case .differences: "Cambiar una palabra o escribir una conclusión distinta puede producir un párrafo diferente."
+        case .evidence: "Pulsa «Origen» para abrir la parte del archivo o el fragmento que se ha señalado."
+        }
+    }
+    var limitation: String {
+        switch self {
+        case .overview: "No hay una nota global de culpabilidad. Los hallazgos deben revisarse por separado."
+        case .text: "No detecta por sí solo paráfrasis ni demuestra quién escribió el texto. Cero y «No disponible» son resultados diferentes."
+        case .structure: "Una estructura común no demuestra copia. La app no reproduce el diseño completo de Word."
+        case .metadata: "Un dato declarado no verifica la identidad de una persona ni cuenta toda la historia del documento."
+        case .identifiers: "Compartir una marca no demuestra quién copió a quién ni que haya existido una infracción."
+        case .resources: "No detecta imágenes visualmente parecidas que se hayan recortado, editado o guardado de otra forma."
+        case .editing: "No recupera todas las versiones anteriores ni todos los cambios que ocurrieron."
+        case .identity: "La igualdad del archivo no identifica a su autor ni explica por qué dos personas lo tienen."
+        case .reference: "El ajuste descuenta solo coincidencias de texto. No elimina automáticamente coincidencias de tablas, estilos, imágenes o marcas internas."
+        case .coverage: "Una ausencia o un error de lectura no prueban manipulación. Un análisis parcial tiene límites."
+        case .differences: "No indica qué versión fue primero ni demuestra que ese párrafo sea original o añadido."
+        case .evidence: "Un hallazgo ayuda a investigar; no sustituye la revisión humana ni establece una infracción académica."
+        }
+    }
+    static func dimension(_ dimension: ReviewDimension) -> Self {
+        switch dimension {
+        case .overview: .overview
+        case .text: .text
+        case .structure: .structure
+        case .metadata: .metadata
+        case .identifiers: .identifiers
+        case .resources: .resources
+        case .editing: .editing
+        }
+    }
+    static func finding(_ dimension: String) -> Self {
+        switch dimension {
+        case "Texto": .text
+        case "Diferencias textuales": .differences
+        case "Estructura": .structure
+        case "Metadatos": .metadata
+        case "Identificadores": .identifiers
+        case "Recursos": .resources
+        case "Rastros de edición": .editing
+        case "Identidad binaria": .identity
+        default: .evidence
+        }
+    }
+}
+struct HelpButton: View {
+    let topic: HelpTopic
+    @State private var presented = false
+    var body: some View {
+        Button { presented.toggle() } label: { Label(topic.title, systemImage: "questionmark.circle").labelStyle(.iconOnly) }
+            .buttonStyle(.borderless)
+            .help(topic.title)
+            .accessibilityLabel(topic.title)
+            .popover(isPresented: $presented, arrowEdge: .top) {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .top) {
+                        Text(topic.title).font(.headline)
+                        Spacer()
+                        Button { presented = false } label: { Image(systemName: "xmark") }.buttonStyle(.plain).accessibilityLabel("Cerrar ayuda").keyboardShortcut(.cancelAction)
+                    }
+                    Text(topic.explanation)
+                    Text("Por ejemplo").font(.subheadline).fontWeight(.medium)
+                    Text(topic.example).foregroundStyle(.secondary)
+                    Divider()
+                    Text(topic.limitation).font(.callout)
+                }.padding(20).frame(width: 350).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            }
+    }
+}

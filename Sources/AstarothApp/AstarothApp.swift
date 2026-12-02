@@ -1,4 +1,5 @@
 import SwiftUI
+import AstarothAnalysis
 
 @main struct AstarothApp: App {
     @State private var workspace = Workspace()
@@ -12,8 +13,12 @@ import SwiftUI
                 .preferredColorScheme(appearance == "dark" ? .dark : appearance == "light" ? .light : nil)
                 .frame(minWidth: 940, minHeight: 640)
                 .background(WindowClosingGuard(workspace: workspace).frame(width: 0, height: 0))
-                .onAppear { appDelegate.workspace = workspace; NSApp.activate(ignoringOtherApps: true) }
-                .onOpenURL { workspace.openURL($0) }
+                .onAppear {
+                    let action = openWindow
+                    appDelegate.presentWorkspace = { action(id: "workspace") }
+                    appDelegate.workspace = workspace
+                    NSApp.activate(ignoringOtherApps: true)
+                }
         }
         .defaultSize(width: 1240, height: 820)
         .windowResizability(.contentMinSize)
@@ -38,6 +43,10 @@ import SwiftUI
                 Divider()
                 Button("Exportar JSON…") { workspace.export("json") }.disabled(workspace.project.comparison == nil || workspace.busy != nil)
                 Button("Exportar CSV…") { workspace.export("csv") }.disabled(workspace.project.comparison == nil || workspace.busy != nil)
+                Divider()
+                ForEach(ReviewDimension.allCases) { dimension in
+                    Button("Ver " + dimension.title) { workspace.review(dimension) }.disabled(workspace.project.comparison == nil)
+                }
                 Button("Cancelar operación", action: workspace.cancel).keyboardShortcut(".").disabled(workspace.busy == nil)
             }
         }
@@ -53,7 +62,7 @@ struct PreferencesView: View {
             }
             Text("Los documentos se procesan exclusivamente en este Mac. No se utilizan servicios externos ni IA en el análisis.")
                 .font(.callout).foregroundStyle(.secondary)
-            Text("ASTAROTH 0.1.0 · build 1").font(.caption).foregroundStyle(.secondary)
+            Text("ASTAROTH 0.2.0 · build 2").font(.caption).foregroundStyle(.secondary)
         }.padding(24)
     }
 }
