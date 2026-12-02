@@ -21,8 +21,16 @@ public enum ReportExporter {
     public static func csv(_ project: Project) throws -> Data {
         guard let c = project.comparison else { throw AstarothError.invalid("no hay comparación") }
         let subjects = project.documents.filter { $0.role == .subject }
-        let rows = [["proyecto", "documento_A", "documento_B", "hash_A", "hash_B", "identidad_binaria", "3gramas_comunes", "3gramas_union", "jaccard_bruto", "jaccard_ajustado", "excluidos_A", "excluidos_B", "metodo", "limites"],
-                    [project.name, subjects.first?.name ?? "", subjects.dropFirst().first?.name ?? "", c.leftHash, c.rightHash, String(c.binaryEqual), String(c.raw.shared), String(c.raw.union), c.raw.score.map { String($0) } ?? "no disponible", c.adjusted?.score.map { String($0) } ?? "no disponible", String(c.adjusted?.excludedLeft ?? 0), String(c.adjusted?.excludedRight ?? 0), c.configuration.version, c.limitations.joined(separator: " ")]]
+        let header: [String] = ["proyecto", "documento_A", "documento_B", "hash_A", "hash_B", "identidad_binaria", "3gramas_comunes", "3gramas_union", "jaccard_bruto", "jaccard_ajustado", "excluidos_A", "excluidos_B", "metodo", "limites"]
+        let rawScore = c.raw.score.map { String($0) } ?? "no disponible"
+        let adjustedScore = c.adjusted?.score.map { String($0) } ?? "no disponible"
+        let row: [String] = [
+            project.name, subjects.first?.name ?? "", subjects.dropFirst().first?.name ?? "",
+            c.leftHash, c.rightHash, String(c.binaryEqual), String(c.raw.shared), String(c.raw.union),
+            rawScore, adjustedScore, String(c.adjusted?.excludedLeft ?? 0), String(c.adjusted?.excludedRight ?? 0),
+            c.configuration.version, c.limitations.joined(separator: " ")
+        ]
+        let rows = [header, row]
         return Data((rows.map { $0.map(csvCell).joined(separator: ",") }.joined(separator: "\r\n") + "\r\n").utf8)
     }
     @concurrent public static func write(_ project: Project, to url: URL, format: String) async throws {
