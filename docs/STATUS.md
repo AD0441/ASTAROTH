@@ -1,4 +1,4 @@
-# Estado · 0.2.0 build 2 · 2026-12-02
+# Estado · 0.2.1 build 3 · 2026-12-02
 
 Entrega local preliminar. Fase 0 documentada y MVP DOCX compilable. **No certifica todos los requisitos P0 ni una distribución de producción.**
 
@@ -23,4 +23,7 @@ Dashboard con métricas reales y cobertura; siete pestañas por dimensión; frag
 Las nuevas vistas compilan. Su aceptación visual final está pendiente: la sesión macOS quedó bloqueada durante la captura. No se conservan capturas inválidas de esta versión. Las capturas históricas 0.1.0 no prueban la nueva interfaz.
 
 ## Entrega
-`dist/Astaroth-0.2.0.zip` es el paquete durable. La app fue copiada a `/Applications/Astaroth.app`, con firma estricta verificada y carga del ejemplo confirmada por el título de su ventana. Firma ad hoc, sin notarización. Repositorio público [AD0441/ASTAROTH](https://github.com/AD0441/ASTAROTH), creado por autorización expresa. Publicación preliminar 0.2.0 y CI registradas en la entrega; su resultado remoto se comprueba por separado.
+`dist/Astaroth-0.2.1.zip` es el paquete durable. La app fue copiada a `/Applications/Astaroth.app`, con firma estricta verificada y carga del ejemplo confirmada por el título de su ventana. Firma ad hoc, sin notarización. Repositorio público [AD0441/ASTAROTH](https://github.com/AD0441/ASTAROTH), creado por autorización expresa. Publicación preliminar 0.2.0 y CI registradas en la entrega; su resultado remoto se comprueba por separado.
+
+## Compatibilidad 0.2.1
+La CI inicial con Swift 6.2.4 detectó una expresión CSV demasiado compleja para el compilador. Se dividió en valores tipados, conservando el formato. La versión 0.2.0 compilada localmente con Swift 6.4.2 queda como antecedente; 0.2.1 incorpora esta corrección.
