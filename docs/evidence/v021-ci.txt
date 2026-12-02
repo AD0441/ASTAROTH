@@ -1,0 +1,7 @@
+2026-12-02T20:15:43.2490660Z Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+2026-12-02T20:18:18.4670440Z Build complete! (139.36s)
+2026-12-02T20:18:20.1921430Z ✔ Test run with 37 tests in 6 suites passed after 0.220 seconds.
+2026-12-02T20:21:05.7011160Z Build complete! (162.65s)
+2026-12-02T20:21:06.4843480Z ✔ Test run with 37 tests in 6 suites passed after 0.161 seconds.
+2026-12-02T20:23:33.0480390Z Bundle temporal verificado: /private/tmp/astaroth-stage.myueCg/Astaroth.app
+2026-12-02T20:23:33.0502540Z Paquete local: <CI_WORKSPACE>/dist/Astaroth-0.2.1.zip

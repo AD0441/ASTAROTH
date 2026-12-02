@@ -1,6 +1,8 @@
 # Changelog
 ## 0.2.1 · 2026-12-02 · Compatibilidad
 - Expresión CSV dividida y tipada para compilar con Swift 6.2.4 además de Swift 6.4.2, sin cambiar el formato ni el método.
+- Cierres explícitos en el nombre del proyecto evitan un fallo interno de IRGen de Swift 6.2 al convertir métodos aislados.
+- CI Swift 6.2.4 completa y revisión visual independiente aprobadas dentro del alcance registrado.
 - Se conserva 0.2.0 como entrega preliminar histórica; la descarga recomendada pasa a 0.2.1.
 
 ## 0.2.0 · 2026-12-02 · Preliminar

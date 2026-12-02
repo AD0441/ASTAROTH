@@ -33,6 +33,12 @@ Los botones **«?»** explican cada análisis y tipo de evidencia en palabras se
 
 La referencia descuenta solo grupos de tres palabras del cuerpo actual. Conserva el resultado bruto y el ajustado; no elimina coincidencias de imágenes, estilos o identificadores. No hay una nota global de culpabilidad. [Alcance de la versión](docs/STATUS.md) · [Diseño del análisis visual](docs/UX_ANALYSIS.md).
 
+## Capturas de la aplicación
+
+Capturas reales de 0.2.1 con el ejemplo público sintético. [Dashboard](docs/screenshots/dashboard-light.png) · [Ayuda en palabras sencillas](docs/screenshots/evidence-help-light.png) · [Metadatos](docs/screenshots/metadata-dark.png) · [Recursos](docs/screenshots/resources-dark.png) · [Edición](docs/screenshots/editing-dark.png) · [Origen verificable](docs/screenshots/source-dark.png).
+
+![Ayuda contextual de identificadores en ASTAROTH](docs/screenshots/evidence-help-light.png)
+
 ## Descargar e instalar
 
 1. Descarga el ZIP de la [versión preliminar](https://github.com/AD0441/ASTAROTH/releases/tag/v0.2.1) y descomprímelo.

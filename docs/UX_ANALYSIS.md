@@ -1,7 +1,7 @@
 # Análisis visual y estado de implementación · 2026-12-02
 
 ## Estado y fuente
-Análisis solicitado durante la construcción del MVP. En 0.2.0 se implementaron dashboard, pestañas por dimensión, fragmentos A/B y ayudas contextuales. Las propuestas de matriz y genealogía siguen aplazadas. La validación visual final de la nueva interfaz está registrada como pendiente en VALIDATION.md. Fuente contextual: conversación [Generar revisor documental](chatgpt-conversation://6b0f8785-4374-83ea-96cf-cfb6df901b53), leída el 2026-12-02. Es un antecedente de ideación; el encargo vigente y el código son la autoridad de alcance.
+Análisis solicitado durante la construcción del MVP. En 0.2.0 se implementaron dashboard, pestañas por dimensión, fragmentos A/B y ayudas contextuales. Las propuestas de matriz y genealogía siguen aplazadas. La revisión visual acotada de 0.2.1 y sus límites se registran en VALIDATION.md; dictamen independiente ship dentro del alcance revisado. Fuente contextual: conversación [Generar revisor documental](chatgpt-conversation://6b0f8785-4374-83ea-96cf-cfb6df901b53), leída el 2026-12-02. Es un antecedente de ideación; el encargo vigente y el código son la autoridad de alcance.
 
 La conversación propone dashboard, comparador, matriz, genealogía, filtros y búsqueda. Su ejemplo 87,4/100 y las ponderaciones ilustrativas no constituyen un índice validado. No se adoptan como reglas. RSID se representa como identificador observado, sin equipararlo a sesiones completas o dirección de copia.
 

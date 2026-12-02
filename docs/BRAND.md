@@ -26,6 +26,6 @@ iconutil -c icns Resources/AppIcon.iconset -o Resources/AppIcon.icns
 
 A tamaños de 16/32 se omiten los terminales inferiores y el círculo central, con trazo reforzado de 4,2 unidades; tamaños grandes usan 2,8 unidades. La UI compacta aplica la misma reducción geométrica. No se reescala el PNG grande para obtener los tamaños pequeños.
 
-Baldosa 874×874 en campo 1024, margen 75 y radio 194. Fuente de tinta: navy #111B26, marfil #E8E6D9; símbolo claro #234A60, oscuro marfil. Interfaz: acento adaptativo #234A60/#82B4C4, superficies y avisos del sistema. No AI raster ni recursos remotos.
+Baldosa 874×874 en campo 1024, margen 75 y radio 194. Fuente de tinta: navy #111B26, marfil #E8E6D9; símbolo claro #234A60, oscuro marfil. Interfaz: acento adaptativo #234A60/#82B4C4, superficies y avisos del sistema. El icono no usa raster generado por IA ni recursos remotos.
 
 Inclusión ICNS y CFBundleIconFile se verifican en el bundle. Resolver un icono con NSWorkspace no equivale a observarlo instalado en Finder/Dock. En 0.2.0 se instaló un bundle independiente con firma ad hoc. No hay notarización. Se creó una portada fotográfica promocional 2:1 mediante generación de imagen; su procedencia se registra en docs/assets/promo/photographic-cover.md. El icono de la app sigue siendo vectorial y reproducible.

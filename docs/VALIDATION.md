@@ -34,3 +34,17 @@ Seis pruebas nuevas verifican filtros por dimensión, unión de propiedades sin 
 Bundle Release 0.2.0 build 2 instalado en `/Applications/Astaroth.app` y verificado con `codesign --verify --deep --strict`. El ejemplo sintético se cargó mediante `open -a /Applications/Astaroth.app ...`; CGWindow informó el título «Revisión documental sintética». Se incorporó cola nativa de apertura de archivos antes de que la vista esté disponible. La aceptación de cierre/exportación sigue pendiente.
 
 La sesión estaba bloqueada (`CGSSessionScreenIsLocked=1`) durante la nueva revisión visual. Las capturas negras, vacías o de una sección incorrecta se descartaron. No se certifica la apariencia final, los popovers ni la navegación por teclado de 0.2.0 por haber compilado. La revisión independiente debe registrar este límite.
+
+## Compatibilidad y paquete 0.2.1
+La primera CI en macOS 15.8.2/Swift 6.2.4 encontró una expresión CSV que excedía el presupuesto de comprobación de tipos; se separó en variables tipadas. La salida CSV del ejemplo se regeneró y `cmp` confirmó igualdad byte a byte con 0.2.0. Debug y Release locales vuelven a pasar 37 pruebas / 6 suites (evidence/v021-debug-tests.txt y v021-release-tests.txt).
+
+0.2.1 build 3 fue instalada y comparada con el ZIP reextraído: ejecutables idénticos y firma estricta válida. Las limitaciones visuales y de notarización siguen vigentes. Resultado CI remoto registrado en la evidencia de entrega 0.2.1.
+
+El siguiente intento CI Intel compiló el motor y las pruebas, pero Swift 6.2.4 abortó en IRGen del dashboard al generar una conversión de setter aislado. Se sustituyeron las referencias a workspace.rename por cierres explícitos en ambos campos de nombre, sin cambiar interfaz, aislamiento o persistencia. La compilación Release local volvió a pasar.
+
+## Cierre de entrega 0.2.1
+CI 46961378658 correcta: macOS Intel/Swift 6.2.4, 37 pruebas en seis suites en Debug y Release, empaquetado, firma estricta tras reextraer ZIP y artefacto CI. Código 3cfe76e698b85931dd04a9365021ce1345f62579. El artefacto de CI es Intel; la descarga de release es el paquete Apple Silicon construido localmente, cuyo binario coincide con la instalación.
+
+El usuario desbloqueó macOS. Se conservaron ocho capturas reales correctamente identificadas en `screenshots/`, con el ejemplo público sintético. El revisor visual fresco devolvió `ship`, sin hallazgos materiales en el alcance observado: dashboard claro en tamaño amplio/mínimo, ayuda, diferencias, metadatos, recursos, edición y visor de origen. Estructura e Identificadores solo se inspeccionaron estáticamente. CUA no estuvo disponible; la automatización nativa de menús/AX resultó parcial con varias instancias y hojas abiertas. Se descartó cada captura incorrecta; no constituye una batería completa de UI.
+
+El documentador confirmó continuidad del sistema vigente y DESIGN.md preservado. No se certifican VoiceOver, recorrido integral por teclado, exportación mediante panel, diálogo de cierre/salida ni todos los formatos DOCX. Firma ad hoc; no notarización. Las limitaciones anteriores sobre la sesión bloqueada describen el primer intento, no impiden estas comprobaciones posteriores.
