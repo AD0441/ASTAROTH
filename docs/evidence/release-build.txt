@@ -1,0 +1,30 @@
+warning: 'zipfoundation': /Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Building for production...
+[Using on-disk description]
+[3 / 19]
+[5 / 21] ZIPFoundation
+[9 / 23] AstarothCore
+[15 / 26] AstarothCore
+[17 / 28] ZIPFoundation
+[23 / 33] AstarothParsers
+[25 / 34] AstarothReports
+[27 / 34] AstarothAnalysis
+[29 / 34] AstarothParsers
+[36 / 39] AstarothParsers
+[39 / 42] AstarothStorage
+[47 / 48] Astaroth-product
+[48 / 49] Astaroth-product
+[51 / 53] Astaroth-product
+[52 / 53] Astaroth-product
+Build complete! (24,79 s)
+/private/tmp/astaroth-stage.TTzhcn/Astaroth.app: replacing existing signature
+Bundle temporal verificado: /private/tmp/astaroth-stage.TTzhcn/Astaroth.app
+Paquete local: /Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth-0.1.0.zip

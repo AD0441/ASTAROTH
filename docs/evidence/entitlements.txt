@@ -1,0 +1,8 @@
+Executable=/private/tmp/astaroth-verify.k8QwZQ/Astaroth.app/Contents/MacOS/Astaroth
+[Dict]
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.files.user-selected.read-write
+	[Value]
+		[Bool] true

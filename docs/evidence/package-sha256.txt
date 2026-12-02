@@ -1,0 +1,2 @@
+42bfe8c6c87a2682b1477fc672d2e6fc59e158c7219fa67e50d43a831f4e6587  dist/Astaroth-0.1.0.zip
+74a239a9b46631c8682d9f903a8fc10cad241d3707c7b3ebe36031d90da0896e  /private/tmp/astaroth-verify.k8QwZQ/Astaroth.app/Contents/MacOS/Astaroth

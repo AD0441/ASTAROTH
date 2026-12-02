@@ -1,0 +1,4 @@
+AppIcon
+/private/tmp/astaroth-verify.k8QwZQ/Astaroth.app/Contents/Resources/ASTAROTH_AstarothApp.bundle
+/private/tmp/astaroth-verify.k8QwZQ/Astaroth.app/Contents/Resources/ZIPFoundation_ZIPFoundation.bundle
+Verified strict signature after extracting ZIP; ad hoc, not notarized.

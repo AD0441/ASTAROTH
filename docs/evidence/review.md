@@ -1,0 +1,3 @@
+# Revisión de terminación · 2026-12-02
+Revisor independiente de Impeccable: inspección estática y capturas claras. Confirmó continuidad nativa y 1/3 bruto / 0/2 ajustado. Hallazgos materiales: proteger salida/cierre, centrar origen en tokenStart, mostrar límite de bloques y usar progreso indeterminado cuando no hay fracción.
+Cambios aplicados a los cuatro puntos. SourceContext cuenta con pruebas de rango tardío/Unicode; cierre/salida compilado pero aceptación UI pendiente por controles poco fiables. No se solicitó un segundo bucle de pulido. No es auditoría de seguridad/accesibilidad integral.

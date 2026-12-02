@@ -1,0 +1,27 @@
+{
+  "compressedBytes" : [
+    108212,
+    108240,
+    1163
+  ],
+  "configuration" : "Release, 3 sequential acquisitions+parses+comparison of same synthetic corpus",
+  "deterministicFingerprints" : [
+    "22a30b7608ff5e2e2e49e377b87838799da312858393b170aa63632eebbd99c3",
+    "22a30b7608ff5e2e2e49e377b87838799da312858393b170aa63632eebbd99c3",
+    "22a30b7608ff5e2e2e49e377b87838799da312858393b170aa63632eebbd99c3"
+  ],
+  "elapsedSeconds" : [
+    3.0458518749999999,
+    2.6769395419999999,
+    1.8457299169999999
+  ],
+  "limits" : "One corpus on this Mac. Peak RSS includes runtime and transient parsing; no idle\/battery\/startup claim.",
+  "medianSeconds" : 2.6769395419999999,
+  "os" : "Version 27.3 (Build 26C5047e)",
+  "paragraphsPerSubject" : 5000,
+  "peakResidentBytes" : 56639488,
+  "reproducible" : true,
+  "schema" : 1,
+  "tokensPerSubject" : 50000,
+  "unionTrigrams" : 40003
+}

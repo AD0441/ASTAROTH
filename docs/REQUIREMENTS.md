@@ -14,4 +14,4 @@ Alcance contractual: encargo 2026-12-02; Fase 0 + MVP DOCX. Estado verificable e
 | MVP-10 | Mismos bytes/configuración → resultados deterministas idénticos; tiempos/adquisición separados. |
 | MVP-11 | App bundle, icono y sello propios, claro/oscuro/sistema; recorrido real por comprobar. |
 | MVP-12 | Tests Debug/Release, validación paquete y medición sintética; cobertura y límites honestos. |
-Límites iniciales: 32 MiB por original; 2048 entradas; 16 MiB por entrada, 8 MiB XML; 128 MiB descomprimidos; profundidad XML 64; 200000 nodos; 100000 tokens por documento; 60 s cooperativos por importación; 3 documentos (2 sujetos y 1 referencia). Guardado máximo 160 MiB. Son presupuestos revisables, no umbrales universales.
+Límites iniciales: 32 MiB por original; 2048 entradas; 16 MiB por entrada, 8 MiB XML; 128 MiB descomprimidos; profundidad XML 64; namespace/nombre de elemento 1024 bytes, ruta canónica 16 KiB y suma de rutas 32 MiB por XML; 200000 nodos; 100000 tokens por documento; 60 s cooperativos por importación; 3 documentos (2 sujetos y 1 referencia). Guardado máximo 160 MiB. Son presupuestos revisables, no umbrales universales.

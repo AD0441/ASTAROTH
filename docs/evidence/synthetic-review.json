@@ -1,0 +1,1121 @@
+{
+  "comparison" : {
+    "adjusted" : {
+      "excludedLeft" : 1,
+      "excludedRight" : 1,
+      "left" : 1,
+      "right" : 1,
+      "shared" : 0,
+      "union" : 2
+    },
+    "binaryEqual" : false,
+    "configuration" : {
+      "ngramSize" : 3,
+      "normalization" : "text-1",
+      "version" : "astaroth-1"
+    },
+    "findings" : [
+      {
+        "coverage" : "Primeros 20 párrafos diferentes por lado; sin alineación LCS, dirección temporal o similitud semántica.",
+        "denominator" : 1,
+        "description" : "Párrafo de A sin equivalente textual exacto en el otro documento.",
+        "dimension" : "Diferencias textuales",
+        "id" : "50a4ae031c4453574bd3666d04e936c73a6595a6aa2b2e1072abe553797e27e6",
+        "limitations" : "No significa que el párrafo sea nuevo, original o añadido. Solo registra ausencia de un equivalente normalizado exacto en el cuerpo del otro documento.",
+        "method" : "paragraph-difference-1 · text-1",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+              }
+            ],
+            "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+            "side" : "A",
+            "value" : "uno dos tres cuatro"
+          }
+        ]
+      },
+      {
+        "coverage" : "Primeros 20 párrafos diferentes por lado; sin alineación LCS, dirección temporal o similitud semántica.",
+        "denominator" : 1,
+        "description" : "Párrafo de B sin equivalente textual exacto en el otro documento.",
+        "dimension" : "Diferencias textuales",
+        "id" : "98cad87df7d3f076eafaa7ab409d11638281e39a58c609fd9fb186d2ef9dad79",
+        "limitations" : "No significa que el párrafo sea nuevo, original o añadido. Solo registra ausencia de un equivalente normalizado exacto en el cuerpo del otro documento.",
+        "method" : "paragraph-difference-1 · text-1",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+              }
+            ],
+            "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413",
+            "side" : "B",
+            "value" : "uno dos tres cinco"
+          }
+        ]
+      },
+      {
+        "coverage" : "Secuencia completa soportada: 1 bloques A y 1 B. Ubicación del primer bloque coincidente o diferente.",
+        "denominator" : 1,
+        "description" : "La secuencia de bloques y estilos explícitos coincide.",
+        "dimension" : "Estructura",
+        "id" : "8e0a4cee65dd3997f5dc3324205e8fc202edd43d3af95f4b9ba6efddef869686",
+        "limitations" : "Sin estilos heredados, diseño visual o equivalencia XML completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "structure-1 · igualdad ordenada",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+              }
+            ],
+            "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+            "side" : "A",
+            "value" : "p:"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+              }
+            ],
+            "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413",
+            "side" : "B",
+            "value" : "p:"
+          }
+        ]
+      },
+      {
+        "coverage" : "Hasta 200 identificadores únicos, primeras 8 ubicaciones por lado.",
+        "denominator" : 2,
+        "description" : "rsidR compartido",
+        "dimension" : "Identificadores",
+        "id" : "0f70ba2418d1cf9a0ba29c7b834925a2069e4d0f98f658e71aa2afb0d7538730",
+        "limitations" : "Un RSID o identificador compartido no establece procedencia; puede heredarse de una plantilla. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-id-1",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+              }
+            ],
+            "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+            "side" : "A",
+            "value" : "00112233"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+              }
+            ],
+            "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413",
+            "side" : "B",
+            "value" : "00112233"
+          }
+        ]
+      },
+      {
+        "coverage" : "Hasta 200 identificadores únicos, primeras 8 ubicaciones por lado.",
+        "denominator" : 2,
+        "description" : "paraId compartido",
+        "dimension" : "Identificadores",
+        "id" : "2b7e65a40ee4f35b88c83fc6e4d17278fc6aca3436b9d0bc106976d27a169bb9",
+        "limitations" : "Un RSID o identificador compartido no establece procedencia; puede heredarse de una plantilla. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-id-1",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.microsoft.com\/office\/word\/2010\/wordml|paraId"
+              }
+            ],
+            "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+            "side" : "A",
+            "value" : "ABCDEF01"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.microsoft.com\/office\/word\/2010\/wordml|paraId"
+              }
+            ],
+            "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413",
+            "side" : "B",
+            "value" : "ABCDEF01"
+          }
+        ]
+      },
+      {
+        "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+        "denominator" : 3,
+        "description" : "Valor declarado compartido: {http:\/\/purl.org\/dc\/terms\/}created",
+        "dimension" : "Metadatos",
+        "id" : "aea0fa9cf73ce3f3c56d8429d3fd04213d232ed8c2a5b0688c5ed40330745b33",
+        "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-property-1 · clave y valor original",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "docProps\/core.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/terms\/}created[1]"
+              }
+            ],
+            "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+            "side" : "A",
+            "value" : "2026-01-01T00:00:00Z"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "docProps\/core.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/terms\/}created[1]"
+              }
+            ],
+            "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413",
+            "side" : "B",
+            "value" : "2026-01-01T00:00:00Z"
+          }
+        ]
+      },
+      {
+        "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+        "denominator" : 3,
+        "description" : "Valor declarado compartido: {http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+        "dimension" : "Metadatos",
+        "id" : "d077b18474a1bb38f2e6c1549b6bfcbabc867a4a896497867740ada2bcac0a11",
+        "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-property-1 · clave y valor original",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "docProps\/core.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy[1]"
+              }
+            ],
+            "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+            "side" : "A",
+            "value" : "Editor sintético"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "docProps\/core.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy[1]"
+              }
+            ],
+            "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413",
+            "side" : "B",
+            "value" : "Editor sintético"
+          }
+        ]
+      },
+      {
+        "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+        "denominator" : 3,
+        "description" : "Valor declarado compartido: {http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+        "dimension" : "Metadatos",
+        "id" : "d8ca958e1c25dc2f9ffebc745195b7b8520fcbe9db23beeb8de8565a672972b6",
+        "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-property-1 · clave y valor original",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "docProps\/core.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+              }
+            ],
+            "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+            "side" : "A",
+            "value" : "Autor sintético"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "docProps\/core.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+              }
+            ],
+            "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413",
+            "side" : "B",
+            "value" : "Autor sintético"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 1 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 3,
+        "description" : "3-grama compartido: uno dos tres · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "46c3d1468064b9e3fd1fdd679e09fefa3ce528ec721b9bf2cd78302c1cddca45",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+            "side" : "A",
+            "value" : "uno dos tres"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413",
+            "side" : "B",
+            "value" : "uno dos tres"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "62b164b2fa8d6730c6a8ce133560fdec3ce1bbda720b6f527d593efa06b09bdb",
+            "side" : "Referencia",
+            "value" : "uno dos tres"
+          }
+        ]
+      }
+    ],
+    "leftHash" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8",
+    "limitations" : [
+      "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+      "Sin índice global ni categorías calibradas.",
+      "Si unión=0, similitud no disponible; menos de 3 tokens no generan 3-gramas.",
+      "Referencia descuenta solo conjuntos de 3-gramas, sin descontaminación estructural.",
+      "Las propiedades opcionales ilegibles reducen cobertura; véase inspector."
+    ],
+    "raw" : {
+      "excludedLeft" : 0,
+      "excludedRight" : 0,
+      "left" : 2,
+      "right" : 2,
+      "shared" : 1,
+      "union" : 3
+    },
+    "referenceHash" : "62b164b2fa8d6730c6a8ce133560fdec3ce1bbda720b6f527d593efa06b09bdb",
+    "rightHash" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413"
+  },
+  "errors" : [
+
+  ],
+  "project" : "Revisión sintética DOCX",
+  "runAt" : "2026-12-02T18:28:16Z",
+  "schema" : 1,
+  "sources" : [
+    {
+      "acquiredAt" : "2026-12-02T18:28:16Z",
+      "bytes" : 1167,
+      "fileModifiedAt" : "2026-12-02T18:20:52Z",
+      "id" : "A4D16F56-0049-4D11-B816-18DCA63F6133",
+      "name" : "a.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "paraId",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.microsoft.com\/office\/word\/2010\/wordml|paraId"
+            },
+            "value" : "ABCDEF01"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "original" : "2026-01-01T00:00:00Z",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/terms\/}created[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "original" : "Editor sintético",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "uno dos tres cuatro"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "4190e9cab86cf65e61c4da644c686b5bf3eaf72a3e420f852a5bf2caa801adc8"
+    },
+    {
+      "acquiredAt" : "2026-12-02T18:28:16Z",
+      "bytes" : 1167,
+      "fileModifiedAt" : "2026-12-02T18:20:52Z",
+      "id" : "DC01EFCD-C38E-488E-8ED5-FB00E05067DB",
+      "name" : "b.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "paraId",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.microsoft.com\/office\/word\/2010\/wordml|paraId"
+            },
+            "value" : "ABCDEF01"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "original" : "2026-01-01T00:00:00Z",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/terms\/}created[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "original" : "Editor sintético",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "uno dos tres cinco"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "25c8bc6bac0d28a07260bf71ca80fe423b142fbccd12c858befc4377d7b0d413"
+    },
+    {
+      "acquiredAt" : "2026-12-02T18:28:16Z",
+      "bytes" : 1163,
+      "fileModifiedAt" : "2026-12-02T18:20:52Z",
+      "id" : "094FBF61-3B20-4D4A-BC75-2CB737EC42ED",
+      "name" : "reference.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "paraId",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.microsoft.com\/office\/word\/2010\/wordml|paraId"
+            },
+            "value" : "ABCDEF01"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "original" : "2026-01-01T00:00:00Z",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/terms\/}created[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "original" : "Editor sintético",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "uno dos tres"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          }
+        ]
+      },
+      "role" : "reference",
+      "sha256" : "62b164b2fa8d6730c6a8ce133560fdec3ce1bbda720b6f527d593efa06b09bdb"
+    }
+  ]
+}
