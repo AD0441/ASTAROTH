@@ -1,0 +1,146 @@
+warning: 'zipfoundation': <PROJECT>/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 358]
+[Planning deferred tasks]
+[5 / 39] AstarothStorage
+[12 / 48]
+[14 / 50] ZIPFoundation
+[18 / 45] AstarothCore
+[24 / 50] AstarothReports
+[30 / 54] AstarothAnalysis
+[35 / 55] AstarothStorage
+[40 / 46] AstarothBench-product
+[42 / 48] AstarothBench-product
+[47 / 57] Astaroth-product
+[50 / 57] AstarothBench-product
+[51 / 57] Astaroth-product
+[54 / 57]
+[56 / 60] Astaroth-product
+[58 / 60] Astaroth-product
+Build complete! (5,20 s)
+Test Suite 'All tests' started at 2026-12-02 16:37:56.824.
+Test Suite 'All tests' passed at 2026-12-02 16:37:56.826.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ProjectStoreTests started.
+◇ Suite DOCXParserTests started.
+◇ Suite SourceContextTests started.
+◇ Suite ComparisonTests started.
+◇ Suite ReportTests started.
+◇ Suite ReviewProjectionTests started.
+◇ Test roundTripVerifiesBytesAndResults() started.
+◇ Test cancelledSaveKeepsPreviousFile() started.
+◇ Test rejectsFutureSchema() started.
+◇ Test rejectsTamperedResults() started.
+◇ Test rejectsTamperedBytes() started.
+◇ Test oversizedNamespaceCannotAmplifyProvenanceMemory() started.
+◇ Test rejectsLimits(_:) started.
+◇ Test cancellationStopsBeforeParsing() started.
+◇ Test resolvesMainPartByRelationship() started.
+◇ Test identifierOccurrencesAreGroupedByKindAndOriginalValue() started.
+◇ Test revisionsAndHiddenTextAreSeparate() started.
+◇ Test exportsExactlyTheDisplayedMetricsAndFindings() started.
+◇ Test detectsMutationDuringAcquisition() started.
+◇ Test segmentLookupPrefersExactParagraphOverNestedInsertion() started.
+◇ Test dimensionsUseExistingEvidenceWithoutChangingMetrics() started.
+◇ Test metadataUnionRetainsMissingAndOriginalValues() started.
+◇ Test resourcesUseExactHashWithoutInferringVisualEquivalence() started.
+◇ Test neutralizesCSVFormulas(_:) started.
+◇ Test optionalMissingAndDamagedHaveDistinctStates() started.
+◇ Test namespacePrefixDoesNotChangeMeaning() started.
+◇ Test unreadableIsNotMisreportedAsAbsent() started.
+◇ Test escapesCSV() started.
+◇ Test rejectsUnsafeOrDamaged(_:) started.
+◇ Test currentTextAndOriginalHash() started.
+◇ Test knownJaccardAndReferenceExclusion() started.
+◇ Test originalRemainsIntact() started.
+◇ Test exactResourcesAndIdentifiersHaveSources() started.
+◇ Test customLimitsAreEnforced() started.
+◇ Test independentDocumentsHaveZeroSharedTrigrams() started.
+◇ Test removingWholeReferenceCannotBecomePerfectMatch() started.
+◇ Test opensSelectedRangeBeyondInitialPreview() started.
+◇ Test originalPunctuationAndDecomposedUnicodeArePreserved() started.
+◇ Test binaryAndTextIdentityAreDifferent() started.
+◇ Test deterministicResultsExcludeAcquisitionIdentifiers() started.
+◇ Test case passing 1 argument name → "deep" to rejectsLimits(_:) started.
+◇ Test textDifferencesAreLocatable() started.
+◇ Test unicodeNormalizationIsCanonical() started.
+◇ Test case passing 1 argument name → "bomb" to rejectsLimits(_:) started.
+◇ Test emptyUnionIsUnavailable(_:) started.
+◇ Test case passing 1 argument value → "=1+1" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "+SUM(A1)" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "-2+3" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "@formula" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "  =1" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "	text" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "
+text" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "
+text" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument name → "traversal" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "absolute" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "symlink" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "duplicate" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "encrypted" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "xxe" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "xxe-utf16" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "malformed" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "crc" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "truncated" to rejectsUnsafeOrDamaged(_:) started.
+✔ Test oversizedNamespaceCannotAmplifyProvenanceMemory() passed after 0.037 seconds.
+✔ Test rejectsLimits(_:) with 2 test cases passed after 0.038 seconds.
+◇ Test case passing 1 argument name → "empty" to emptyUnionIsUnavailable(_:) started.
+◇ Test case passing 1 argument name → "short" to emptyUnionIsUnavailable(_:) started.
+✔ Test resolvesMainPartByRelationship() passed after 0.038 seconds.
+✔ Test identifierOccurrencesAreGroupedByKindAndOriginalValue() passed after 0.038 seconds.
+✔ Test detectsMutationDuringAcquisition() passed after 0.038 seconds.
+✔ Test segmentLookupPrefersExactParagraphOverNestedInsertion() passed after 0.038 seconds.
+✔ Test revisionsAndHiddenTextAreSeparate() passed after 0.038 seconds.
+✔ Test metadataUnionRetainsMissingAndOriginalValues() passed after 0.038 seconds.
+✔ Test neutralizesCSVFormulas(_:) with 8 test cases passed after 0.038 seconds.
+✔ Test rejectsFutureSchema() passed after 0.040 seconds.
+✔ Test rejectsTamperedBytes() passed after 0.039 seconds.
+✔ Test exportsExactlyTheDisplayedMetricsAndFindings() passed after 0.039 seconds.
+✔ Test escapesCSV() passed after 0.039 seconds.
+✔ Test namespacePrefixDoesNotChangeMeaning() passed after 0.039 seconds.
+✔ Test currentTextAndOriginalHash() passed after 0.039 seconds.
+✔ Test resourcesUseExactHashWithoutInferringVisualEquivalence() passed after 0.039 seconds.
+✔ Test dimensionsUseExistingEvidenceWithoutChangingMetrics() passed after 0.039 seconds.
+✔ Test unreadableIsNotMisreportedAsAbsent() passed after 0.040 seconds.
+✔ Test originalRemainsIntact() passed after 0.040 seconds.
+✔ Test rejectsUnsafeOrDamaged(_:) with 10 test cases passed after 0.040 seconds.
+✔ Test customLimitsAreEnforced() passed after 0.040 seconds.
+✔ Test optionalMissingAndDamagedHaveDistinctStates() passed after 0.040 seconds.
+✔ Test roundTripVerifiesBytesAndResults() passed after 0.040 seconds.
+✔ Test removingWholeReferenceCannotBecomePerfectMatch() passed after 0.040 seconds.
+✔ Test knownJaccardAndReferenceExclusion() passed after 0.040 seconds.
+✔ Test rejectsTamperedResults() passed after 0.040 seconds.
+✔ Test independentDocumentsHaveZeroSharedTrigrams() passed after 0.040 seconds.
+✔ Test originalPunctuationAndDecomposedUnicodeArePreserved() passed after 0.040 seconds.
+✔ Test exactResourcesAndIdentifiersHaveSources() passed after 0.040 seconds.
+✔ Test cancellationStopsBeforeParsing() passed after 0.042 seconds.
+✔ Suite ReviewProjectionTests passed after 0.042 seconds.
+✔ Suite ReportTests passed after 0.042 seconds.
+✔ Suite DOCXParserTests passed after 0.042 seconds.
+✔ Test binaryAndTextIdentityAreDifferent() passed after 0.042 seconds.
+✔ Test cancelledSaveKeepsPreviousFile() passed after 0.042 seconds.
+✔ Suite ProjectStoreTests passed after 0.043 seconds.
+✔ Test emptyUnionIsUnavailable(_:) with 2 test cases passed after 0.036 seconds.
+✔ Test deterministicResultsExcludeAcquisitionIdentifiers() passed after 0.043 seconds.
+✔ Test textDifferencesAreLocatable() passed after 0.043 seconds.
+✔ Test unicodeNormalizationIsCanonical() passed after 0.039 seconds.
+✔ Suite ComparisonTests passed after 0.044 seconds.
+✔ Test opensSelectedRangeBeyondInitialPreview() passed after 0.044 seconds.
+✔ Suite SourceContextTests passed after 0.045 seconds.
+✔ Test run with 37 tests in 6 suites passed after 0.045 seconds.

@@ -28,4 +28,4 @@ A tamaños de 16/32 se omiten los terminales inferiores y el círculo central, c
 
 Baldosa 874×874 en campo 1024, margen 75 y radio 194. Fuente de tinta: navy #111B26, marfil #E8E6D9; símbolo claro #234A60, oscuro marfil. Interfaz: acento adaptativo #234A60/#82B4C4, superficies y avisos del sistema. No AI raster ni recursos remotos.
 
-Inclusión ICNS y CFBundleIconFile se verifican en el bundle. Resolver un icono con NSWorkspace no equivale a observarlo instalado en Finder/Dock. No hay instalación de distribución ni notarización. Portadas gráfica 2:1 y fotográfica quedan propuestas para después del MVP; no se han creado.
+Inclusión ICNS y CFBundleIconFile se verifican en el bundle. Resolver un icono con NSWorkspace no equivale a observarlo instalado en Finder/Dock. En 0.2.0 se instaló un bundle independiente con firma ad hoc. No hay notarización. Se creó una portada fotográfica promocional 2:1 mediante generación de imagen; su procedencia se registra en docs/assets/promo/photographic-cover.md. El icono de la app sigue siendo vectorial y reproducible.

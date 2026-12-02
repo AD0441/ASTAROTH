@@ -1,4 +1,13 @@
 # Changelog
+## 0.2.0 · 2026-12-02 · Preliminar
+- Dashboard con similitud bruta/ajustada, referencia y cobertura por dimensión.
+- Pestañas Resumen, Texto, Estructura, Metadatos, Identificadores, Recursos y Edición.
+- Fragmentos A/B con contexto y acceso a la fuente; tablas de propiedades, marcas y recursos exactos.
+- Botones «?» con explicaciones sencillas, ejemplos y límites en análisis e inspector/evidencias.
+- Cola nativa de apertura de archivos, instalador que conserva un respaldo y ejemplo público sintético.
+- 37 pruebas en 6 suites Debug/Release; CI y presentación de la familia.
+- Firma ad hoc. Revisión visual final limitada por sesión macOS bloqueada; no notarización.
+
 ## 0.1.0 · 2026-12-02 · Preliminar local
 - Adquisición DOCX de solo lectura, hashes y límites de contenedor/XML.
 - Inspección con procedencia de texto/revisiones/oculto explícito, propiedades, identificadores, bloques y recursos soportados.

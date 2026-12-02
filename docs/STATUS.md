@@ -1,4 +1,4 @@
-# Estado · 0.1.0 build 1 · 2026-12-02
+# Estado · 0.2.0 build 2 · 2026-12-02
 
 Entrega local preliminar. Fase 0 documentada y MVP DOCX compilable. **No certifica todos los requisitos P0 ni una distribución de producción.**
 
@@ -14,11 +14,13 @@ Entrega local preliminar. Fase 0 documentada y MVP DOCX compilable. **No certifi
 | MVP-08 | Motor verificado; cierre UI pendiente de aceptación | Escritura atómica, reapertura con validación de bytes/modelo/resultados y cancelación probadas. Protección de cierre/salida implementada con puente estrecho AppKit; diálogo automatizado no quedó confirmado. |
 | MVP-09 | Verificado en integración | JSON/CSV coherentes; prefijos clásicos de fórmula y comillas probados. Exportación desde NSSavePanel no comprobada de punta a punta. |
 | MVP-10 | Verificado bajo este entorno | Pruebas de resultados sin IDs/fechas de adquisición y 3 ejecuciones Release con huella determinista idéntica. No garantía universal entre versiones de Unicode/OS. |
-| MVP-11 | Parcialmente verificado | ZIP extraído con firma estricta, icono ICNS y recursos; arranque, carga de proyecto por Finder, comparación desde menú, vistas claro/oscuro y tamaño mínimo capturadas. No instalación Finder/Dock observada ni recorrido completo de paneles. |
-| MVP-12 | Verificado dentro del alcance registrado | 31 pruebas en 5 suites Debug y Release; logs, benchmark, paquete, límites y decisiones conservados. Sin publicación remota. |
+| MVP-11 | Parcialmente verificado | ZIP extraído con firma estricta, icono ICNS y recursos; arranque, carga de proyecto por Finder, comparación desde menú, vistas claro/oscuro y tamaño mínimo capturadas. Instalación y firma verificadas en 0.2.0; recorrido completo de paneles pendiente. |
+| MVP-12 | Verificado dentro del alcance registrado | 37 pruebas en 6 suites Debug y Release; logs, benchmark, paquete, límites y decisiones conservados. Modelo de presentación cubierto por seis pruebas adicionales. |
 
-## Solicitud visual adicional
-Análisis completado en UX_ANALYSIS.md a partir de la conversación referida y el código actual. Dashboard, pestañas por dimensión y comparación en dos columnas son propuestas; **no se presentan como implementados**. Matriz, mapas de calor por segmentos y genealogía requieren motores posteriores.
+## Mejoras visuales 0.2.0
+Dashboard con métricas reales y cobertura; siete pestañas por dimensión; fragmentos A/B y origen; ayudas «?» con explicaciones sencillas, ejemplos y límites. El modelo de presentación no modifica el motor ni vuelve a analizar los documentos al navegar.
+
+Las nuevas vistas compilan. Su aceptación visual final está pendiente: la sesión macOS quedó bloqueada durante la captura. No se conservan capturas inválidas de esta versión. Las capturas históricas 0.1.0 no prueban la nueva interfaz.
 
 ## Entrega
-`dist/Astaroth-0.1.0.zip` es el paquete durable. `dist/Astaroth.app` es un enlace de desarrollo a un bundle temporal firmado fuera de iCloud. No se instaló sobre ninguna aplicación existente. No se creó repositorio remoto ni se hizo push.
+`dist/Astaroth-0.2.0.zip` es el paquete durable. La app fue copiada a `/Applications/Astaroth.app`, con firma estricta verificada y carga del ejemplo confirmada por el título de su ventana. Firma ad hoc, sin notarización. Repositorio público [AD0441/ASTAROTH](https://github.com/AD0441/ASTAROTH), creado por autorización expresa. Publicación preliminar 0.2.0 y CI registradas en la entrega; su resultado remoto se comprueba por separado.

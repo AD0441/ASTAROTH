@@ -1,7 +1,7 @@
 # Pruebas · 2026-12-02
 
 Comandos: `./script/test.sh` y `./script/test.sh -c release`.
-Resultado final: **31 pruebas en 5 suites, sin fallos**, en ambas configuraciones. Swift Testing 2403, Swift 6.4.2. Los casos parametrizados se informan dentro de esas pruebas; no confundir con 31 documentos o cobertura universal.
+Resultado final: **37 pruebas en 6 suites, sin fallos**, en ambas configuraciones. Swift Testing 2403, Swift 6.4.2. Los casos parametrizados se informan dentro de esas pruebas; no confundir con 37 documentos o cobertura universal.
 
 - Parsers: texto/propiedades, prefijos XML equivalentes, main part reubicado, revisiones/oculto/tablas/comentarios/encabezado/pie, recursos y estados opcionales.
 - Seguridad: traversal/absoluto/enlaces/duplicados/cifrado, CRC/truncamiento, DTD UTF-8/UTF-16, profundidad, expansión, límites de XML/entradas y namespaces grandes.
@@ -15,4 +15,6 @@ Corpus: 27 DOCX sintéticos generados por script/make_fixtures.py. Fechas ZIP co
 
 Logs completos: evidence/debug-tests.txt y evidence/release-tests.txt. Hubo un primer fallo en la simulación de mutación: el fixture se extendía repetidamente y alcanzaba el timeout; se corrigió para una mutación única y la prueba final verifica changedSource. Un error de aislamiento del proxy ObjC se corrigió manteniéndolo no-Sendable y propiedad de su NSView principal, con precondición en el límite AppKit.
 
-Las pruebas no calibran plagio, falsos positivos/negativos ni rendimiento sobre todo corpus. No XCTest UI automatizado completo; control visual CUA bloqueado por enlace simbólico del workspace. Comprobaciones UI acotadas con menús y capturas de ventana mediante herramientas nativas.
+Las pruebas no calibran plagio, falsos positivos/negativos ni rendimiento sobre todo corpus. Modelo de presentación: seis pruebas específicas de agrupación, estados, filtros y ubicación de segmentos.
+
+No XCTest UI automatizado completo; control visual CUA bloqueado por enlace simbólico del workspace. Comprobaciones UI acotadas con menús y capturas de ventana mediante herramientas nativas.

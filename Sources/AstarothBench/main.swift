@@ -8,6 +8,21 @@ import AstarothReports
 
 @main enum AstarothBenchmark {
     static func main() async throws {
+        if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--example" {
+            let folder = URL(fileURLWithPath: CommandLine.arguments[2])
+            var project = Project(name: "Revisión documental sintética")
+            for (name, role) in [("a", DocumentRole.subject), ("b", .subject), ("reference", .reference)] {
+                project.documents.append(try await DocumentImporter.acquire(folder.appendingPathComponent(name + ".docx"), role: role))
+            }
+            project.comparison = try await ComparisonEngine.compare(project.documents[0], project.documents[1], reference: project.documents[2])
+            project.lastRunAt = Date()
+            let destination = URL(fileURLWithPath: CommandLine.arguments[3])
+            try await ProjectStore.save(project, to: destination)
+            _ = try await ProjectStore.open(destination)
+            try await ReportExporter.write(project, to: destination.deletingPathExtension().appendingPathExtension("json"), format: "json")
+            try await ReportExporter.write(project, to: destination.deletingPathExtension().appendingPathExtension("csv"), format: "csv")
+            return
+        }
         guard [2, 3].contains(CommandLine.arguments.count) else { throw AstarothError.invalid("indica la carpeta del corpus sintético") }
         let folder = URL(fileURLWithPath: CommandLine.arguments[1])
         var times: [Double] = [], fingerprints: [String] = [], sizes: [Int] = []

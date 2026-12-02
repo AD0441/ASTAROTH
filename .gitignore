@@ -3,3 +3,4 @@ dist/
 .DS_Store
 *.astaroth
 .swiftpm/
+!docs/examples/Revision-documental.astaroth
