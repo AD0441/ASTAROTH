@@ -144,7 +144,8 @@ public enum DOCXParser {
                 if case .invalid(let reason) = error, reason.contains("entidad") || reason.contains("DTD") { throw error }
                 coverage.append(Property(item.kind, nil, .error, Location(item.path, "/"))); issues.append("XML opcional no legible: \(item.kind)."); continue
             }
-            coverage.append(Property(item.kind, "Inspeccionado", .available, Location(item.path, root.path)))
+            let scope = ["styles", "numbering"].contains(item.kind) ? "Parcial: atributos de style/abstractNum/num; sin resolución de estilos o listas" : "Texto y atributos expresamente soportados; véase metodología"
+            coverage.append(Property(item.kind, scope, .available, Location(item.path, root.path)))
             if ["main", "header", "footer", "comments", "settings"].contains(item.kind) { try inspectWord(root, item.path, item.kind) }
             if item.kind.hasSuffix("properties") {
                 root.walk { node in

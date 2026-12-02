@@ -55,16 +55,26 @@ while True:
 (R/'encrypted.docx').write_bytes(raw)
 out=io.BytesIO()
 with ZipFile(out,'w') as z:
- for key,val in package().items():z.writestr(key,val)
+ for key,val in package().items():z.writestr(ZipInfo(key, (2026,1,1,0,0,0)),val)
  info=ZipInfo('word/link');info.create_system=3;info.external_attr=0o120777<<16;z.writestr(info,'/private/tmp/astaroth-xxe-sentinel')
 (R/'symlink.docx').write_bytes(out.getvalue())
 out=io.BytesIO()
 with warnings.catch_warnings():
  warnings.simplefilter('ignore')
  with ZipFile(out,'w') as z:
-  for key,val in package().items():z.writestr(key,val)
-  z.writestr('word/document.xml',package()['word/document.xml'])
+  for key,val in package().items():z.writestr(ZipInfo(key, (2026,1,1,0,0,0)),val)
+  z.writestr(ZipInfo('word/document.xml', (2026,1,1,0,0,0)),package()['word/document.xml'])
 (R/'duplicate.docx').write_bytes(out.getvalue())
 (R/'truncated.docx').write_bytes(b'PK\x03\x04broken')
 (R/'README.md').write_text('Corpus sintético generado por script/make_fixtures.py. Fechas ZIP constantes. Sin documentos reales. A/B: dos 3-gramas cada uno, 1 compartido y unión 3; referencia excluye ese 3-grama y produce 0/2. Rich contiene revisión, texto oculto explícito, tabla, comentario, encabezado, pie, estilos, numeración, RSID y recurso artificial. Casos hostiles nunca se extraen ni ejecutan.\n')
+
+# Larger synthetic workload: 5000 paragraphs, 50000 tokens, mostly unique 3-grams.
+parts=package()
+paragraphs=[' '.join(['revisión', 'sintética']+[f'{word}{i}' for word in ['párrafo','dato','resultado','muestra','contexto','evidencia','fuente','registro']]) for i in range(5000)]
+def large_xml(lines):
+ return f'<w:document xmlns:w="{W}"><w:body>'+''.join(f'<w:p><w:r><w:t>{escape(line)}</w:t></w:r></w:p>' for line in lines)+'</w:body></w:document>'
+parts['word/document.xml']=large_xml(paragraphs);save('large-a',parts)
+paragraphs[2500]=paragraphs[2500].replace('resultado2500','alternativa2500')
+parts['word/document.xml']=large_xml(paragraphs);save('large-b',parts)
+
 print(len(list(R.glob('*.docx'))),'fixtures sintéticos')

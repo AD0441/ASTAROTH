@@ -4,6 +4,10 @@ import AstarothCore
 @testable import AstarothParsers
 
 struct DOCXParserTests {
+    @Test func oversizedNamespaceCannotAmplifyProvenanceMemory() throws {
+        let xml = Data(("<root xmlns=\"" + String(repeating: "x", count: 2048) + "\"/>").utf8)
+        #expect(throws: AstarothError.limit("nombre XML")) { try SafeXML.parse(xml, limits: Limits(), deadline: .now.advanced(by: .seconds(2))) }
+    }
     @Test func currentTextAndOriginalHash() throws {
         let doc = try snapshot("a")
         #expect(doc.parsed.segments.filter { $0.kind == .current }.map(\.text) == ["uno dos tres cuatro"])

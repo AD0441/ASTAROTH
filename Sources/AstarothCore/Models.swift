@@ -136,7 +136,7 @@ public struct Finding: Codable, Equatable, Identifiable, Sendable {
     public var numerator: Int
     public var denominator: Int
     public var coverage: String
-    public var rule = "Coincidencia factual; sin prioridad o probabilidad asignada."
+    public var rule = "Observación factual; sin prioridad o probabilidad asignada."
     public var limitations: String
     public init(dimension: String, description: String, sources: [SourceEvidence], method: String, numerator: Int, denominator: Int, coverage: String, limitations: String) {
         self.dimension = dimension; self.description = description; self.sources = sources; self.method = method

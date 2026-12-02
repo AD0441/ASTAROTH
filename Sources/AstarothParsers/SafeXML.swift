@@ -27,6 +27,7 @@ final class SafeXML: NSObject, XMLParserDelegate {
     private var counters: [[String: Int]] = [[:]]
     private var namespaces: [String: [String]] = [:]
     private var count = 0
+    private var pathBytes = 0
     private var failure: AstarothError?
     private let limits: Limits
     private let deadline: ContinuousClock.Instant
@@ -60,10 +61,13 @@ final class SafeXML: NSObject, XMLParserDelegate {
             failure = .limit("profundidad, nodos o tiempo XML"); parser.abortParsing(); return
         }
         let uri = namespaceURI ?? ""
+        guard uri.utf8.count <= 1024, elementName.utf8.count <= 1024 else { failure = .limit("nombre XML"); parser.abortParsing(); return }
         let key = "{" + uri + "}" + elementName
         let index = counters[counters.count - 1][key, default: 0] + 1
         counters[counters.count - 1][key] = index
         let path = (stack.last?.path ?? "") + "/" + key + "[\(index)]"
+        pathBytes += path.utf8.count
+        guard path.utf8.count <= 16384, pathBytes <= 32 * 1024 * 1024 else { failure = .limit("rutas de procedencia XML"); parser.abortParsing(); return }
         var attributes: [String: String] = [:]
         for (key, value) in attributeDict {
             let split = key.split(separator: ":", maxSplits: 1).map(String.init)
