@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 20
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
@@ -29,6 +29,6 @@ jobs:
           codesign --verify --deep --strict "$VERIFY_DIR/Astaroth.app"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: astaroth-ci-macos
+          name: astaroth-ci-macos-intel
           path: dist/Astaroth-0.2.1.zip
           retention-days: 7
