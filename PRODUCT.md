@@ -1,0 +1,20 @@
+# ASTAROTH
+<!-- impeccable:product-schema 1 -->
+## Platform
+macos
+## Stack
+Swift 6, SwiftUI, macOS 14+, CryptoKit, Foundation/XMLParser. SwiftPM reproducible.
+## Users
+Docentes y revisores que examinan coincidencias y procedencia de trabajos académicos.
+## Product Purpose
+Crear proyecto → incorporar dos DOCX y referencia opcional → inspeccionar → comparar → revisar evidencias → exportar.
+## Capabilities and Constraints
+Encargo confirmado: Fase 0 y MVP DOCX. Procesamiento local offline, determinista, sin LLM, telemetría, cuentas ni red. Copias adquiridas y hash; originales intactos. XLSX, PDF, genealogía y análisis masivo aplazados.
+## Brand Commitments
+Familia METATRON/NABERIUS/PAIMON/VAPULA/RAZIEL. Superficies nativas semánticas, acento petróleo adaptativo, sello propio geométrico, sistema tipográfico. Autoría: Creado por Sebastián Pastén F. Apoyo voluntario Ko-fi C0C51WQ1T0.
+## Evidence on Hand
+Encargo del 2026-12-02. Guías locales de familia consultadas solo en lectura. Fixtures sintéticos por crear. Ninguna calibración académica ni certificación legal.
+## Product Principles
+Integridad de fuentes; hechos revisables; cobertura explícita; límites interpretativos; eficiencia medida en M1 8 GB.
+## Accessibility & Inclusion
+Teclado, controles nativos, claro/oscuro/sistema; idioma español inicial, cadenas localizables.

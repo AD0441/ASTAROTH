@@ -1,0 +1,4 @@
+# Arquitectura
+Monolito modular: AstarothCore ← Parsers/Analysis/Storage/Reports ← App. Sin SwiftUI en dominio o motor. Modelos Sendable de valor. UI observable aislada al MainActor. Una tarea de operación, parsing/adquisición/comparación/IO en @concurrent, cancelación cooperativa y commits de estado solo al terminar. Un documento a la vez y máximo tres; no matrices.
+Parsers producen ubicaciones y estados explícitos. Analysis no lee ZIP ni toca UI. Reports exporta la misma comparación que se muestra. Storage guarda un sobre JSON versionado de snapshots y copias adquiridas, con escritura atómica; al reabrir valida hashes y recalcula comparación. Sin bookmarks porque no conserva acceso a las rutas originales. Nombres personales solo en proyecto/exportaciones elegidos, no OSLog.
+No componentes vacíos para fases futuras. Capacidades DOCX declaradas; XLSX/PDF no soportados. Sin servicios ni flujos de red.

@@ -1,0 +1,1 @@
+Corpus sintético generado por script/make_fixtures.py. Fechas ZIP constantes. Sin documentos reales. A/B: dos 3-gramas cada uno, 1 compartido y unión 3; referencia excluye ese 3-grama y produce 0/2. Rich contiene revisión, texto oculto explícito, tabla, comentario, encabezado, pie, estilos, numeración, RSID y recurso artificial. Casos hostiles nunca se extraen ni ejecutan.

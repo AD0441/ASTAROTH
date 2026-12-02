@@ -1,0 +1,4 @@
+# Privacidad
+Procesamiento 100% local. Ninguna API, telemetría, descarga o IA en runtime. Originales abiertos O_RDONLY con O_NOFOLLOW; se adquiere una copia acotada y se verifica estabilidad observable del descriptor. Cambios de tamaño/fechas/identidad rechazan adquisición. No es protección contra un adversario que restaure todos los atributos ni custodia legal.
+Proyecto contiene copias completas y texto/metadatos/nombres sensibles. Guardar/exportar es una decisión explícita del usuario; no anonimización. Sin autosave oculto. Borrar documentos elimina su copia en memoria; borrar el proyecto elimina su contenido bajo las reglas normales del sistema de archivos, sin prometer borrado seguro. Ko-fi se abre únicamente al pulsar Link.
+Sandbox: entitlements app-sandbox y user-selected.read-write; sin permisos de red. La ruta original no se persiste. La copia adquirida permite continuidad sin bookmarks.
