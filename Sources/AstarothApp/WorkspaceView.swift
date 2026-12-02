@@ -87,7 +87,7 @@ struct ProjectView: View {
                     Text("Incorpora dos DOCX, añade una referencia común si la hay y examina las coincidencias desde sus fuentes.")
                         .foregroundStyle(.secondary).frame(maxWidth: 660, alignment: .leading)
                 }
-                TextField("Nombre del proyecto", text: Binding(get: { workspace.project.name }, set: workspace.rename))
+                TextField("Nombre del proyecto", text: Binding(get: { workspace.project.name }, set: { value in workspace.rename(value) }))
                     .textFieldStyle(.roundedBorder).frame(maxWidth: 490).disabled(workspace.busy != nil)
                 Divider()
                 VStack(alignment: .leading, spacing: 14) {

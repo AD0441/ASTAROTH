@@ -18,7 +18,7 @@ struct ProjectDashboard: View {
                         Spacer()
                         Button("Guardar…", action: workspace.save).disabled(workspace.busy != nil)
                     }
-                    TextField("Nombre del proyecto", text: Binding(get: { workspace.project.name }, set: workspace.rename))
+                    TextField("Nombre del proyecto", text: Binding(get: { workspace.project.name }, set: { value in workspace.rename(value) }))
                         .textFieldStyle(.roundedBorder).frame(maxWidth: 490).disabled(workspace.busy != nil)
                     if let time = workspace.project.lastRunAt { Text("Última comparación: \(time.formatted(date: .abbreviated, time: .shortened))").font(.caption).foregroundStyle(.secondary) }
                     DocumentPairSummary(workspace: workspace)
