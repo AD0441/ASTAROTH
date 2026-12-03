@@ -37,6 +37,7 @@ struct WorkspaceView: View {
                     } else {
                         Text(workspace.message).lineLimit(2)
                         Spacer()
+                        if workspace.reviewDraft?.modified == true { Button("Descartar borrador",action:workspace.discardReviewDraft) }
                         if workspace.dirty { Text("Sin guardar").foregroundStyle(.secondary) }
                         Image(systemName: "lock.shield").accessibilityLabel("Procesamiento local")
                     }
@@ -53,8 +54,8 @@ struct WorkspaceView: View {
                         Menu {
                             Button("Guardar proyecto…", action: workspace.save)
                             Divider()
-                            Button("Exportar evidencias JSON…") { workspace.export("json") }.disabled(workspace.comparison == nil)
-                            Button("Exportar resumen CSV…") { workspace.export("csv") }.disabled(workspace.comparison == nil)
+                            Button("Exportar evidencias JSON…") { workspace.export("json") }.disabled(!workspace.hasExport)
+                            Button("Exportar resumen CSV…") { workspace.export("csv") }.disabled(workspace.comparison == nil && workspace.project.corpus == nil)
                         } label: { Label("Guardar y exportar", systemImage: "square.and.arrow.up") }.disabled(workspace.busy != nil)
                     }
                 }

@@ -79,8 +79,10 @@ struct ReviewDraft {
         choosePair(left:subjects[min(i,j)].id,right:subjects[max(i,j)].id)
     }
     func openReviewedPair(_ context: ReviewContext) {
-        guard context.isAvailable(in:project.documents) else { return }
-        choosePair(left:context.leftID,right:context.rightID)
+        guard busy == nil, context.isAvailable(in:project.documents), commitReviewDraft(),
+              let left=subjects.first(where: { $0.id == context.leftID }),
+              let right=subjects.first(where: { $0.id == context.rightID }) else { return }
+        compare(left,right,target:context)
     }
     func makeReviewContext(_ id: String, title: String) -> ReviewContext? {
         guard let a=leftDocument, let b=rightDocument, comparison != nil else { return nil }
@@ -100,6 +102,10 @@ struct ReviewDraft {
         if let bookmarked { reviewDraft?.bookmarked=bookmarked }
         if let author { reviewDraft?.author=String(author.prefix(120)) }
         reviewDraft?.modified=true; dirty=true
+    }
+    func discardReviewDraft() {
+        reviewDraft=nil
+        message="Borrador descartado. Se conservan las anotaciones guardadas."
     }
     @discardableResult func commitReviewDraft() -> Bool {
         guard let draft=reviewDraft, draft.modified else { return true }
@@ -157,7 +163,13 @@ struct ReviewDraft {
             guard alert.runModal() == .alertSecondButtonReturn else { return false }
             operation?.cancel(); await operation?.value
         }
-        guard commitReviewDraft() else { return false }
+        if !commitReviewDraft() {
+            let alert=NSAlert(); alert.messageText="El borrador no se puede guardar"
+            alert.informativeText="Puedes volver al editor o descartar solo el borrador. Las anotaciones ya guardadas se conservan."
+            alert.addButton(withTitle:"Volver al editor"); alert.addButton(withTitle:"Descartar borrador y continuar")
+            guard alert.runModal() == .alertSecondButtonReturn else { return false }
+            errorMessage=nil; discardReviewDraft()
+        }
         guard dirty else { return true }
         let alert = NSAlert(); alert.messageText = "¿Guardar los cambios antes de cerrar?"
         alert.informativeText = "El proyecto conserva las copias adquiridas, la comparación y sus evidencias."
@@ -233,7 +245,7 @@ struct ReviewDraft {
         guard canCompare, let left=leftDocument, let right=rightDocument, commitReviewDraft() else { return }
         compare(left,right)
     }
-    private func compare(_ left: DocumentSnapshot, _ right: DocumentSnapshot) {
+    private func compare(_ left: DocumentSnapshot, _ right: DocumentSnapshot, target: ReviewContext? = nil) {
         let reference=reference, configuration=project.configuration
         perform("Comparando representaciones…") { [self] in
             let result=try await ComparisonEngine.compare(left,right,reference:reference,configuration:configuration)
@@ -245,6 +257,12 @@ struct ReviewDraft {
             try await ProjectStore.ensureFits(candidate)
             try Task.checkCancellation(); project=candidate; leftSelection=left.id; rightSelection=right.id
             legacyPassages=nil; dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = .text; section = .comparison
+            if let target {
+                if fragments.passages.contains(where: { $0.id == target.targetID }) { selectedPassageID=target.targetID }
+                else if let finding=result.findings.first(where: { $0.id == target.targetID }) {
+                    selectedFindingID=finding.id; evidenceDimension=finding.dimension; section = .evidence
+                }
+            }
             message="Comparación terminada. Pasajes y referencia disponibles para revisión."
         }
     }

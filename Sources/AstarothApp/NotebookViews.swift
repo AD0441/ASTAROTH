@@ -21,7 +21,7 @@ struct AnnotationEditor: View {
             if full { Text("Cuaderno completo: 2000 registros. Se conserva el historial existente.").font(.callout).foregroundStyle(.secondary) }
             if let prior=workspace.latestReview(context) { Text("Último registro: " + prior.recordedAt.formatted(date:.abbreviated,time:.shortened) + " · " + prior.author).font(.caption).foregroundStyle(.secondary) }
         }.disabled(full || workspace.busy != nil || current == nil)
-            .task(id:context.key) { workspace.prepareReview(context) }
+            .task(id:context.key + (workspace.reviewDraft == nil ? "empty" : "draft")) { workspace.prepareReview(context) }
     }
 }
 struct NotebookView: View {
