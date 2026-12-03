@@ -115,6 +115,9 @@ public enum ProjectStore {
             let reference = project.documents.first { $0.role == .reference }
             guard pair.comparison == (try ComparisonEngine.run(left, right, reference: reference, configuration: project.configuration)),
                   pair.passages == (try PassageEngine.run(left, right, reference: reference)) else { throw AstarothError.integrity }
+            if let coverage=pair.textCoverage {
+                guard coverage == (try TextCoverageEngine.run(left,right,reference:reference)) else {throw AstarothError.integrity}
+            }
             if let visual=pair.visual {
                 let a=try VisualIndexBuilder.run(left),b=try VisualIndexBuilder.run(right)
                 guard visual == (try VisualComparisonEngine.run(a,b)) else { throw AstarothError.integrity }
