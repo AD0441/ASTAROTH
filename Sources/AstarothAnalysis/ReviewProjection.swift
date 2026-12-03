@@ -2,17 +2,18 @@ import Foundation
 import AstarothCore
 
 public enum ReviewDimension: String, CaseIterable, Identifiable, Sendable {
-    case overview, text, structure, metadata, identifiers, resources, editing
+    case overview, spreadsheet, text, structure, metadata, identifiers, resources, editing
     public var id: String { rawValue }
     public var title: String {
-        switch self { case .overview: "Resumen"; case .text: "Texto"; case .structure: "Estructura"; case .metadata: "Metadatos"; case .identifiers: "Identificadores"; case .resources: "Recursos"; case .editing: "Edición" }
+        switch self { case .overview: "Resumen"; case .spreadsheet: "Excel"; case .text: "Texto"; case .structure: "Estructura"; case .metadata: "Metadatos"; case .identifiers: "Identificadores"; case .resources: "Recursos"; case .editing: "Edición" }
     }
     public var icon: String {
-        switch self { case .overview: "chart.bar.xaxis"; case .text: "text.alignleft"; case .structure: "list.bullet.indent"; case .metadata: "info.circle"; case .identifiers: "number"; case .resources: "photo.on.rectangle"; case .editing: "pencil.and.list.clipboard" }
+        switch self { case .overview: "chart.bar.xaxis"; case .spreadsheet: "tablecells"; case .text: "text.alignleft"; case .structure: "list.bullet.indent"; case .metadata: "info.circle"; case .identifiers: "number"; case .resources: "photo.on.rectangle"; case .editing: "pencil.and.list.clipboard" }
     }
     public func includes(_ finding: Finding) -> Bool {
         switch self {
         case .overview: true
+        case .spreadsheet: ["Valores Excel","Fórmulas Excel","Referencias Excel"].contains(finding.dimension)
         case .text: ["Texto", "Diferencias textuales"].contains(finding.dimension)
         case .structure: finding.dimension == "Estructura"
         case .metadata: finding.dimension == "Metadatos"
@@ -24,6 +25,7 @@ public enum ReviewDimension: String, CaseIterable, Identifiable, Sendable {
     public var scope: String {
         switch self {
         case .overview: "Dimensiones independientes; sin índice global."
+        case .spreadsheet: "Valores, fórmulas guardadas y referencias locales. Sin ejecutar cálculos o enlaces."
         case .text: "Cuerpo actual; 3-gramas dentro de párrafos. Diferencias sin alineación completa."
         case .structure: "Bloques en orden y estilos explícitos. No compara el diseño visual de Word."
         case .metadata: "Propiedades declaradas, valores originales y procedencia; sin autoría verificada."
@@ -62,9 +64,13 @@ public struct ResourceComparisonRow: Identifiable, Sendable {
     public var id: String { hash }
 }
 public enum ReviewProjection {
+    public static func dimensions(for document:ParsedDocument?)->[ReviewDimension] {
+        document?.workbook == nil ? ReviewDimension.allCases.filter { $0 != .spreadsheet }:[.overview,.spreadsheet,.structure,.metadata,.resources]
+    }
     public static func coverage(_ dimension: ReviewDimension, document: ParsedDocument) -> ReviewCoverage {
         let count: Int = switch dimension {
         case .overview: document.parts.count
+        case .spreadsheet: document.workbook?.cellsCount ?? 0
         case .text: document.segments.filter { $0.kind == .current }.count
         case .structure: document.structure.count
         case .metadata: document.properties.filter { $0.state == .available }.count
@@ -72,6 +78,7 @@ public enum ReviewProjection {
         case .resources: document.resources.count
         case .editing: document.segments.filter { [.inserted, .deleted, .hidden, .comment].contains($0.kind) }.count
         }
+        if dimension == .spreadsheet { return ReviewCoverage(state:document.workbook == nil ? .unsupported:.available,count:count,partial:!document.issues.isEmpty) }
         let relevant: [String] = switch dimension {
         case .metadata: ["core-properties", "extended-properties", "custom-properties", "styles", "numbering"]
         case .editing: ["main", "comments"]

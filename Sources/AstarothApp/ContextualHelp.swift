@@ -2,9 +2,11 @@ import SwiftUI
 import AstarothAnalysis
 
 enum HelpTopic: String, CaseIterable {
-    case visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
+    case global, spreadsheet, visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
     var title: String {
         switch self {
+        case .global: "¿Cómo leo el resumen global?"
+        case .spreadsheet: "¿Qué compara Excel?"
         case .visual: "¿Cómo se busca parecido visual?"
         case .report: "¿Qué incluye el informe PDF?"
         case .matrix: "¿Cómo leo la matriz?"
@@ -25,6 +27,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var explanation: String {
         switch self {
+        case .global: "Reúne los documentos, pares calculados y pendientes, cobertura y anotaciones. Elige una métrica para ordenar los pares y abre sus fuentes. La atención manual viene de tus notas marcadas como requiere contraste."
+        case .spreadsheet: "Compara valores guardados, fórmulas exactas y patrones de referencias locales. Conserva la hoja y celda de cada coincidencia. Un resultado guardado puede venir de un cálculo anterior."
         case .visual: "Busca imágenes que podrían ser versiones de otra, aunque cambie el tamaño, la compresión o una parte recortada. Presenta candidatos para que compares las miniaturas y abras sus fuentes."
         case .report: "Reúne el par revisado, sus pasajes completos, fuentes, resultados visuales, matriz y últimas anotaciones guardadas en un documento que puedes compartir."
         case .matrix: "Cada fila y columna es un documento. Una celda muestra cuánto texto comparten esos dos archivos según el método de la app. Pulsa la celda para revisar sus evidencias."
@@ -45,6 +49,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var example: String {
         switch self {
+        case .global: "Puedes ordenar por fórmulas Excel y abrir el par que deseas revisar. Un porcentaje textual de DOCX no se mezcla con el parecido de imágenes."
+        case .spreadsheet: "A1+B1 en C1 y A4+B4 en C4 comparten el mismo patrón de desplazamiento. A1*B1 utiliza otro operador. Las fórmulas se leen, no se ejecutan."
         case .visual: "Una fotografía guardada de nuevo como JPEG puede conservar un aspecto parecido aunque sus datos ya sean distintos."
         case .report: "Puedes entregar los fragmentos A/B con su ubicación y tu comentario de revisión, sin depender de capturas de pantalla."
         case .matrix: "Un guion indica un par pendiente; N/D significa que no había grupos suficientes para calcular el porcentaje. Un error de lectura no se convierte en cero."
@@ -65,6 +71,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var limitation: String {
         switch self {
+        case .global: "Las métricas no son una probabilidad de plagio. Pendiente, parcial, error y N/D son estados distintos. Una anotación revisada no da por terminado todo el par."
+        case .spreadsheet: "La firma local soporta una sintaxis acotada; excluye cadenas, nombres definidos, referencias a otras hojas, tablas y fórmulas compartidas o matriciales. No prueba equivalencia matemática ni autoría."
         case .visual: "La distancia cuenta diferencias entre dos firmas de 63 bits. Un número menor indica parecido dentro de este método; no es un porcentaje ni prueba copia. Los recortes se buscan solo en regiones fijas, marcadas en la miniatura."
         case .report: "Hasta 200 páginas y 16 MiB de texto. Si se supera el límite, no se guarda un PDF incompleto: exporta JSON. El historial completo del cuaderno queda en el proyecto y JSON."
         case .matrix: "La intensidad no mide culpabilidad. Un elemento frecuente puede venir de una plantilla o de otra fuente compartida; no se descuenta automáticamente."
@@ -85,6 +93,7 @@ enum HelpTopic: String, CaseIterable {
     }
     static func dimension(_ dimension: ReviewDimension) -> Self {
         switch dimension {
+        case .spreadsheet: .spreadsheet
         case .overview: .overview
         case .text: .text
         case .structure: .structure
@@ -96,6 +105,7 @@ enum HelpTopic: String, CaseIterable {
     }
     static func finding(_ dimension: String) -> Self {
         switch dimension {
+        case "Valores Excel", "Fórmulas Excel", "Referencias Excel": .spreadsheet
         case "Texto": .text
         case "Diferencias textuales": .differences
         case "Estructura": .structure

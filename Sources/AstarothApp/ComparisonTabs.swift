@@ -16,10 +16,10 @@ struct ComparisonView: View {
                     }
                     ViewThatFits(in: .horizontal) {
                         Picker("Análisis", selection: $workspace.comparisonTab) {
-                            ForEach(ReviewDimension.allCases) { Text($0.title).tag($0) }
+                            ForEach(ReviewProjection.dimensions(for:left.parsed)) { Text($0.title).tag($0) }
                         }.pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
                         Picker("Análisis", selection: $workspace.comparisonTab) {
-                            ForEach(ReviewDimension.allCases) { Text($0.title).tag($0) }
+                            ForEach(ReviewProjection.dimensions(for:left.parsed)) { Text($0.title).tag($0) }
                         }.pickerStyle(.menu).frame(maxWidth: 300)
                     }
                     Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(workspace.comparisonTab == .resources ? Color.primary : Color.secondary)
@@ -27,6 +27,7 @@ struct ComparisonView: View {
                 Divider()
                 Group {
                     switch workspace.comparisonTab {
+                    case .spreadsheet: SpreadsheetComparisonView(workspace:workspace)
                     case .overview: ComparisonOverview(workspace: workspace, comparison: comparison)
                     case .text: PassageComparisonView(workspace: workspace)
                     case .structure: StructureComparison(workspace: workspace, left: left, right: right)
@@ -40,7 +41,7 @@ struct ComparisonView: View {
         } else {
             ContentUnavailableView {
                 Label("Prepara una comparación", systemImage: "rectangle.split.2x1")
-            } description: { Text("Necesitas dos DOCX. La referencia común es opcional.") }
+            } description: { Text("Necesitas dos DOCX o dos XLSX. La referencia común es opcional.") }
             actions: { Button("Ir a Proyecto") { workspace.section = .project } }
         }
     }
@@ -54,8 +55,8 @@ struct ComparisonOverview: View {
                 DocumentPairSummary(workspace: workspace)
                 HStack { LabeledContent("Identidad binaria", value: comparison.binaryEqual ? "Mismos bytes adquiridos" : "Archivos binariamente distintos"); HelpButton(topic: .identity) }
                 Divider()
-                Text("Similitud textual").font(.title2).fontWeight(.semibold)
-                TextMetricChart(comparison: comparison)
+                if let metrics=comparison.spreadsheet { SpreadsheetMetricsView(metrics:metrics) }
+                else { Text("Similitud textual").font(.title2).fontWeight(.semibold);TextMetricChart(comparison:comparison) }
                 Divider()
                 DimensionCoverageTable(workspace: workspace)
                 ProjectIssues(documents: workspace.project.documents, errors: workspace.project.errors)
