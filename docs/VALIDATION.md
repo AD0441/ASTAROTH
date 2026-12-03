@@ -1,4 +1,32 @@
-# Validación · 0.2.0 build 2 · 2026-12-02
+# Validación · 0.3.0 build 4 · 2026-12-02
+
+## Evidencia actual
+
+Apple M1 de 8 GiB, macOS 27.3, Xcode 27.2 y Swift 6.4.2. 67 pruebas / 11 suites pasan en Debug y Release. La condición de predecesor del historial se invirtió temporalmente: su regresión falló; el código se restauró antes de las suites completas. Registros en docs/evidence/v03-*.txt.
+
+Tres controles sintéticos nuevos guardados por Microsoft Word 16.107: referencia compartida, respuesta base y respuesta independiente. Siete grupos de tres palabras comunes en bruto, cero tras referencia. Se verificaron los tres hashes después de cerrar exclusivamente esos archivos; no se publican sus propiedades ni los DOCX locales. Informe v03-word-controls.json. No prueba cambios retenidos reales o compatibilidad amplia entre editores. Los primeros intentos agotaron el tiempo; el guardado funcionó usando rutas HFS nativas.
+
+El corpus público de siete sujetos y referencia genera 21 pares, un par detallado y dos eventos de una nota artificial. Se verificaron guardado, reapertura y JSON/CSV. Una ejecución directa del benchmark Release tardó 0.32 s de pared y registró 10.2 MiB de RSS máximo, en este caso muy pequeño; incluye adquisición, parsing, par/pasajes, matriz, guardado/reapertura y exportación. No mide un corpus máximo, batería, arranque o uso cotidiano. Registro v03-corpus-time.txt; el benchmark de 50000 tokens de 0.1 es histórico.
+
+Revisión de código por otro modelo: resueltos normalización histórica/Unicode, rangos de referencia, persistencia redundante y límites, cambios atómicos, contexto dirigido A/B, referencia histórica, denominadores, exclusiones desconocidas, historial y descarte de borradores. Dictamen estático, no batería de UI.
+
+CI [47004448643](https://github.com/AD0441/ASTAROTH/actions/runs/47004448643) completa y correcta sobre 1731bc1: Swift 6.2.4 / macOS Intel, Debug/Release 67 pruebas / 11 suites, construcción, firma del ZIP reextraído y carga del artefacto. La primera CI señaló una expresión de presupuesto costosa para Swift 6.2; dividirla en enteros tipados conservó su significado. La descarga Apple Silicon se construye localmente, separada del artefacto Intel de CI.
+
+Un arnés temporal compila Workspace.swift real con módulos Debug sobre MainActor, sin ventanas. Verificó cancelación conservando proyecto/selección, rechazo de edición con clave ajena, guardado de nota, rechazo y descarte de un borrador mayor que 8 MiB y guardado/reapertura conservando los eventos previos. Fuente y resultado en v03-workspace-check.swift y v03-workspace-result.txt. No aumenta el recuento de 67 pruebas ni acredita controles gráficos.
+
+## Paquete e instalación 0.3
+
+ZIP Apple Silicon reextraído y verificado con codesign estricto. Sandbox y user-selected.read-write, sin entitlement de red. Ejecutable instalado en /Applications/Astaroth.app idéntico al ZIP; versión 0.3.0 / build 4. El instalador conservó la versión anterior como respaldo. Hashes y commit fuente en v03-package.json. Firma ad hoc, sin Developer ID o notarización.
+
+## Revisión visual
+
+Se capturaron las vistas de pasajes, matriz, cuaderno y raster en la sesión desbloqueada con datos sintéticos. La primera inspección llevó a agrupar ubicaciones de referencia y plegar límites para facilitar acceso a las notas. La sesión volvió a bloquearse antes de confirmar ese último cambio. Se descartó una captura que mostraba una imagen almacenada por el compositor y no la candidata actual. El revisor fresco pidió recapture por faltar las capturas finales. La confirmación depende de desbloquear la sesión; no se certifica el cambio final por compilar.
+
+Los controles nativos de algunas instancias se volvieron inaccesibles. Se preparó y cerró una copia QA aislada; no se acepta como evidencia visual porque la sesión seguía bloqueada. No se tocaron proyectos del usuario. Paneles de guardado/exportación, cierre completo, VoiceOver y teclado integral siguen sin aceptación exhaustiva.
+
+## Registro histórico de 0.2 y 0.1
+
+### Registro de versiones anteriores
 
 ## Entorno
 Apple M1, MacBookPro17,1, 8 GiB; macOS 27.3 (26C5047e), Swift 6.4.2, Xcode 27.2 (27B52). Deployment target macOS 14; ejecución en macOS 14 no comprobada.

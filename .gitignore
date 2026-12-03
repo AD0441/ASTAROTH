@@ -4,3 +4,4 @@ dist/
 *.astaroth
 .swiftpm/
 !docs/examples/Revision-documental.astaroth
+!docs/examples/Corpus-sintetico.astaroth

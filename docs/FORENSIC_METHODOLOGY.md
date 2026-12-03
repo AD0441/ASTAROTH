@@ -6,3 +6,10 @@ Referencia: resta el conjunto de 3-gramas de la referencia de ambos conjuntos. C
 Coincidencias exactas: metadatos con clave namespace-qualified, IDs con clase/valor, hashes SHA-256 de media relacionadas e inventariadas. Estructura: secuencia ordenada de tipos de bloque/estilos explícitos; identidad y primer cambio, sin genealogía. Hechos de revisión con autores/fechas originales; no reconstruye sesiones.
 No índice global, calibración de plagio, categorías de prioridad ni grafos. Coincidencias pueden deberse a plantillas, generadores o material común. Ausencias no implican manipulación. Hashes no anonimizan ni constituyen cadena de custodia legal.
 Fuentes consultadas 2026-12-02: [WordprocessingML Microsoft](https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document), [OPC Ecma](https://www.ecma-international.org/wp-content/uploads/OpenXML-White-Paper.pdf), [ZIPFoundation](https://github.com/weichsel/ZIPFoundation), [XMLParser Apple](https://developer.apple.com/documentation/foundation/xmlparser). Jaccard aquí es definición matemática explícita, sin umbral de interpretación.
+
+## Pasajes, corpus y revisión manual en 0.3
+Los 3-gramas compartidos se agrupan por continuidad en ambos documentos dentro de un párrafo. Las semillas retenidas se extienden por igualdad de tokens, conservando rangos del original. Si la normalización text-1 no permite una alineación original verificable, ese párrafo se omite solo en pasajes y se declara parcial; las métricas conservan los tokens históricos completos.
+
+La marca de referencia identifica grupos de tres palabras presentes en ella, incluso en ubicaciones separadas. No prueba un pasaje completo consecutivo ni procedencia causal. La matriz reutiliza índices y conserva todos los pares resumidos. La frecuencia cuenta documentos indexados, nunca ocurrencias, y no se descuenta por sí sola.
+
+Las notas y estados son decisiones manuales con contexto e historial separados. No forman un veredicto automático. Las miniaturas facilitan inspección; su apariencia no altera la igualdad exacta SHA-256.

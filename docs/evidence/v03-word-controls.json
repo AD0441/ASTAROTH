@@ -1,0 +1,14 @@
+{
+  "adjustedShared": 0,
+  "control": "Microsoft Word, three newly authored synthetic documents",
+  "hashes": [
+    "050a53a71d30ab5c85b0a68c42ee45baa8a71b42ae6b2d1c15133e9187bca6a5",
+    "23c45076fae90c93a3d4a5cf7ec1cb5b79466d09e9399602757ab717ada17db6",
+    "5e1a28270afc31c53702276fbadd645ce826accfb8973810299eedf0a14ae8a9"
+  ],
+  "limits": "One local Word version; no retained-changes interaction or broad editor validation. Documents remain local; no source properties exported.",
+  "originalsIntact": true,
+  "rawShared": 7,
+  "wordVersion": "16.107",
+  "allThreeOriginalHashesUnchangedAfterClosing": true
+}

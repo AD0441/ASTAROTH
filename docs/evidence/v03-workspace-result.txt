@@ -1,0 +1,1 @@
+PASS: cancelación conserva par/selección; contexto ajeno no edita; borrador demasiado grande se rechaza y descarta; notas previas se guardan/reabren.

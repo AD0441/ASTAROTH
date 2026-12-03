@@ -1,0 +1,10 @@
+{
+  "version": "0.3.0",
+  "build": 4,
+  "sourceCommit": "1731bc1ad932a454e7e61cc60087f9b940b8dd16",
+  "architecture": "arm64",
+  "zipSHA256": "41d389ee5f146f4e8324da384f982103fd001a6b97ceec04258d066a1801121d",
+  "executableSHA256": "bd3afb2e5429762c408aa940382174285a572ea108c9a3c3a5b23bce064e75f0",
+  "signature": "ad hoc; strict verified after ZIP extraction",
+  "notarized": false
+}
