@@ -155,6 +155,7 @@ public enum XLSXParser {
                 for property in metadata.children where property.name=="property" {
                     guard let name=property.attr("name"),!name.isEmpty else {issues.insert("Propiedad personalizada sin nombre; no se compara.");continue}
                     for value in property.children {
+                        guard value.children.isEmpty else {issues.insert("Propiedades personalizadas compuestas conservadas en XML; fuera del método exacto.");continue}
                         let key="custom:"+name+"|{"+value.uri+"}"+value.name
                         try charge([key,value.content,path,value.path],overhead:128)
                         properties.append(Property(key,value.content,.available,Location(path,value.path)))

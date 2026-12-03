@@ -41,7 +41,9 @@
     "xlsx-surrogate.xlsx",
     "xlsx-unicode.xlsx",
     "xlsx-unsafe.xlsx",
-    "xlsx-uppercase.xlsx"
+    "xlsx-uppercase.xlsx",
+    "xlsx-vector-a.xlsx",
+    "xlsx-vector-b.xlsx"
   ],
   "additionalControls": "ST_Xstring, Unicode surrogate rejection, per-occurrence formula provenance, named custom properties, bounded repeated SST and legacy lax DOCX restoration"
 }

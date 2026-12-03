@@ -59,6 +59,12 @@ struct SpreadsheetComparisonTests {
         #expect(try ComparisonEngine.run(a,b).findings.filter { $0.dimension=="Metadatos" && $0.description.contains("custom:") }.isEmpty)
         #expect(try ComparisonEngine.run(a,same).findings.contains { $0.description.contains("custom:Asignatura") })
     }
+    @Test func compoundPropertyBoundariesCannotCreateFalseExactMatches() throws {
+        let a=try spreadsheetSnapshot("vector-a"),b=try spreadsheetSnapshot("vector-b")
+        #expect(a.parsed.issues.contains { $0.contains("compuestas") })
+        #expect(try ComparisonEngine.run(a,b).findings.filter { $0.dimension=="Metadatos" && $0.description.contains("custom:") }.isEmpty)
+        #expect(a.parsed.parts.contains("docProps/custom.xml") && b.parsed.parts.contains("docProps/custom.xml"))
+    }
     @Test func expandedSSTBudgetIsChargedBeforeModelSerialization() throws {
         let document=try spreadsheetSnapshot("budget")
         #expect(document.parsed.workbook?.sheets[0].cells.count==30)

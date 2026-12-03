@@ -51,10 +51,14 @@ def make(variant):
         parts['[Content_Types].xml']=parts['[Content_Types].xml'].replace('</Types>','<Default Extension="png" ContentType="image/png"/></Types>')
     if variant=='missing-image':
         parts['xl/worksheets/_rels/sheet1.xml.rels']=f'<Relationships xmlns="{p}"><Relationship Id="image" Type="{r}/image" Target="../media/missing.png"/></Relationships>'
-    if variant in ['custom-a','custom-b','custom-copy']:
+    if variant in ['custom-a','custom-b','custom-copy','vector-a','vector-b']:
         name='Sección' if variant=='custom-b' else 'Asignatura'
         parts['_rels/.rels']=parts['_rels/.rels'].replace('</Relationships>',f'<Relationship Id="custom" Type="{r}/custom-properties" Target="docProps/custom.xml"/></Relationships>')
         parts['docProps/custom.xml']=f'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><property fmtid="{{D5CDD505-2E9C-101B-9397-08002B2CF9AE}}" pid="2" name="{name}"><vt:lpwstr>A</vt:lpwstr></property></Properties>'
+    if variant in ['vector-a','vector-b']:
+        values=['AB','C'] if variant=='vector-a' else ['A','BC']
+        value='<vt:vector baseType="lpwstr" size="2">'+''.join('<vt:lpwstr>'+text+'</vt:lpwstr>' for text in values)+'</vt:vector>'
+        parts['docProps/custom.xml']=parts['docProps/custom.xml'].replace('<vt:lpwstr>A</vt:lpwstr>',value)
     if variant=='budget':
         parts['xl/sharedStrings.xml']=f'<sst xmlns="{s}"><si><t>'+('X'*1024)+'</t></si></sst>'
         rows=''.join(f'<row r="{i}"><c r="A{i}" t="s"><v>0</v></c></row>' for i in range(1,31))
@@ -66,7 +70,7 @@ def make(variant):
     if variant=='external':
         parts['xl/worksheets/_rels/sheet1.xml.rels']=f'<Relationships xmlns="{p}"><Relationship Id="link" Type="{r}/hyperlink" Target="https://example.invalid/control" TargetMode="External"/></Relationships>'
     return parts
-for variant in ['base','copy','shifted','different','renamed','reference','edge','duplicate','invalid-address','dimension','dtd','unsafe','external','escapes','unicode','uppercase','surrogate','missing-image','repeat-base','repeat-shifted','custom-a','custom-b','custom-copy','budget']:
+for variant in ['base','copy','shifted','different','renamed','reference','edge','duplicate','invalid-address','dimension','dtd','unsafe','external','escapes','unicode','uppercase','surrogate','missing-image','repeat-base','repeat-shifted','custom-a','custom-b','custom-copy','budget','vector-a','vector-b']:
     parts=make(variant)
     if variant=='copy':parts['docProps/core.xml']=parts['docProps/core.xml'].replace('Autor sintético','Otro autor sintético')
     write('xlsx-'+variant,parts)

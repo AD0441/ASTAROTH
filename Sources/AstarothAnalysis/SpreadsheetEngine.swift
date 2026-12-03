@@ -94,6 +94,9 @@ public enum SpreadsheetEngine {
             if let other=bm[media.sha256] { findings.append(Finding(dimension:"Recursos",description:"Recurso incorporado binariamente idéntico",sources:[source("A",left,media.sha256,[Location(media.part,"/(bytes)")]),source("B",right,media.sha256,other.map { Location($0.part,"/(bytes)") })],method:"SHA-256 · resource-1",numerator:1,denominator:left.parsed.resources.count,coverage:"Hasta 200 recursos A; inventario de recursos XLSX.",limitations:"Puede ser un logotipo o recurso de la plantilla.")) }
         }
         var result=Comparison(configuration:AnalysisConfiguration(),leftHash:left.sha256,rightHash:right.sha256,referenceHash:reference?.sha256,binaryEqual:left.sha256==right.sha256,raw:TextMetric(shared:0,union:0,left:0,right:0),adjusted:nil,findings:findings.sorted { ($0.dimension,$0.id)<($1.dimension,$1.id) },limitations:[Self.limits,"Texto de párrafos DOCX no aplicable a XLSX; las métricas Excel se muestran por separado."])
-        result.spreadsheet=stats;return result
+        result.spreadsheet=stats
+        try Task.checkCancellation()
+        guard ContinuousClock.now<deadline else {throw AstarothError.limit("tiempo de comparación Excel")}
+        return result
     }
 }
