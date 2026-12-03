@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "bd2178a2741ec01938c39b156d2a8c9055b14448",
+  "compiledUUID": "5de892ce920b3ec4a5a133374d701124",
+  "matchingFileSections": 40,
+  "allCompiledSectionsEqual": true,
+  "productionExecutableSHA256": "752420a599b65eedb84c179c33ca96f2f4e426b2c286b2d8e3e86988fdb521b3",
+  "difference": "QA identifier and ad hoc signature differ; file-backed Mach-O sections match. Synthetic case; isolated preferences. Dashboard recaptures from bd2178a; other unchanged surfaces captured on c6c6aa9 before only minimum column widths changed."
+}

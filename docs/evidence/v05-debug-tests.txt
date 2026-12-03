@@ -1,0 +1,129 @@
+Build complete! (16,65 s)
+Test Suite 'All tests' started at 2026-12-03 15:04:09.498.
+Test Suite 'All tests' passed at 2026-12-03 15:04:09.508.
+✔ Test reverseActivePairKeepsDisplayedDenominatorsCorrect() passed after 3.079 seconds.
+✔ Test capsInputsAndRetainedMatches() passed after 3.079 seconds.
+✔ Test exportsEveryPairAndManualEventsWithoutEmbeddingOriginalBytes() passed after 3.079 seconds.
+✔ Test hyperlinkDoesNotReduceEmbeddedImageCoverage() passed after 3.079 seconds.
+✔ Test countsLatestCurrentContextsRatherThanJournalEventsOrReviewedPairs() passed after 3.080 seconds.
+✔ Test flatAndInvalidAreUnavailableNotZeroSimilarity() passed after 3.080 seconds.
+✔ Test distinguishesMixedPendingAndCalculatedPairs() passed after 3.080 seconds.
+✔ Test missingRelatedImageKeepsValidResourcesAndPartialCoverage() passed after 3.080 seconds.
+✔ Test differentImageDoesNotMatchTheseControls() passed after 3.080 seconds.
+✔ Test findsControlledTransformations(_:) with 3 test cases passed after 3.080 seconds.
+✔ Test opensActualVersionOneProjectWithoutNewFields() passed after 3.087 seconds.
+✔ Test rejectsAlteredPassageEvenIfJaccardIsIntact() passed after 3.088 seconds.
+✔ Test globalDetailsRetainActiveVisualAndPassageEvidence() passed after 3.088 seconds.
+✔ Test segmentLookupPrefersExactParagraphOverNestedInsertion() passed after 3.102 seconds.
+✔ Test cannotAttachHistoryToAnotherEvidence() passed after 3.102 seconds.
+✔ Test metadataUnionRetainsMissingAndOriginalValues() passed after 3.102 seconds.
+✔ Test invalidRasterProducesFailure() passed after 3.102 seconds.
+✔ Test resourcesUseExactHashWithoutInferringVisualEquivalence() passed after 3.102 seconds.
+✔ Test dimensionsUseExistingEvidenceWithoutChangingMetrics() passed after 3.102 seconds.
+✔ Test rasterPreviewIsBoundedAndDoesNotAlterBytes() passed after 3.102 seconds.
+✔ Test sameBytesKeepExactIdentityEvenWithoutVisualDetail() passed after 3.102 seconds.
+✔ Test differentFormulasAndRenamedSheetsDoNotHideSources() passed after 3.102 seconds.
+✔ Test unreadableIsNotMisreportedAsAbsent() passed after 3.102 seconds.
+✔ Test expandedSSTBudgetIsChargedBeforeModelSerialization() passed after 3.102 seconds.
+✔ Test copiedParagraphIsLocatedAfterAnExtraParagraph() passed after 3.102 seconds.
+✔ Test unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) with 8 test cases passed after 3.102 seconds.
+✔ Test customPropertiesRequireTheSameDeclaredName() passed after 3.102 seconds.
+✔ Test sharedTemplateIsExplainedWithoutErasingIdentifiers() passed after 3.102 seconds.
+✔ Test duplicateFilenamesRemainDistinguishableInMatrixPDF() passed after 3.102 seconds.
+✔ Test annotatingRetiredDocumentsStillExportsHistoricalContext() passed after 3.102 seconds.
+✔ Test acceptedViewDoesNotImplyNoEditing() passed after 3.102 seconds.
+✔ Test compoundPropertyBoundariesCannotCreateFalseExactMatches() passed after 3.102 seconds.
+✔ Test visualResultRoundTripsAndRejectsTampering() passed after 3.116 seconds.
+✔ Test identifierOccurrencesAreGroupedByKindAndOriginalValue() passed after 3.116 seconds.
+✔ Test transformationsPreserveCurrentTextNotBinaryIdentity(_:) with 3 test cases passed after 3.116 seconds.
+✔ Test legacyDOCXRestoresWithItsHistoricalParser() passed after 3.116 seconds.
+✔ Test referenceMarkingDoesNotChangeJaccardAndAllMarkedIsNotFullExclusion() passed after 3.116 seconds.
+✔ Test excelHonorsTheComparisonDeadline() passed after 3.116 seconds.
+✔ Test exportsExcelMethodsSourcesAndGlobalSummaryWithoutWordPercentages() passed after 3.119 seconds.
+✔ Test localSignaturesRespectOffsetsAndAnchors(_:_:_:) with 6 test cases passed after 3.125 seconds.
+✔ Test partialAndMixedCorpusAreNeverReportedAsZero() passed after 3.125 seconds.
+✔ Test corpusMetricsMatchPairEngineWithUnicodeAndReference() passed after 3.125 seconds.
+✔ Test repeatedPositionsAreBoundedAndDeterministic() passed after 3.125 seconds.
+✔ Test cannotJoinAcrossParagraphsOrNonAdjacentCounterparts() passed after 3.125 seconds.
+✔ Test shiftedFormulasPreserveLogicPatternAndOriginalLocations() passed after 3.132 seconds.
+✔ Test referenceUsesExcelKeysAndDoesNotChangeRawResults() passed after 3.132 seconds.
+✔ Test neutralizesCSVFormulas(_:) with 8 test cases passed after 3.132 seconds.
+✔ Test joinsOverlappingGramsWithPunctuationAndReference() passed after 3.132 seconds.
+✔ Test opensLegacySchemaOneExample() passed after 3.142 seconds.
+✔ Test referenceGroupsMayBeInSeparateParagraphs() passed after 3.142 seconds.
+✔ Test refusesPageAndTextBudgetsInsteadOfReturningPartialPDF() passed after 3.161 seconds.
+✔ Test normalizationBeforeSplittingMatchesHistoricalMetric() passed after 3.160 seconds.
+✔ Test verifiesNewPairCorpusAndManualHistory() passed after 3.161 seconds.
+✔ Test exportsExactlyTheDisplayedMetricsAndFindings() passed after 3.160 seconds.
+✔ Test cappedRepeatedPositionsStillExtendRetainedSeedCompletely() passed after 3.160 seconds.
+✔ Test completePassageIsIndependentOfTwoHundredFindingLimit() passed after 3.160 seconds.
+✔ Test everyPatternOccurrenceKeepsItsActualFormulaAndCell() passed after 3.160 seconds.
+✔ Test escapesCSV() passed after 3.160 seconds.
+✔ Test projectReconstructsSpreadsheetAndRejectsAlteredMetrics() passed after 3.160 seconds.
+✔ Test reverseNotesCountInPairAndChangedReferenceIsHistorical() passed after 3.160 seconds.
+✔ Test customLimitsAreEnforced() passed after 3.160 seconds.
+✔ Test compactSchemaReconstructsParsedSourceRatherThanPersistingIt() passed after 3.160 seconds.
+✔ Test historyRejectsSecondRootAndFork() passed after 3.160 seconds.
+✔ Test frequencyCountsDocumentsRatherThanOccurrences() passed after 3.170 seconds.
+✔ Test detectsMutationDuringAcquisition() passed after 3.170 seconds.
+✔ Test revisionsAndHiddenTextAreSeparate() passed after 3.170 seconds.
+✔ Test retainsCompleteMultipagePassagesHashesAndLatestManualNote() passed after 3.171 seconds.
+✔ Test namespacePrefixDoesNotChangeMeaning() passed after 3.170 seconds.
+✔ Test rejectsUnsafeOrDamaged(_:) with 10 test cases passed after 3.170 seconds.
+✔ Test optionalMissingAndDamagedHaveDistinctStates() passed after 3.170 seconds.
+✔ Test resolvesMainPartByRelationship() passed after 2.737 seconds.
+✔ Test oversizedNamespaceCannotAmplifyProvenanceMemory() passed after 2.219 seconds.
+✔ Test nativeReaderDataRetainsLongPassage() passed after 3.170 seconds.
+✔ Test currentTextAndOriginalHash() passed after 2.213 seconds.
+✔ Test originalRemainsIntact() passed after 2.213 seconds.
+✔ Test rejectsTamperedBytes() passed after 2.116 seconds.
+✔ Test roundTripVerifiesBytesAndResults() passed after 1.649 seconds.
+✔ Test rejectsLimits(_:) with 2 test cases passed after 3.160 seconds.
+✔ Test rejectsTamperedResults() passed after 1.649 seconds.
+✔ Test rejectsFutureSchema() passed after 1.649 seconds.
+✔ Test originalPunctuationAndDecomposedUnicodeArePreserved() passed after 0.355 seconds.
+✔ Test keepsFormulaCacheRawValuesAndSheetLocationsSeparate() passed after 0.315 seconds.
+✔ Test opensSelectedRangeBeyondInitialPreview() passed after 0.356 seconds.
+✔ Test sharedFormulaAndBadSharedStringAreExplicit() passed after 0.312 seconds.
+✔ Test externalLinkIsRecordedWithoutOpeningIt() passed after 0.313 seconds.
+✔ Test largeDimensionDoesNotMaterializeEmptyCells() passed after 0.285 seconds.
+✔ Test spreadsheetEscapesAreDecodedOnceAndKeepSharedStringSource(_:_:) with 3 test cases passed after 0.285 seconds.
+✔ Test refusesInvalidWorkbook(_:) with 5 test cases passed after 0.268 seconds.
+✔ Test emptyUnionIsUnavailable(_:) with 2 test cases passed after 0.258 seconds.
+✔ Test removingWholeReferenceCannotBecomePerfectMatch() passed after 0.258 seconds.
+✔ Test knownJaccardAndReferenceExclusion() passed after 0.258 seconds.
+✔ Test unicodeNormalizationIsCanonical() passed after 0.258 seconds.
+✔ Test deterministicResultsExcludeAcquisitionIdentifiers() passed after 0.258 seconds.
+✔ Test binaryAndTextIdentityAreDifferent() passed after 0.258 seconds.
+✔ Test independentDocumentsHaveZeroSharedTrigrams() passed after 0.258 seconds.
+✔ Test textDifferencesAreLocatable() passed after 0.258 seconds.
+✔ Test cancelledIndexDoesNotReturnPartialResult() passed after 3.172 seconds.
+✔ Suite CorpusReportTests passed after 3.173 seconds.
+✔ Suite GlobalReviewTests passed after 3.173 seconds.
+✔ Suite ReviewProjectionTests passed after 3.173 seconds.
+✔ Suite ControlledHistoryTests passed after 3.173 seconds.
+✔ Test corpusCancellationIsPropagated() passed after 3.172 seconds.
+✔ Suite PassageCorpusTests passed after 3.173 seconds.
+✔ Suite SpreadsheetReportTests passed after 3.174 seconds.
+✔ Suite ReportTests passed after 3.174 seconds.
+✔ Test failedOrCancelledExportPreservesDestination() passed after 3.173 seconds.
+✔ Test cancellationStopsBeforeParsing() passed after 2.625 seconds.
+✔ Test cancelledSaveKeepsPreviousFile() passed after 2.214 seconds.
+✔ Suite SourceContextTests passed after 3.173 seconds.
+✔ Test cancelsBeforePublishingWorkbook() passed after 0.269 seconds.
+✔ Suite DOCXParserTests passed after 3.173 seconds.
+✔ Suite VisualComparisonTests passed after 3.174 seconds.
+✔ Suite ProjectStoreTests passed after 3.173 seconds.
+✔ Suite XLSXParserTests passed after 3.174 seconds.
+✔ Test exactResourcesAndIdentifiersHaveSources() passed after 0.264 seconds.
+✔ Suite ComparisonTests passed after 3.179 seconds.
+✔ Test corpusErrorIsNotZero() passed after 3.241 seconds.
+✔ Suite ReviewIntegrityTests passed after 3.242 seconds.
+✔ Test imageInventoryAndHyperlinkHaveDimensionSpecificCoverage() passed after 3.290 seconds.
+✔ Suite SpreadsheetComparisonTests passed after 3.291 seconds.
+✔ Test legacyVersionOneExportsReconstructedPassages() passed after 3.308 seconds.
+✔ Suite ReviewPDFTests passed after 3.310 seconds.
+✔ Test failedIndexHasExplicitDenominatorAndUnknownExclusions() passed after 3.316 seconds.
+✔ Test refusesOversizedRetainedModelsBeforePublishingCorpus() passed after 6.037 seconds.
+✔ Suite ReviewRegressionTests passed after 6.039 seconds.
+✔ Test run with 108 tests in 17 suites passed after 6.040 seconds.

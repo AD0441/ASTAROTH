@@ -1,0 +1,1 @@
+PASS: adquisición XLSX esquema3; cambio Excel/DOCX compatible; fuentes y nota dirigidas; enlace visual preservado; cancelación atómica; guardado y reapertura MainActor.

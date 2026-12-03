@@ -1,6 +1,6 @@
 # ASTAROTH 0.5 · Excel y propuesta de resumen global
 
-Estado al 2026-12-03: Excel/XLSX autorizado por el usuario. El usuario autorizó continuar con Excel y el dashboard propuesto. No se introducen pesos o umbrales de plagio. La app instalada y publicada sigue siendo 0.4.0; este documento no declara funciones implementadas.
+Estado al 2026-12-03: Excel/XLSX autorizado por el usuario. El usuario autorizó continuar con Excel y el dashboard propuesto. No se introducen pesos o umbrales de plagio. La implementación 0.5 está terminada y en validación; la instalación y publicación se registran en STATUS/VALIDATION. Este documento conserva el alcance acordado.
 
 ## Excel: alcance aceptado
 
