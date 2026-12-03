@@ -46,7 +46,10 @@ struct PassageComparisonView: View {
                         if let selected { PassageDetail(workspace:workspace,passage:selected,visible:visible).id(selected.id) }
                     }
                 }
-                Text("\(visible.count) de \(report.passages.count) pasajes mostrados. \(report.coverage)").font(.caption).foregroundStyle(.secondary).padding(12)
+                VStack(alignment:.leading,spacing:6) {
+                    Text("\(visible.count) de \(report.passages.count) pasajes mostrados.")
+                    DisclosureGroup("Ver cobertura y límites") { Text(report.coverage) }
+                }.font(.caption).foregroundStyle(.secondary).padding(12)
             } else {
                 ContentUnavailableView("Actualiza la comparación",systemImage:"text.magnifyingglass",description:Text("Calcula el par para obtener pasajes completos."))
             }
@@ -88,8 +91,11 @@ struct PassageDetail: View {
                         Divider()
                         HStack { Label("Coincidencias de grupos con la referencia",systemImage:"doc.text").font(.headline); HelpButton(topic:.reference) }
                         Text("El texto subrayado pertenece a grupos de tres palabras presentes en la referencia: \(passage.referenceGrams) de \(passage.words-2) grupos del pasaje. No implica que todo el pasaje provenga de allí.").font(.callout).foregroundStyle(.secondary)
-                        ForEach(passage.referenceLocations,id:\.self) { location in
-                            Button("Revisar referencia · " + reference.name) { workspace.sourceSelection=SourceSelection(document:reference,location:location) }.buttonStyle(.link)
+                        if let first=passage.referenceLocations.first { referenceLink(reference,first) }
+                        if passage.referenceLocations.count > 1 {
+                            DisclosureGroup("Otras ubicaciones de ejemplo (\(passage.referenceLocations.count-1))") {
+                                ForEach(Array(passage.referenceLocations.dropFirst()),id:\.self) { referenceLink(reference,$0) }
+                            }
                         }
                     }
                     Divider()
@@ -97,6 +103,11 @@ struct PassageDetail: View {
                 }.padding(20)
             }
         }
+    }
+    private func referenceLink(_ reference:DocumentSnapshot,_ location:Location) -> some View {
+        Button("Revisar referencia · " + reference.name + " · palabras \((location.tokenStart ?? 0)+1)…\((location.tokenStart ?? 0)+(location.tokenCount ?? 3))") {
+            workspace.sourceSelection=SourceSelection(document:reference,location:location)
+        }.buttonStyle(.link)
     }
     private func column(_ side:String,_ document:DocumentSnapshot?,_ value:PassageSide) -> some View {
         VStack(alignment:.leading,spacing:10) {

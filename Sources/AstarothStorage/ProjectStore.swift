@@ -72,13 +72,18 @@ public enum ProjectStore {
         let data=try encoded(project)
         let notes=try JSONEncoder().encode(project.reviewEvents ?? []).count
         // Reserve the remaining journal allocation before publishing derived results.
-        guard data.count + max(0,notebookBytes-notes) + 1024*1024 <= 160*1024*1024 else { throw AstarothError.limit("representación del proyecto; se conservó el resultado anterior") }
+        let unusedJournal: Int=max(0,notebookBytes-notes)
+        let requiredBytes: Int=data.count+unusedJournal
+        let analysisCeiling: Int=159*1024*1024
+        guard requiredBytes <= analysisCeiling else { throw AstarothError.limit("representación del proyecto; se conservó el resultado anterior") }
         try Task.checkCancellation()
     }
     @concurrent public static func reviewCapacity(_ project: Project) async throws -> Int {
         var compact=project; compact.schema=2
         let bytes=try encoded(compact).count, notes=try JSONEncoder().encode(project.reviewEvents ?? []).count
-        return min(notebookBytes,max(0,160*1024*1024-bytes+notes-1024*1024))
+        let sourceBytes: Int=bytes-notes
+        let available: Int=159*1024*1024-sourceBytes
+        return min(notebookBytes,max(0,available))
     }
     public static func checkNotebook(_ events: [ReviewEvent], limit: Int = notebookBytes) throws {
         guard try JSONEncoder().encode(events).count <= limit else { throw AstarothError.limit("8 MiB del cuaderno; se conserva el borrador") }
