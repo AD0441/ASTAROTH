@@ -11,9 +11,9 @@ struct MatrixView: View {
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
             HStack { Text("Matriz del corpus").font(.largeTitle).fontWeight(.semibold); HelpButton(topic:.matrix); Spacer(); Button("Calcular matriz",action:workspace.analyzeCorpus).buttonStyle(.borderedProminent).disabled(docs.count < 2 || workspace.busy != nil) }
-            Text("\(docs.count) documentos · \(docs.count * max(0,docs.count-1)/2) pares posibles. Hasta 40 sujetos, 64 MiB adquiridos y 500 000 tokens en el índice.").font(.callout).foregroundStyle(.secondary)
+            Text("\(docs.count) documentos · \(docs.count * max(0,docs.count-1)/2) pares posibles. Hasta 40 sujetos, 64 MiB adquiridos y 500 000 tokens en el índice.").font(.callout).foregroundStyle(.primary)
             HStack { TextField("Filtrar nombres",text:$query).textFieldStyle(.roundedBorder); Toggle("Ajustado por referencia",isOn:$adjusted).disabled(workspace.reference == nil) }
-            Text("Selecciona una celda para abrir sus evidencias. La intensidad representa Jaccard, no probabilidad de copia. — = pendiente; N/D = unión vacía; Error = no se pudo calcular.").font(.caption).foregroundStyle(.secondary)
+            Text("Selecciona una celda para abrir sus evidencias. La intensidad representa Jaccard, no probabilidad de copia. — = pendiente; N/D = unión vacía; Error = no se pudo calcular.").font(.caption).foregroundStyle(.primary)
             if docs.count < 2 { ContentUnavailableView("Añade al menos dos DOCX",systemImage:"square.grid.3x3",description:Text("Incorpora documentos desde la barra de herramientas o Proyecto.")) }
             else {
                 let lookup=pairs
@@ -57,16 +57,16 @@ struct MatrixView: View {
     private var frequencyTable:some View {
         VStack(alignment:.leading,spacing:10) {
             Text("Elementos comunes del corpus").font(.title2).fontWeight(.semibold)
-            Text("Primeros 200 grupos compartidos, ordenados por frecuencia. Cada documento cuenta una vez. La frecuencia no se descuenta automáticamente; solo la referencia ajusta el texto.").font(.caption).foregroundStyle(.secondary).frame(maxWidth:680,alignment:.leading)
+            Text("Primeros 200 grupos compartidos, ordenados por frecuencia. Cada documento cuenta una vez. La frecuencia no se descuenta automáticamente; solo la referencia ajusta el texto.").font(.caption).foregroundStyle(.primary).frame(maxWidth:680,alignment:.leading)
             ForEach(workspace.project.corpus?.frequencies ?? []) { item in
                 HStack {
                     Text(item.text).textSelection(.enabled).frame(width:360,alignment:.leading)
                     Text("\(item.documents) de \(workspace.project.corpus?.indexedDocumentIDs.count ?? 0) documentos indexados").monospacedDigit()
-                    if item.inReference { Label("Referencia",systemImage:"doc.text").foregroundStyle(.secondary) }
+                    if item.inReference { Label("Referencia",systemImage:"doc.text").foregroundStyle(.primary) }
                 }.font(.callout)
             }
-            if workspace.project.corpus == nil { Text("Calcula la matriz para obtener frecuencias.").foregroundStyle(.secondary) }
-            if workspace.project.corpus?.pairs.contains(where: { $0.issue != nil }) == true { Text("Hay documentos sin índice: sus pares muestran Error. Las frecuencias solo cuentan los archivos indexados correctamente.").font(.caption).foregroundStyle(.secondary) }
+            if workspace.project.corpus == nil { Text("Calcula la matriz para obtener frecuencias.").foregroundStyle(.primary) }
+            if workspace.project.corpus?.pairs.contains(where: { $0.issue != nil }) == true { Text("Hay documentos sin índice: sus pares muestran Error. Las frecuencias solo cuentan los archivos indexados correctamente.").font(.caption).foregroundStyle(.primary) }
         }
     }
 }

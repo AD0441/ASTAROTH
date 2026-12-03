@@ -39,8 +39,8 @@ struct PassageComparisonView: View {
                             VStack(alignment:.leading,spacing:5) {
                                 Text("\(passage.words) palabras consecutivas").fontWeight(.medium)
                                 Text(String(passage.left.text.prefix(100))).lineLimit(3)
-                                if passage.allGramsInReference { Label("Todos sus grupos aparecen en referencia",systemImage:"doc.text").font(.caption).foregroundStyle(.secondary) }
-                                else if passage.referenceGrams > 0 { Text("Incluye tramos de referencia").font(.caption).foregroundStyle(.secondary) }
+                                if passage.allGramsInReference { Label("Todos sus grupos aparecen en referencia",systemImage:"doc.text").font(.caption).foregroundStyle(.primary) }
+                                else if passage.referenceGrams > 0 { Text("Incluye tramos de referencia").font(.caption).foregroundStyle(.primary) }
                             }.padding(.vertical,5).tag(passage.id)
                         }.frame(minWidth:180,idealWidth:220,maxWidth:270)
                         if let selected { PassageDetail(workspace:workspace,passage:selected,visible:visible).id(selected.id) }
@@ -49,7 +49,7 @@ struct PassageComparisonView: View {
                 VStack(alignment:.leading,spacing:6) {
                     Text("\(visible.count) de \(report.passages.count) pasajes mostrados.")
                     DisclosureGroup("Ver cobertura y límites") { Text(report.coverage) }
-                }.font(.caption).foregroundStyle(.secondary).padding(12)
+                }.font(.caption).foregroundStyle(.primary).padding(12)
             } else {
                 ContentUnavailableView("Actualiza la comparación",systemImage:"text.magnifyingglass",description:Text("Calcula el par para obtener pasajes completos."))
             }
@@ -74,7 +74,7 @@ struct PassageDetail: View {
                         Button("Anterior") { workspace.selectedPassageID=visible[index-1].id }.disabled(index == 0)
                         Button("Siguiente") { workspace.selectedPassageID=visible[index+1].id }.disabled(index+1 == visible.count)
                     }
-                    Text("\(passage.words) palabras consecutivas en ambos documentos. Coincidencia normalizada; puntuación original conservada.").font(.callout).foregroundStyle(.secondary)
+                    Text("\(passage.words) palabras consecutivas en ambos documentos. Coincidencia normalizada; puntuación original conservada.").font(.callout).foregroundStyle(.primary)
                     if textPages > 1 {
                         HStack {
                             Button("Texto anterior") { textPage -= 1 }.disabled(textPage == 0)
@@ -90,7 +90,7 @@ struct PassageDetail: View {
                     if let reference=workspace.reference, passage.referenceGrams > 0 {
                         Divider()
                         HStack { Label("Coincidencias de grupos con la referencia",systemImage:"doc.text").font(.headline); HelpButton(topic:.reference) }
-                        Text("El texto subrayado pertenece a grupos de tres palabras presentes en la referencia: \(passage.referenceGrams) de \(passage.words-2) grupos del pasaje. No implica que todo el pasaje provenga de allí.").font(.callout).foregroundStyle(.secondary)
+                        Text("El texto subrayado pertenece a grupos de tres palabras presentes en la referencia: \(passage.referenceGrams) de \(passage.words-2) grupos del pasaje. No implica que todo el pasaje provenga de allí.").font(.callout).foregroundStyle(.primary)
                         if let first=passage.referenceLocations.first { referenceLink(reference,first) }
                         if passage.referenceLocations.count > 1 {
                             DisclosureGroup("Otras ubicaciones de ejemplo (\(passage.referenceLocations.count-1))") {
@@ -113,8 +113,8 @@ struct PassageDetail: View {
         VStack(alignment:.leading,spacing:10) {
             Text(side + " · " + (document?.name ?? "Documento")).font(.headline)
             Text(attributed(value.runs)).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading)
-            if value.text.count > 12000 { Text("Usa Más texto para leer el pasaje completo en páginas de 12 000 caracteres.").font(.caption).foregroundStyle(.secondary) }
-            Text("Palabras \((value.location.tokenStart ?? 0)+1)…\((value.location.tokenStart ?? 0)+(value.location.tokenCount ?? 0)) · " + value.location.part).font(.caption).foregroundStyle(.secondary)
+            if value.text.count > 12000 { Text("Usa Más texto para leer el pasaje completo en páginas de 12 000 caracteres.").font(.caption).foregroundStyle(.primary) }
+            Text("Palabras \((value.location.tokenStart ?? 0)+1)…\((value.location.tokenStart ?? 0)+(value.location.tokenCount ?? 0)) · " + value.location.part).font(.caption).foregroundStyle(.primary)
             if let document { Button("Abrir origen " + side) { workspace.sourceSelection=SourceSelection(document:document,location:value.location) }.buttonStyle(.link) }
         }.frame(maxWidth:.infinity,alignment:.leading)
     }
@@ -124,7 +124,7 @@ struct PassageDetail: View {
             if skip >= run.text.count { skip -= run.text.count; continue }
             let text=String(run.text.dropFirst(skip).prefix(remaining)); skip=0; remaining -= text.count
             var value=AttributedString(text)
-            if run.inReference { value.foregroundColor = .secondary; value.underlineStyle = .single }
+            if run.inReference { value.foregroundColor = .primary; value.underlineStyle = .single }
             result.append(value)
         }
         return result
