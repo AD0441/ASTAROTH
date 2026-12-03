@@ -40,7 +40,7 @@ public struct VisualIndex: Codable, Equatable, Sendable {
     public var totalResources:Int
     public var omitted:Int { max(0,totalResources-images.count) }
     public init(document:DocumentSnapshot,images:[VisualImageRecord]) {
-        documentID=document.id;documentHash=document.sha256;self.images=images;extractionIssues=document.parsed.issues;totalResources=document.parsed.resources.count
+        documentID=document.id;documentHash=document.sha256;self.images=images;extractionIssues=document.parsed.issues.filter { $0 == ExtractionIssue.missingResource };totalResources=document.parsed.resources.count
     }
 }
 public struct VisualMatch: Codable, Equatable, Identifiable, Sendable {

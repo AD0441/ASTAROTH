@@ -9,6 +9,7 @@
   "flat": "flat gray 64x64",
   "invalid": "invalid raster bytes",
   "missing": "one valid raster plus one missing related image",
+  "hyperlink": "valid raster plus external hyperlink that is never opened",
   "editor": "programmatic OOXML media inventory, not Word-authored or layout-rendering control",
   "limits": "ImageIO encoder/decoder and DCT arithmetic can differ across OS/architecture; no statistical calibration or universal crop guarantee"
 }

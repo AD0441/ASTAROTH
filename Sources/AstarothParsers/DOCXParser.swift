@@ -179,7 +179,7 @@ public enum DOCXParser {
         }
         let mediaPaths = Set(linked.filter { $0.kind == "image" }.map(\.path) + parts.keys.filter { $0.hasPrefix("word/media/") })
         let media = mediaPaths.sorted().compactMap { path -> Resource? in
-            guard let bytes = parts[path] else { issues.append("Un recurso relacionado no está presente."); return nil }
+            guard let bytes = parts[path] else { issues.append(ExtractionIssue.missingResource); return nil }
             return Resource(path, bytes.count, Hashing.sha256(bytes))
         }
         for name in ["visibilidad heredada", "campos calculados", "historial completo", "notas al pie/final", "XML no relacionado", "XLSX", "PDF"] { coverage.append(Property(name, nil, .unsupported, Location("", "/"))) }

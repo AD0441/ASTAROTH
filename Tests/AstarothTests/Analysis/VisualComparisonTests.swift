@@ -60,6 +60,12 @@ struct VisualComparisonTests {
         let result=try VisualComparisonEngine.run(a,a)
         #expect(result.partial && result.matches.first?.exactBytes == true)
     }
+    @Test func hyperlinkDoesNotReduceEmbeddedImageCoverage() throws {
+        let document=try snapshot("visual-hyperlink"),a=try VisualIndexBuilder.run(document)
+        #expect(!document.parsed.issues.isEmpty && a.extractionIssues.isEmpty)
+        #expect(a.images.count==1 && a.images[0].issue == nil)
+        #expect(try !VisualComparisonEngine.run(a,a).partial)
+    }
     @Test func cancelledIndexDoesNotReturnPartialResult() async throws {
         let a=try snapshot("visual-base")
         let task=Task { withUnsafeCurrentTask { $0?.cancel() };return try await VisualIndexBuilder.build(a) }
