@@ -36,10 +36,11 @@ public struct VisualIndex: Codable, Equatable, Sendable {
     public var documentID:UUID
     public var documentHash:String
     public var images:[VisualImageRecord]
+    public var extractionIssues:[String]
     public var totalResources:Int
     public var omitted:Int { max(0,totalResources-images.count) }
     public init(document:DocumentSnapshot,images:[VisualImageRecord]) {
-        documentID=document.id;documentHash=document.sha256;self.images=images;totalResources=document.parsed.resources.count
+        documentID=document.id;documentHash=document.sha256;self.images=images;extractionIssues=document.parsed.issues;totalResources=document.parsed.resources.count
     }
 }
 public struct VisualMatch: Codable, Equatable, Identifiable, Sendable {
@@ -59,7 +60,7 @@ public struct VisualReport: Codable, Equatable, Sendable {
     public var matches:[VisualMatch]
     public var omittedMatches:Int
     public var threshold=10
-    public var partial:Bool { left.omitted>0 || right.omitted>0 || omittedMatches>0 || (left.images+right.images).contains { $0.issue != nil } }
+    public var partial:Bool { !left.extractionIssues.isEmpty || !right.extractionIssues.isEmpty || left.omitted>0 || right.omitted>0 || omittedMatches>0 || (left.images+right.images).contains { $0.issue != nil } }
     public static let limits="Hasta 32 recursos por lado y 256 candidatos. Primer fotograma raster, orientación normalizada, transparencia sobre blanco y miniatura de 256 píxeles. Firma DCT de 63 bits; candidato si distancia <= 10. Se contrasta imagen completa contra imagen completa y regiones fijas del otro lado. No cubre cualquier recorte, rotación o cambio de color. No es probabilidad ni atribución de autoría; confirma con los originales."
     public init(left:VisualIndex,right:VisualIndex,matches:[VisualMatch],omittedMatches:Int) { self.left=left;self.right=right;self.matches=matches;self.omittedMatches=omittedMatches }
 }

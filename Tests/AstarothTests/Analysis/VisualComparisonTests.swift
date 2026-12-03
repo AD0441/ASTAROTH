@@ -53,6 +53,13 @@ struct VisualComparisonTests {
         a.images.append(record)
         #expect(throws:AstarothError.limit("32 recursos por lado")) { try VisualComparisonEngine.run(a,a) }
     }
+    @Test func missingRelatedImageKeepsValidResourcesAndPartialCoverage() throws {
+        let a=try VisualIndexBuilder.run(snapshot("visual-missing"))
+        #expect(a.images.count==1 && a.images[0].issue == nil)
+        #expect(!a.extractionIssues.isEmpty)
+        let result=try VisualComparisonEngine.run(a,a)
+        #expect(result.partial && result.matches.first?.exactBytes == true)
+    }
     @Test func cancelledIndexDoesNotReturnPartialResult() async throws {
         let a=try snapshot("visual-base")
         let task=Task { withUnsafeCurrentTask { $0?.cancel() };return try await VisualIndexBuilder.build(a) }

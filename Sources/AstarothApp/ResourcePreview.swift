@@ -24,10 +24,11 @@ struct ResourcePreview: View {
             else if failure != nil { Label("Miniatura no disponible",systemImage:"photo").font(.caption).foregroundStyle(.primary).help(failure ?? "") }
             else { ProgressView().controlSize(.small).accessibilityLabel("Preparando miniatura") }
         }.task(id:document.sha256+resource.part) {
+            image=nil;dimensions="";failure=nil
             do {
                 let preview=try await ThumbnailService.shared.load(document,resource:resource)
                 try Task.checkCancellation(); image=NSImage(data:preview.png); dimensions="\(preview.width) × \(preview.height) píxeles · primer fotograma"
-            } catch is CancellationError {} catch { failure=error.localizedDescription }
+            } catch is CancellationError {} catch { image=nil;dimensions="";failure=error.localizedDescription }
         }
     }
 }

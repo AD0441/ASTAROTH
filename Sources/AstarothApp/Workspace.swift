@@ -253,11 +253,12 @@ struct ReviewDraft {
     }
     private func compare(_ left: DocumentSnapshot, _ right: DocumentSnapshot, target: ReviewContext? = nil) {
         let reference=reference, configuration=project.configuration
+        let existingVisual=project.activePair.flatMap { $0.leftID == left.id && $0.rightID == right.id ? $0.visual : nil }
         perform("Comparando representaciones…") { [self] in
             let result=try await ComparisonEngine.compare(left,right,reference:reference,configuration:configuration)
             let fragments=try await PassageEngine.analyze(left,right,reference:reference)
-            var visual:VisualReport?
-            if target?.targetID.hasPrefix("visual:") == true {
+            var visual=existingVisual
+            if visual == nil, target?.targetID.hasPrefix("visual:") == true {
                 let a=try await VisualIndexBuilder.build(left),b=try await VisualIndexBuilder.build(right)
                 visual=try await VisualComparisonEngine.compare(a,b)
             }
@@ -270,10 +271,10 @@ struct ReviewDraft {
             try Task.checkCancellation(); project=candidate; leftSelection=left.id; rightSelection=right.id
             legacyPassages=nil; visualMode=false; selectedVisualID=nil; dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = .text; section = .comparison
             if let target {
-                if target.targetID.hasPrefix("visual:"), let visual {
+                if target.targetID.hasPrefix("visual:"), visual != nil {
                     visualMode=true;comparisonTab = .resources
                     let id=String(target.targetID.dropFirst(7))
-                    selectedVisualID=visual.matches.first { $0.id == id }?.id
+                    selectedVisualID=id
                 }
                 else if fragments.passages.contains(where: { $0.id == target.targetID }) { selectedPassageID=target.targetID }
                 else if let finding=result.findings.first(where: { $0.id == target.targetID }) {

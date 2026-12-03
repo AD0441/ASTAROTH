@@ -5,6 +5,7 @@ import AstarothCore
 import AstarothAnalysis
 import AstarothParsers
 import AstarothReports
+import AstarothStorage
 
 struct ReviewPDFTests {
     private func project() throws -> Project {
@@ -50,6 +51,29 @@ struct ReviewPDFTests {
         #expect(pdf.string?.contains("Contexto histórico") == true)
         #expect(pdf.string?.contains("NOTA_HISTÓRICA") == true)
         #expect(pdf.string?.contains(a.sha256) == true)
+    }
+    @Test func legacyVersionOneExportsReconstructedPassages() throws {
+        let url=try #require(Bundle.module.url(forResource:"legacy-project-v1",withExtension:"json",subdirectory:"Fixtures"))
+        let p=try ProjectStore.decoded(Data(contentsOf:url))
+        let fragments=try PassageEngine.run(p.documents[0],p.documents[1],reference:p.documents.first { $0.role == .reference })
+        #expect(!fragments.passages.isEmpty)
+        let pdf=try #require(PDFDocument(data:ReviewPDF.data(p)))
+        let text=try #require(pdf.string)
+        #expect(text.contains("Pasajes consecutivos A/B"))
+        for passage in fragments.passages { #expect(text.contains(passage.id)) }
+        #expect(text.contains("Revisión visual pendiente"))
+    }
+    @Test func duplicateFilenamesRemainDistinguishableInMatrixPDF() throws {
+        var p=try project();p.activePair=nil
+        var third=try snapshot("visual-different");third.name="Trabajo.docx"
+        p.documents[0].name="Trabajo.docx";p.documents[1].name="Trabajo.docx";p.documents.append(third)
+        p.corpus=try CorpusEngine.run(p.documents)
+        let pdf=try #require(PDFDocument(data:ReviewPDF.data(p)))
+        let text=try #require(pdf.string)
+        for (index,document) in p.documents.enumerated() {
+            #expect(text.components(separatedBy:"[D\(index+1)]").count>=4)
+            #expect(text.contains(document.id.uuidString))
+        }
     }
     @Test func failedOrCancelledExportPreservesDestination() async throws {
         let url=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString+".pdf")

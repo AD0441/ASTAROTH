@@ -2,6 +2,7 @@ import Foundation
 import CoreGraphics
 import CoreText
 import AstarothCore
+import AstarothAnalysis
 
 public enum ReviewPDF {
     struct Block { enum Style { case title,heading,body,mono };let text:String;let style:Style }
@@ -17,21 +18,31 @@ public enum ReviewPDF {
             let percent=value.score.map { String(format:"%.2f %%",locale:Locale(identifier:"en_US_POSIX"),$0*100) } ?? "No disponible (unión vacía)"
             try add("\(title): \(percent). Grupos compartidos \(value.shared), unión \(value.union); A \(value.left), B \(value.right). Excluidos por referencia: A \(value.excludedLeft), B \(value.excludedRight).")
         }
-        let comparison=project.activePair?.comparison ?? project.comparison
+        let subjects=project.documents.filter { $0.role == .subject }
+        let pair:PairAnalysis?
+        if let active=project.activePair { pair=active }
+        else if let comparison=project.comparison,subjects.count == 2 {
+            pair=PairAnalysis(leftID:subjects[0].id,rightID:subjects[1].id,comparison:comparison,passages:try PassageEngine.run(subjects[0],subjects[1],reference:project.documents.first { $0.role == .reference }))
+        } else { pair=nil }
+        let comparison=pair?.comparison ?? project.comparison
+        func sourceID(_ id:UUID)->String {
+            guard let index=project.documents.firstIndex(where: { $0.id == id }) else { return name(id) }
+            return "[D\(index+1)] "+name(id)
+        }
         guard comparison != nil || project.corpus != nil || !(project.reviewEvents ?? []).isEmpty else { throw AstarothError.invalid("sin resultados o anotaciones para el informe") }
         try add("ASTAROTH",.title);try add("Informe de revisión documental",.heading);try add(project.name,.heading)
         try add("Generado (UTC): "+date.ISO8601Format()+"\nMétodo textual: "+project.configuration.version+" / "+project.configuration.normalization)
         try add("Este informe reúne hechos observados, fuentes y anotaciones manuales. Una coincidencia no demuestra copia, autoría o intención. No es una certificación ni una conclusión automática.")
         try add("Fuentes adquiridas",.heading)
         for document in project.documents {
-            try add(document.name+" - "+(document.role == .reference ? "Referencia común":"Documento a revisar"))
-            try add("SHA-256: "+document.sha256,.mono)
+            try add(sourceID(document.id)+" - "+(document.role == .reference ? "Referencia común":"Documento a revisar"))
+            try add("ID: "+document.id.uuidString+"\nSHA-256: "+document.sha256,.mono)
             try add("Adquisición UTC: "+document.acquiredAt.ISO8601Format()+". Bytes: \(document.bytes.count).")
             for issue in document.parsed.issues { try add("Cobertura de extracción: "+issue) }
         }
         if let comparison {
             try add("Par revisado",.heading)
-            if let pair=project.activePair { try add("A: "+name(pair.leftID)+"\nB: "+name(pair.rightID)) }
+            if let pair { try add("A: "+sourceID(pair.leftID)+"\nB: "+sourceID(pair.rightID)) }
             else {
                 let subjects=project.documents.filter { $0.role == .subject }
                 if subjects.count == 2 { try add("A: "+subjects[0].name+"\nB: "+subjects[1].name) }
@@ -41,7 +52,7 @@ public enum ReviewPDF {
             if let adjusted=comparison.adjusted { try metric("Texto ajustado por referencia",adjusted) }
             else { try add("Sin referencia común para el ajuste textual.") }
             for limit in comparison.limitations { try add(limit) }
-            if let report=project.activePair?.passages {
+            if let report=pair?.passages {
                 try add("Pasajes consecutivos A/B",.heading)
                 try add("\(report.passages.count) pasajes retenidos. Cobertura "+(report.partial ? "parcial. ":"dentro de los límites declarados. ")+report.coverage)
                 for (i,passage) in report.passages.enumerated() {
@@ -67,7 +78,7 @@ public enum ReviewPDF {
                 try add("ID de evidencia: "+finding.id,.mono)
             }
         }
-        if let visual=project.activePair?.visual {
+        if let visual=pair?.visual {
             try add("Revisión visual de imágenes",.heading)
             try add(visual.method+". "+VisualReport.limits)
             try add("Recursos examinados: A \(visual.left.images.count)/\(visual.left.totalResources), B \(visual.right.images.count)/\(visual.right.totalResources). Cobertura "+(visual.partial ? "parcial":"dentro del presupuesto")+". Candidatos omitidos: \(visual.omittedMatches).")
@@ -79,14 +90,16 @@ public enum ReviewPDF {
                 try add("ID visual: "+match.id,.mono)
             }
             for (side,index) in [("A",visual.left),("B",visual.right)] {
+                for issue in index.extractionIssues { try add("Incidencia de extracción "+side+": "+issue) }
                 for image in index.images { if let issue=image.issue { try add(side+" - "+image.resource.part+": "+issue) } }
             }
         }
+        else if comparison != nil { try add("Revisión visual pendiente: no se ejecutó la búsqueda de versiones de imágenes para este par.") }
         if let corpus=project.corpus {
             try add("Matriz del corpus",.heading)
             try add("\(corpus.documentIDs.count) documentos, \(corpus.indexedDocumentIDs.count) indexados, \(corpus.pairs.count) pares. Frecuencia no descontada automáticamente. Error o unión vacía no significan cero.")
             for pair in corpus.pairs {
-                try add(name(pair.leftID)+" / "+name(pair.rightID))
+                try add(sourceID(pair.leftID)+" / "+sourceID(pair.rightID))
                 if let issue=pair.issue { try add("No disponible: "+issue) }
                 else { if let raw=pair.raw { try metric("Bruto",raw) };if let adjusted=pair.adjusted { try metric("Ajustado",adjusted) } }
             }
@@ -97,7 +110,7 @@ public enum ReviewPDF {
         if latest.isEmpty { try add("Sin anotaciones guardadas.") }
         for event in latest {
             try add(event.context.title,.heading)
-            try add((event.context.isAvailable(in:project.documents) ? "Contexto actual":"Contexto histórico")+". A: "+name(event.context.leftID)+". B: "+name(event.context.rightID))
+            try add((event.context.isAvailable(in:project.documents) ? "Contexto actual":"Contexto histórico")+". A: "+sourceID(event.context.leftID)+". B: "+sourceID(event.context.rightID))
             try add("Hash A: "+event.context.leftHash+"\nHash B: "+event.context.rightHash+"\nReferencia: "+(event.context.referenceHash ?? "sin referencia"),.mono)
             try add("Estado manual: "+event.status.rawValue+". Revisor declarado: "+event.author+". Fecha UTC: "+event.recordedAt.ISO8601Format())
             try add(event.note.isEmpty ? "Sin comentario escrito.":event.note)

@@ -28,8 +28,11 @@ struct VisualComparisonView: View {
     let left:DocumentSnapshot
     let right:DocumentSnapshot
     private var report:VisualReport? { workspace.visualReport }
-    private var selected:VisualMatch? { report?.matches.first { $0.id == workspace.selectedVisualID } ?? report?.matches.first }
-    private var selection:Binding<String?> { Binding(get:{ selected?.id },set:{ value in
+    private var selected:VisualMatch? {
+        if let id=workspace.selectedVisualID { return report?.matches.first { $0.id == id } }
+        return report?.matches.first
+    }
+    private var selection:Binding<String?> { Binding(get:{ workspace.selectedVisualID ?? selected?.id },set:{ value in
         if workspace.commitReviewDraft() { workspace.selectedVisualID=value;workspace.reviewDraft=nil }
     }) }
     var body:some View {
@@ -42,6 +45,7 @@ struct VisualComparisonView: View {
                         Text(VisualReport.limits).font(.callout).textSelection(.enabled)
                         if report.omittedMatches>0 { Text("\(report.omittedMatches) candidatos omitidos por el límite de 256.") }
                         ForEach([report.left,report.right],id:\.documentID) { index in
+                            ForEach(index.extractionIssues,id:\.self) { Text("Incidencia de extracción \(index.documentID == left.id ? "A":"B"): "+$0).font(.caption) }
                             if index.omitted>0 { Text("\(index.documentID == left.id ? "A":"B"): \(index.omitted) recursos fuera del presupuesto de 32.") }
                             ForEach(index.images.filter { $0.issue != nil },id:\.resource.part) { image in
                                 Text("\(index.documentID == left.id ? "A":"B") · \(image.resource.part): \(image.issue ?? "")").font(.caption)
@@ -61,6 +65,7 @@ struct VisualComparisonView: View {
                             }.font(.callout).padding(.vertical,6).tag(match.id)
                         }.frame(minWidth:170,idealWidth:210,maxWidth:260).accessibilityLabel("Candidatos visuales")
                         if let selected { detail(selected).frame(minWidth:360) }
+                        else { ContentUnavailableView("Candidato histórico no disponible",systemImage:"photo",description:Text("La búsqueda actual no conserva este candidato. Selecciona otro para revisarlo; la anotación anterior permanece en el cuaderno.")).frame(minWidth:360) }
                     }
                 }
             }.foregroundStyle(.primary)
@@ -94,7 +99,7 @@ struct VisualComparisonView: View {
     private func source(_ side:String,document:DocumentSnapshot,resource:Resource,region:ImageRegion)->some View {
         VStack(alignment:.leading,spacing:9) {
             Text(side+" · "+document.name).font(.headline).lineLimit(3)
-            ResourcePreview(document:document,resource:resource,region:region)
+            ResourcePreview(document:document,resource:resource,region:region).id(document.sha256+resource.part+resource.sha256)
             Button("Abrir origen "+side) { workspace.sourceSelection=SourceSelection(document:document,location:Location(resource.part,"/(bytes)")) }
             Text(resource.part).font(.caption)
             Text("SHA-256: "+resource.sha256).font(.system(.caption,design:.monospaced)).fixedSize(horizontal:false,vertical:true)
