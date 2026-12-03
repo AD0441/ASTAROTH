@@ -1,4 +1,28 @@
-# Validación · 0.3.0 build 4 · 2026-12-03
+# Validación · 0.4.0 build 5 · 2026-12-03
+
+## Evidencia actual 0.4
+
+Apple M1 / 8 GiB, macOS 27.3, Xcode 27.2, Swift 6.4.2. 82 pruebas / 13 suites Debug y Release locales. La CI final [47041842723](https://github.com/AD0441/ASTAROTH/actions/runs/47041842723) sobre `dce0168` pasa Debug, Release, construcción, firma del ZIP reextraído y artefacto Intel con Swift 6.2.4. La primera CI detectó una expresión de varianza demasiado compleja para Swift 6.2; se dividió en pasos aritméticos equivalentes. La descarga Apple Silicon se compila localmente; no se confunde con el artefacto Intel.
+
+Nueve controles OOXML programáticos propios: base, reescalado, JPEG, recorte central, patrón distinto, imagen plana, bytes inválidos, imagen interna ausente e hipervínculo externo. Los controles de transformación encuentran candidatos; el patrón distinto no coincide en este ejemplo. Plano/inválido quedan no disponibles; la identidad de bytes sigue comprobándose. Una imagen interna ausente marca cobertura parcial; un hipervínculo no reduce por sí solo la cobertura de imágenes incorporadas. No hay validación estadística, nuevos documentos Word o promesa sobre cualquier recorte.
+
+Se invirtió temporalmente el umbral visual: fallaron los tres controles de reescalado/JPEG/recorte; se restauró antes de las suites completas. La persistencia reconstruye el resultado desde los originales y rechaza alteraciones. Puede fallar una verificación si cambia la decodificación entre macOS/arquitecturas; no se promete portabilidad universal de firmas.
+
+El PDF se prueba mediante PDFKit: conserva inicio/centro/final de ambos pasajes de 1801 palabras, Unicode, hashes, contexto histórico, últimas notas, fuentes con nombres repetidos y pasajes reconstruidos de un proyecto real de esquema 1. Superar límites o cancelar conserva un destino previo. Se renderizaron e inspeccionaron las cinco páginas del ejemplo público; el rasterizador nativo confirma tinta de encabezado en cada página. No se acredita accesibilidad PDF etiquetada o compatibilidad de todos los lectores.
+
+Un arnés MainActor con Workspace.swift real verifica conservación del resultado visual al repetir el par y abrir una ficha textual, ausencia de herencia al cambiar de par, retorno dirigido desde el cuaderno y cancelación atómica. Fuente y resultado en v04-workspace-*. No equivale a aceptación exhaustiva de controles gráficos.
+
+La revisión independiente de código corrigió conservación del resultado visual, renovación de miniaturas, pasajes de esquema 1, fuentes homónimas y cobertura; su dictamen final resuelve los hallazgos reportados. Se capturaron y abrieron cinco vistas finales: claro, oscuro, ventana mínima, ayuda y cuaderno. QA usa preferencias/identificador separados; UUID y 40 secciones compiladas coinciden con producción, según v04-qa-code-equivalence.json. Los primeros intentos negros o con estado incorrecto se descartaron. La revisión visual independiente devolvió `disposition: ship` en las cinco vistas y las cinco páginas del ejemplo, sin hallazgos materiales. Informe completo en .impeccable/review/v04/finish-review.md; el primer agente no llegó a revisar por límite de uso y se reintentó una vez con contexto nuevo.
+
+La app 0.4.0 / build 5 está instalada en /Applications/Astaroth.app; se conservó respaldo de 0.3. El ejecutable instalado coincide con el paquete local y su ZIP reextraído, todos verificados con firma estricta. Hashes y commit fuente en v04-package.json. SHA-256 del ZIP: `b23419f38e67ae4338dea586c6fc99a775b92bfd761a904dd49fc769b8581f52`.
+
+El documentador independiente comparó capturas, PDF, vistas y registros de paquete: extensión compatible sin tokens nuevos. Preservó DESIGN.md y dejó separada la deuda anterior de documentación (incluido el sidecar ausente). Informe: .impeccable/review/v04/documentation-review.md.
+
+Paneles de guardado/exportación, teclado y VoiceOver integrales, rendimiento de corpus máximos, más versiones de macOS, Developer ID y notarización siguen fuera de la aceptación comprobada. Firma ad hoc, sin entitlement de red. Las notas son manuales; ningún candidato atribuye copia o autoría.
+
+## Registro histórico 0.3
+
+### 0.3.0 build 4 · 2026-12-03
 
 ## Evidencia actual
 

@@ -4,7 +4,7 @@ La ampliación autorizada añade comparación visual raster e informe PDF, mante
 
 El PDF nativo reúne fuentes identificadas, hashes, métricas, pasajes completos, fichas, resultados visuales, matriz y últimas anotaciones. También reconstruye pasajes de proyectos de esquema 1. Hasta 200 páginas / 16 MiB de texto: al excederlos o cancelar no sustituye el destino previo. El historial completo queda en el proyecto y JSON. Método, procedencia y límites: [RELEASE_0_4](RELEASE_0_4.md).
 
-82 pruebas / 13 suites Debug pasan localmente; la candidata Release, la revisión visual y CI se registrarán en [VALIDATION](VALIDATION.md) al completarse. La revisión de código permitió corregir conservación del resultado visual, miniaturas reutilizadas, pasajes antiguos, nombres repetidos y cobertura. No hay calibración estadística ni garantía sobre cualquier recorte.
+82 pruebas / 13 suites Debug y Release pasan localmente y en la CI final Swift 6.2.4. Paquete, revisión visual e instalación se registran en [VALIDATION](VALIDATION.md). La revisión de código permitió corregir conservación del resultado visual, miniaturas reutilizadas, pasajes antiguos, nombres repetidos y cobertura. No hay calibración estadística ni garantía sobre cualquier recorte.
 
 ## Estado histórico 0.3
 

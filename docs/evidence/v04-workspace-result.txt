@@ -1,0 +1,2 @@
+PASS: repetir par y abrir ficha preservan visual; otro par no lo hereda; cuaderno recompone candidato dirigido; cancelación conserva proyecto.
+Arnés MainActor con Workspace.swift real y módulos Debug; no es aceptación de controles gráficos.

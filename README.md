@@ -41,7 +41,7 @@ La referencia descuenta solo grupos de tres palabras del cuerpo actual. Conserva
 
 Capturas finales de 0.4.0 con el corpus sintético: [pasajes y referencia](docs/screenshots/v03-passages-light.png), [ventana pequeña](docs/screenshots/v03-passages-minimum-light.png), [matriz](docs/screenshots/v03-matrix-light.png), [cuaderno](docs/screenshots/v03-notebook-light.png) y [miniaturas](docs/screenshots/v03-resources-light.png). El alcance de la comprobación está en [VALIDATION](docs/VALIDATION.md).
 
-![Pasajes y referencia visible en ASTAROTH](docs/screenshots/v03-passages-light.png)
+![Revisión visual de imágenes en ASTAROTH](docs/screenshots/v04-visual-wide-light.png)
 
 ## Descargar e instalar
 
