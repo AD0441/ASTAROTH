@@ -11,3 +11,9 @@ Regenerar DOCX: `python3 script/make_public_example.py`. Generar proyecto y repo
 Abre `Corpus-sintetico.astaroth`: siete sujetos, una referencia, 21 pares y dos eventos de una anotación artificial. Incluye plantilla compartida, copia con cambio de posición, texto independiente, formato, limpieza y dos ZIP con el mismo raster propio. Todo es sintético.
 
 Regenerar: `python3 script/make_controlled_fixtures.py` y `swift run -c release AstarothBench --corpus-example Tests/AstarothTests/Fixtures docs/examples/Corpus-sintetico.astaroth`. Los JSON/CSV contiguos muestran las exportaciones. No incluyen los documentos de Word creados localmente. El ejemplo anterior `Revision-documental.astaroth` se conserva como compatibilidad histórica.
+
+## Revisión visual e informe 0.4
+
+`Revision-visual-sintetica.astaroth` contiene cuatro sujetos y seis pares: una imagen propia base, un recorte central, JPEG y otro patrón. El par activo conserva un candidato visual y una nota artificial. El PDF contiguo reúne los resultados legibles; JSON conserva los modelos y CSV la matriz. La coincidencia textual 100 % se debe al pequeño texto de control idéntico en los cuatro archivos, no a sus imágenes.
+
+Regenerar los controles: `python3 script/make_visual_docx.py`. Crear proyecto y tres informes: `swift run -c release AstarothBench --review-example Tests/AstarothTests/Fixtures docs/examples/Revision-visual-sintetica.astaroth`. Es un control programático de recursos, sin autoría Word ni calibración estadística. Las firmas pueden depender del decodificador y arquitectura; se verifican al abrir, sin promesa universal entre sistemas.

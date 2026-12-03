@@ -1,4 +1,14 @@
-# Estado · 0.3.0 build 4 · 2026-12-03
+# Estado · 0.4.0 build 5 · 2026-12-03
+
+La ampliación autorizada añade comparación visual raster e informe PDF, manteniendo la entrada DOCX y el procesamiento local. En Recursos se distinguen identidad SHA-256 y candidatos visuales. Se muestran imágenes A/B, región fija probada, fuentes, distancia de 63 bits y anotaciones manuales. Presupuestos: 32 recursos por lado / 256 candidatos; incidencias de inventario y raster declaran cobertura parcial. Un hipervínculo externo no reduce por sí solo la cobertura de imágenes incorporadas.
+
+El PDF nativo reúne fuentes identificadas, hashes, métricas, pasajes completos, fichas, resultados visuales, matriz y últimas anotaciones. También reconstruye pasajes de proyectos de esquema 1. Hasta 200 páginas / 16 MiB de texto: al excederlos o cancelar no sustituye el destino previo. El historial completo queda en el proyecto y JSON. Método, procedencia y límites: [RELEASE_0_4](RELEASE_0_4.md).
+
+82 pruebas / 13 suites Debug pasan localmente; la candidata Release, la revisión visual y CI se registrarán en [VALIDATION](VALIDATION.md) al completarse. La revisión de código permitió corregir conservación del resultado visual, miniaturas reutilizadas, pasajes antiguos, nombres repetidos y cobertura. No hay calibración estadística ni garantía sobre cualquier recorte.
+
+## Estado histórico 0.3
+
+### 0.3.0 build 4 · 2026-12-03
 
 Versión preliminar DOCX local. Implementa la ampliación autorizada: pasajes completos dentro de párrafos, referencia visible, pruebas controladas, cuaderno, matriz y miniaturas raster. No certifica autoría, copia ni infracción académica.
 
