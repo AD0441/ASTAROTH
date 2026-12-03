@@ -39,6 +39,7 @@ raw=b''.join(b'\x00'+bytes([35,74,96])*16+bytes([232,230,217])*16 for _ in range
 png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('!IIBBBBB',32,16,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b'')
 img=parts(paragraph(body));img['word/media/control.png']=png
 save('control-image',img)
+save('control-image-repacked',img,stored=True,reverse=True)
 invalid=dict(img);invalid['word/media/control.png']=b'not an image';save('control-image-invalid',invalid)
 protocol={'synthetic':True,'generator':'script/make_controlled_fixtures.py','editor':'programmatic OOXML; not Microsoft Word','controls':{'base/reference/independent':'same template text and RSID; adjusted text intersection zero','copy':'exact body paragraph retained at a different position','retained/accepted/rejected':'explicit change markup vs synthetic accepted/rejected current views','clean':'core properties removed; body and IDs unchanged','format':'bold markup added; current text preserved','repacked':'ZIP order/compression changed; XML bytes preserved','image':'own deterministic raster 32x16; invalid variant tests decoder failure'}}
 (R/'controlled-protocol.json').write_text(json.dumps(protocol,ensure_ascii=False,indent=2)+'\n')
