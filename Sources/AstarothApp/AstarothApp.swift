@@ -47,7 +47,7 @@ import AstarothCore
                 Button("Exportar JSON…") { workspace.export("json") }.disabled(!workspace.hasExport || workspace.busy != nil)
                 Button("Exportar CSV…") { workspace.export("csv") }.disabled(!workspace.hasExport || workspace.busy != nil)
                 Divider()
-                ForEach(ReviewDimension.allCases) { dimension in
+                ForEach(ReviewProjection.dimensions(for:workspace.leftDocument?.parsed)) { dimension in
                     Button("Ver " + dimension.title) { workspace.review(dimension) }.disabled(workspace.comparison == nil)
                 }
                 Button("Cancelar operación", action: workspace.cancel).keyboardShortcut(".").disabled(workspace.busy == nil)
@@ -67,7 +67,7 @@ struct PreferencesView: View {
             }
             Text("Los documentos se procesan exclusivamente en este Mac. No se utilizan servicios externos ni IA en el análisis.")
                 .font(.callout).foregroundStyle(.secondary)
-            Text("ASTAROTH 0.4.0 · build 5").font(.caption).foregroundStyle(.secondary)
+            Text("ASTAROTH 0.5.0 · build 6").font(.caption).foregroundStyle(.secondary)
         }.padding(24)
     }
 }

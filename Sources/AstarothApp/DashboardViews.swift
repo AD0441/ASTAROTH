@@ -6,45 +6,8 @@ import AstarothAnalysis
 struct ProjectDashboard: View {
     @Bindable var workspace: Workspace
     var body: some View {
-        if workspace.comparison == nil { ProjectView(workspace: workspace) }
-        else {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    HStack(alignment: .top) {
-                        VStack(alignment: .leading, spacing: 7) {
-                            HStack { Text("Resumen del proyecto").font(.largeTitle).fontWeight(.semibold); HelpButton(topic: .overview) }
-                            Text("De la coincidencia a su fuente.").font(.title3).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Button("Guardar…", action: workspace.save).disabled(workspace.busy != nil)
-                    }
-                    TextField("Nombre del proyecto", text: Binding(get: { workspace.project.name }, set: { value in workspace.rename(value) }))
-                        .textFieldStyle(.roundedBorder).frame(maxWidth: 490).disabled(workspace.busy != nil)
-                    if let time = workspace.project.lastRunAt { Text("Última comparación: \(time.formatted(date: .abbreviated, time: .shortened))").font(.caption).foregroundStyle(.secondary) }
-                    DocumentPairSummary(workspace: workspace)
-                    Divider()
-                    if let comparison = workspace.comparison {
-                        HStack { Text("Similitud textual y referencia").font(.title2).fontWeight(.semibold); HelpButton(topic: .text) }
-                        TextMetricChart(comparison: comparison)
-                        HStack {
-                            Button("Revisar texto") { workspace.review(.text) }.buttonStyle(.borderedProminent)
-                            Button("Todas las evidencias") { workspace.evidenceDimension = "Todas"; workspace.section = .evidence }
-                        }
-                    }
-                    Divider()
-                    HStack { Text("Análisis disponibles").font(.title2).fontWeight(.semibold); HelpButton(topic: .coverage) }
-                    DimensionCoverageTable(workspace: workspace)
-                    Text("Los recuentos son hallazgos registrados, no una medida de fuerza probatoria. Cada dimensión conserva su propio método y cobertura.").font(.caption).foregroundStyle(.secondary)
-                    ProjectIssues(documents: workspace.project.documents, errors: workspace.project.errors)
-                    Divider()
-                    HStack {
-                        Text("Simplicidad con impacto. Concéntrate en lo que vale la pena.").font(.caption).foregroundStyle(.secondary)
-                        Spacer()
-                        Menu("Exportar") { Button("Informe PDF…") { workspace.export("pdf") }; Button("Evidencias JSON…") { workspace.export("json") }; Button("Resumen CSV…") { workspace.export("csv") } }.disabled(workspace.busy != nil)
-                    }
-                }.padding(28).frame(maxWidth: 1040, alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
-            }
-        }
+        if workspace.project.documents.isEmpty { ProjectView(workspace: workspace) }
+        else { GlobalDashboard(workspace:workspace) }
     }
 }
 struct DocumentPairSummary: View {
@@ -130,7 +93,7 @@ struct TextMetricChart: View {
 }
 struct DimensionCoverageTable: View {
     let workspace: Workspace
-    private let dimensions = ReviewDimension.allCases.filter { $0 != .overview }
+    private var dimensions:[ReviewDimension] { ReviewProjection.dimensions(for:workspace.leftDocument?.parsed).filter { $0 != .overview } }
     var body: some View {
         Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 14) {
             GridRow { Text("Dimensión"); Text("Documento A"); Text("Documento B"); Text("Hallazgos"); Text("") }.font(.caption).foregroundStyle(.secondary)

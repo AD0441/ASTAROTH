@@ -62,7 +62,7 @@ struct ReviewDraft {
         guard comparison != nil, let pair=project.activePair, pair.leftID == leftDocument?.id, pair.rightID == rightDocument?.id else { return nil }
         return pair.visual
     }
-    var canCompare: Bool { leftDocument != nil && rightDocument != nil && busy == nil }
+    var canCompare: Bool { leftDocument != nil && rightDocument != nil && leftDocument?.format == rightDocument?.format && busy == nil }
     var hasExport: Bool { comparison != nil || project.corpus != nil || !(project.reviewEvents ?? []).isEmpty }
     func rename(_ name: String) { let value = String(name.prefix(200)); if project.name != value { project.name = value; dirty = true } }
     private func resetReviewSelection() {
@@ -71,14 +71,14 @@ struct ReviewDraft {
         rightSelection = project.activePair?.rightID ?? subjects.dropFirst().first?.id
     }
     private func invalidateAnalysis() {
-        project.schema = 2; project.comparison = nil; project.activePair = nil; project.corpus = nil; project.lastRunAt = nil
+        project.schema = project.storageSchema; project.comparison = nil; project.activePair = nil; project.corpus = nil; project.lastRunAt = nil
         legacyPassages = nil; selectedFindingID = nil; selectedPassageID = nil
     }
     func choosePair(left: UUID?, right: UUID?) {
         guard busy == nil, commitReviewDraft() else { return }
         guard let a=subjects.first(where: { $0.id == left }) else { return }
-        let b=subjects.first { $0.id == right && $0.id != a.id } ?? subjects.first { $0.id != a.id }
-        if let b { compare(a,b) }
+        let b=subjects.first { $0.id == right && $0.id != a.id && $0.format==a.format } ?? subjects.first { $0.id != a.id && $0.format==a.format }
+        if let b { compare(a,b) } else { errorMessage="Incorpora otro archivo "+a.format+" para comparar este documento." }
     }
     func openPair(_ left: UUID, _ right: UUID) {
         guard let i = subjects.firstIndex(where: { $0.id == left }), let j = subjects.firstIndex(where: { $0.id == right }), i != j else { return }
@@ -122,7 +122,7 @@ struct ReviewDraft {
         let event=ReviewEvent(context:draft.context,previousID:previous?.id,status:draft.status,note:draft.note,bookmarked:draft.bookmarked,author:author.isEmpty ? "Revisor local" : author)
         let events=(project.reviewEvents ?? [])+[event]
         do { try ProjectStore.checkNotebook(events,limit:reviewCapacity) } catch { errorMessage=error.localizedDescription; return false }
-        project.schema=2; project.reviewEvents=events; reviewDraft?.modified=false; dirty=true
+        project.schema=project.storageSchema; project.reviewEvents=events; reviewDraft?.modified=false; dirty=true
         return true
     }
     func analyzeCorpus() {
@@ -137,7 +137,7 @@ struct ReviewDraft {
                     self.progress=Double(done)/Double(max(1,total))
                 }
             }
-            var candidate=project; candidate.schema=2; candidate.corpus=result; candidate.lastRunAt=Date()
+            var candidate=project; candidate.schema=candidate.storageSchema; candidate.corpus=result; candidate.lastRunAt=Date()
             try await ProjectStore.ensureFits(candidate)
             try Task.checkCancellation(); project=candidate; dirty=true; section = .matrix
             message="Matriz calculada: \(result.pairs.count) pares. Las frecuencias no se descuentan automáticamente."
@@ -206,13 +206,13 @@ struct ReviewDraft {
     }
     func newProject() {
         guard busy == nil, mayReplaceProject() else { return }
-        project = Project(); reviewCapacity=ProjectStore.notebookBytes; resetReviewSelection(); selectedDocument = nil; section = .project; dirty = false; message = "Proyecto nuevo. Incorpora dos DOCX para comenzar."
+        project = Project(); reviewCapacity=ProjectStore.notebookBytes; resetReviewSelection(); selectedDocument = nil; section = .project; dirty = false; message = "Proyecto nuevo. Incorpora dos DOCX o XLSX para comenzar."
     }
     func chooseDocuments(role: DocumentRole) {
         guard busy == nil else { return }
-        let panel = NSOpenPanel(); panel.allowedContentTypes = [UTType(filenameExtension: "docx") ?? .data]
+        let panel = NSOpenPanel(); panel.allowedContentTypes = ["docx","xlsx"].compactMap { UTType(filenameExtension:$0) }
         panel.allowsMultipleSelection = role == .subject; panel.canChooseDirectories = false
-        panel.message = role == .reference ? "Selecciona una plantilla o documento base DOCX." : "Selecciona hasta 40 documentos DOCX para el corpus."
+        panel.message = role == .reference ? "Selecciona una plantilla o documento base DOCX o XLSX." : "Selecciona hasta 40 documentos DOCX o XLSX para el corpus."
         panel.prompt = "Incorporar"
         if panel.runModal() == .OK { importDocuments(panel.urls, role: role) }
     }
@@ -232,7 +232,7 @@ struct ReviewDraft {
                 acquired.append(snapshot); progress = Double(index + 1) / Double(urls.count)
             }
             try Task.checkCancellation()
-            var candidate=project; candidate.schema=2; candidate.documents.append(contentsOf:acquired)
+            var candidate=project; candidate.documents.append(contentsOf:acquired);candidate.schema=candidate.storageSchema
             candidate.comparison=nil; candidate.activePair=nil; candidate.corpus=nil; candidate.lastRunAt=nil
             try await ProjectStore.ensureFits(candidate)
             try Task.checkCancellation(); project=candidate; resetReviewSelection()
@@ -263,13 +263,13 @@ struct ReviewDraft {
                 visual=try await VisualComparisonEngine.compare(a,b)
             }
             try Task.checkCancellation()
-            var candidate=project; candidate.schema=2
+            var candidate=project; candidate.schema=candidate.storageSchema
             candidate.activePair=PairAnalysis(leftID:left.id,rightID:right.id,comparison:result,passages:fragments)
             candidate.activePair?.visual=visual
             candidate.comparison=nil; candidate.lastRunAt=Date()
             try await ProjectStore.ensureFits(candidate)
             try Task.checkCancellation(); project=candidate; leftSelection=left.id; rightSelection=right.id
-            legacyPassages=nil; visualMode=false; selectedVisualID=nil; dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = .text; section = .comparison
+            legacyPassages=nil; visualMode=false; selectedVisualID=nil; dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = left.parsed.workbook == nil ? .text:.spreadsheet; section = .comparison
             if let target {
                 if target.targetID.hasPrefix("visual:"), visual != nil {
                     visualMode=true;comparisonTab = .resources
@@ -298,7 +298,7 @@ struct ReviewDraft {
             }
             let a=try await VisualIndexBuilder.build(left),b=try await VisualIndexBuilder.build(right)
             pair.visual=try await VisualComparisonEngine.compare(a,b)
-            var candidate=project;candidate.schema=2;candidate.activePair=pair;candidate.comparison=nil;candidate.lastRunAt=Date()
+            var candidate=project;candidate.schema=candidate.storageSchema;candidate.activePair=pair;candidate.comparison=nil;candidate.lastRunAt=Date()
             try await ProjectStore.ensureFits(candidate)
             try Task.checkCancellation();project=candidate;dirty=true;leftSelection=left.id;rightSelection=right.id
             visualMode=true;selectedVisualID=pair.visual?.matches.first?.id;reviewDraft=nil;comparisonTab = .resources;section = .comparison
@@ -327,7 +327,7 @@ struct ReviewDraft {
     }
     func openURL(_ url: URL) {
         guard busy == nil else { errorMessage = "Espera a que termine la operación actual antes de abrir otro archivo."; return }
-        if url.pathExtension.lowercased() == "docx" { importDocuments([url], role: .subject); return }
+        if ["docx","xlsx"].contains(url.pathExtension.lowercased()) { importDocuments([url], role: .subject); return }
         guard ["astaroth", "json"].contains(url.pathExtension.lowercased()) else { errorMessage = AstarothError.unsupported.localizedDescription; return }
         guard mayReplaceProject() else { return }
         perform("Verificando proyecto…") { [self] in
@@ -353,6 +353,11 @@ struct ReviewDraft {
             try await ReportExporter.write(snapshot, to: url, format: format)
             message = "Exportación \(format.uppercased()) guardada."
         }
+    }
+    func showActiveEvidence(_ dimension:ReviewDimension,visual:Bool=false) {
+        guard busy == nil,commitReviewDraft(),let pair=project.activePair else {return}
+        leftSelection=pair.leftID;rightSelection=pair.rightID
+        review(dimension);visualMode=visual
     }
     func review(_ dimension: ReviewDimension, finding: Finding? = nil) {
         comparisonTab = dimension

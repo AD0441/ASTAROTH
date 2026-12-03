@@ -1,0 +1,88 @@
+{
+  "runID": 47171026929,
+  "sourceCommit": "bd2178a2741ec01938c39b156d2a8c9055b14448",
+  "url": "https://github.com/AD0441/ASTAROTH/actions/runs/47171026929",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 144484114625,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47171026929,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Debug tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Release tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build local archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify archive after extraction",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "2026-12-03T18:12:15.6645740Z Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+    "2026-12-03T18:15:15.0641440Z Build complete! (168.41s)",
+    "2026-12-03T18:15:24.2823600Z ✔ Test run with 108 tests in 17 suites passed after 8.525 seconds.",
+    "2026-12-03T18:18:10.3568640Z Build complete! (163.82s)",
+    "2026-12-03T18:18:17.7484490Z ✔ Test run with 108 tests in 17 suites passed after 7.162 seconds.",
+    "2026-12-03T18:21:12.8439380Z Bundle temporal verificado: /private/tmp/astaroth-stage.Lm6QYe/Astaroth.app",
+    "2026-12-03T18:21:12.8442040Z Paquete local: /Users/runner/work/ASTAROTH/ASTAROTH/dist/Astaroth-0.5.0.zip",
+    "2026-12-03T18:21:12.8558140Z \u001b[36;1mcodesign --verify --deep --strict \"$VERIFY_DIR/Astaroth.app\"\u001b[0m"
+  ]
+}

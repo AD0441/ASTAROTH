@@ -33,9 +33,14 @@ public enum ReviewPDF {
         try add("ASTAROTH",.title);try add("Informe de revisión documental",.heading);try add(project.name,.heading)
         try add("Generado (UTC): "+date.ISO8601Format()+"\nMétodo textual: "+project.configuration.version+" / "+project.configuration.normalization)
         try add("Este informe reúne hechos observados, fuentes y anotaciones manuales. Una coincidencia no demuestra copia, autoría o intención. No es una certificación ni una conclusión automática.")
+        let global=GlobalReview.build(project)
+        try add("Resumen global",.heading)
+        try add("Archivos sujetos: DOCX \(global.docx), XLSX \(global.xlsx). Pares compatibles \(global.comparable), calculados \(global.calculated), pendientes \(global.pending), parciales \(global.partial).")
+        try add("Anotaciones vigentes \(global.currentAnnotations), requieren contraste \(global.contrast), marcadores \(global.bookmarks). Son estados manuales por contexto, no revisión completa de todos los pares. Contextos históricos: \(global.historicalAnnotations).")
+        try add("Cada métrica conserva su método y denominador. No se promedian texto, fórmulas e imágenes ni se calcula probabilidad de plagio.")
         try add("Fuentes adquiridas",.heading)
         for document in project.documents {
-            try add(sourceID(document.id)+" - "+(document.role == .reference ? "Referencia común":"Documento a revisar"))
+            try add(sourceID(document.id)+" · "+document.format+" - "+(document.role == .reference ? "Referencia común":"Documento a revisar"))
             try add("ID: "+document.id.uuidString+"\nSHA-256: "+document.sha256,.mono)
             try add("Adquisición UTC: "+document.acquiredAt.ISO8601Format()+". Bytes: \(document.bytes.count).")
             for issue in document.parsed.issues { try add("Cobertura de extracción: "+issue) }
@@ -48,11 +53,19 @@ public enum ReviewPDF {
                 if subjects.count == 2 { try add("A: "+subjects[0].name+"\nB: "+subjects[1].name) }
             }
             try add("Identidad binaria del documento: "+(comparison.binaryEqual ? "mismos bytes":"bytes diferentes"))
-            try metric("Texto bruto",comparison.raw)
-            if let adjusted=comparison.adjusted { try metric("Texto ajustado por referencia",adjusted) }
-            else { try add("Sin referencia común para el ajuste textual.") }
+            if let sheet=comparison.spreadsheet {
+                try metric("Valores guardados Excel",sheet.values);try metric("Fórmulas exactas Excel",sheet.formulas);try metric("Patrones A1 Excel",sheet.shifted)
+                if let value=sheet.adjustedValues { try metric("Valores Excel ajustados",value) }
+                if let value=sheet.adjustedFormulas { try metric("Fórmulas Excel ajustadas",value) }
+                if let value=sheet.adjustedShifted { try metric("Patrones A1 ajustados",value) }
+                try add("Cobertura Excel "+(sheet.partial ? "parcial":"dentro del alcance declarado")+". Fuera del método local: A \(sheet.unsupportedFormulasLeft), B \(sheet.unsupportedFormulasRight) fórmulas.")
+            } else {
+                try metric("Texto bruto",comparison.raw)
+                if let adjusted=comparison.adjusted { try metric("Texto ajustado por referencia",adjusted) }
+                else { try add("Sin referencia DOCX compatible para el ajuste textual.") }
+            }
             for limit in comparison.limitations { try add(limit) }
-            if let report=pair?.passages {
+            if comparison.spreadsheet == nil, let report=pair?.passages {
                 try add("Pasajes consecutivos A/B",.heading)
                 try add("\(report.passages.count) pasajes retenidos. Cobertura "+(report.partial ? "parcial. ":"dentro de los límites declarados. ")+report.coverage)
                 for (i,passage) in report.passages.enumerated() {
@@ -73,7 +86,13 @@ public enum ReviewPDF {
                 for source in finding.sources {
                     try add("Lado "+source.side+" - SHA-256: "+source.sha256,.mono)
                     try add(String(source.value.prefix(2000))+(source.value.count>2000 ? "\n[Valor abreviado; consulta el proyecto o JSON.]":""))
-                    for location in source.locations { try add(location.label,.mono) }
+                    if let occurrences=source.occurrences {
+                        for occurrence in occurrences {
+                            try add(occurrence.location.label,.mono)
+                            try add(String(occurrence.value.prefix(2000))+(occurrence.value.count>2000 ? "\n[Ocurrencia abreviada; consulta la celda original.]":""))
+                        }
+                    }
+                    for location in source.locations where source.occurrences?.contains(where:{$0.location==location}) != true { try add(location.label,.mono) }
                 }
                 try add("ID de evidencia: "+finding.id,.mono)
             }
@@ -101,7 +120,13 @@ public enum ReviewPDF {
             for pair in corpus.pairs {
                 try add(sourceID(pair.leftID)+" / "+sourceID(pair.rightID))
                 if let issue=pair.issue { try add("No disponible: "+issue) }
-                else { if let raw=pair.raw { try metric("Bruto",raw) };if let adjusted=pair.adjusted { try metric("Ajustado",adjusted) } }
+                else if let sheet=pair.spreadsheet {
+                    try metric("Valores Excel",sheet.values);try metric("Fórmulas Excel",sheet.formulas);try metric("Patrones A1 Excel",sheet.shifted)
+                    if let value=sheet.adjustedValues { try metric("Valores Excel ajustados",value) }
+                    if let value=sheet.adjustedFormulas { try metric("Fórmulas Excel ajustadas",value) }
+                    if let value=sheet.adjustedShifted { try metric("Patrones A1 ajustados",value) }
+                    if sheet.partial { try add("Cobertura Excel parcial.") }
+                } else { if let raw=pair.raw { try metric("Bruto",raw) };if let adjusted=pair.adjusted { try metric("Ajustado",adjusted) } }
             }
         }
         try add("Cuaderno: anotaciones manuales",.heading)

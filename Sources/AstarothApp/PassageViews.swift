@@ -10,7 +10,7 @@ struct PairSelectors: View {
                 ForEach(workspace.subjects) { Text($0.name).tag(Optional($0.id)) }
             }
             Picker("Documento B", selection: Binding(get: { workspace.rightDocument?.id }, set: { workspace.choosePair(left:workspace.leftDocument?.id,right:$0) })) {
-                ForEach(workspace.subjects.filter { $0.id != workspace.leftDocument?.id }) { Text($0.name).tag(Optional($0.id)) }
+                ForEach(workspace.subjects.filter { $0.id != workspace.leftDocument?.id && $0.format==workspace.leftDocument?.format }) { Text($0.name).tag(Optional($0.id)) }
             }
         }.disabled(workspace.busy != nil)
     }

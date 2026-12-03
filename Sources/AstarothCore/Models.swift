@@ -5,7 +5,7 @@ public enum AstarothError: Error, LocalizedError, Equatable, Sendable {
     case unsupported, invalid(String), limit(String), changedSource, schema, integrity
     public var errorDescription: String? {
         switch self {
-        case .unsupported: "Formato no admitido. Selecciona un archivo DOCX."
+        case .unsupported: "Formato no admitido. Selecciona un archivo DOCX o XLSX."
         case .invalid(let detail): "No se pudo inspeccionar el documento: \(detail)"
         case .limit(let detail): "Límite de seguridad excedido: \(detail)."
         case .changedSource: "El archivo cambió durante la adquisición. Reintenta con una copia estable."
@@ -85,6 +85,7 @@ public struct StructureBlock: Codable, Equatable, Sendable {
 }
 public struct ParsedDocument: Codable, Equatable, Sendable {
     public static let version = "docx-1"
+    public var workbook:SpreadsheetBook?
     public var parserVersion = version
     public var mainPart: String
     public var properties: [Property]
@@ -110,6 +111,7 @@ public struct DocumentSnapshot: Codable, Equatable, Identifiable, Sendable {
     public var acquiredAt: Date
     public var fileModifiedAt: Date?
     public var parsed: ParsedDocument
+    public var format:String { parsed.workbook == nil ? "DOCX":"XLSX" }
     public init(name: String, role: DocumentRole, bytes: Data, acquiredAt: Date, fileModifiedAt: Date?, parsed: ParsedDocument) {
         id = UUID(); self.name = name; self.role = role; self.bytes = bytes; sha256 = Hashing.sha256(bytes)
         self.acquiredAt = acquiredAt; self.fileModifiedAt = fileModifiedAt; self.parsed = parsed
@@ -121,12 +123,20 @@ public struct AnalysisConfiguration: Codable, Equatable, Sendable {
     public var ngramSize = 3
     public init() {}
 }
+public struct SourceOccurrence: Codable, Equatable, Identifiable, Sendable {
+    public var value:String
+    public var location:Location
+    public var id:String { location.label }
+    public init(value:String,location:Location) {self.value=value;self.location=location}
+}
 public struct SourceEvidence: Codable, Equatable, Sendable {
+    public var occurrences:[SourceOccurrence]?
     public var side: String
     public var sha256: String
     public var value: String
     public var locations: [Location]
-    public init(_ side: String, _ sha256: String, _ value: String, _ locations: [Location]) {
+    public init(_ side: String, _ sha256: String, _ value: String, _ locations: [Location],occurrences:[SourceOccurrence]?=nil) {
+        self.occurrences=occurrences
         self.side = side; self.sha256 = sha256; self.value = value; self.locations = locations
     }
 }
@@ -144,7 +154,7 @@ public struct Finding: Codable, Equatable, Identifiable, Sendable {
     public init(dimension: String, description: String, sources: [SourceEvidence], method: String, numerator: Int, denominator: Int, coverage: String, limitations: String) {
         self.dimension = dimension; self.description = description; self.sources = sources; self.method = method
         self.numerator = numerator; self.denominator = denominator; self.coverage = coverage; self.limitations = limitations
-        let seed = dimension + "|" + description + "|" + sources.map { $0.sha256 + $0.value + $0.locations.map(\.label).joined() }.joined(separator: "|")
+        let seed = dimension + "|" + description + "|" + sources.map { $0.sha256 + $0.value + $0.locations.map(\.label).joined()+($0.occurrences?.map { $0.value+$0.location.label }.joined() ?? "") }.joined(separator: "|")
         id = Hashing.sha256(Data(seed.utf8))
     }
 }
@@ -162,6 +172,7 @@ public struct TextMetric: Codable, Equatable, Sendable {
     }
 }
 public struct Comparison: Codable, Equatable, Sendable {
+    public var spreadsheet:SpreadsheetMetrics?
     public var configuration: AnalysisConfiguration
     public var leftHash: String
     public var rightHash: String
@@ -187,5 +198,6 @@ public struct Project: Codable, Equatable, Sendable {
     public var comparison: Comparison?
     public var errors: [String] = []
     public var lastRunAt: Date?
+    public var storageSchema:Int { max(schema,documents.contains { $0.parsed.workbook != nil } ? 3:2) }
     public init(name: String = "Proyecto sin título") { self.name = name }
 }

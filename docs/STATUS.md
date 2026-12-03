@@ -1,4 +1,14 @@
-# Estado · 0.4.0 build 5 · 2026-12-03
+# Estado · 0.5.0 build 6 · 2026-12-03
+
+Excel/XLSX y Resumen global implementados dentro de la ampliación autorizada. Se conservan originales y hashes; hojas/celdas, valores guardados, fórmulas y sus fuentes. Tres métricas independientes: valores tipados exactos, fórmulas normales exactas y patrones locales A1 acotados. Sin ejecutar fórmulas ni vínculos. Una caché puede estar desactualizada. La referencia del mismo formato ajusta cada método; un par DOCX/XLSX se declara no comparable.
+
+El Resumen global reúne cobertura, pares calculados y pendientes, estados parciales/error, notas vigentes y marcadores. Ordena por el método elegido y por atención manual, con acceso al par y a los pasajes/imágenes ya calculados del par activo. No suma métodos ni calcula probabilidad de plagio. El PDF, JSON3 y CSV incluyen Excel; el esquema 3 conserva compatibilidad de proyectos DOCX 1/2, incluso al migrarlos.
+
+108 pruebas / 17 suites Debug y Release locales; revisión independiente de corrección aprobada. Presupuesto de expansión lógica XLSX de 32 MiB antes de serializar, con prueba de mutación detectada. Controles OOXML programáticos propios, no compatibilidad amplia certificada con editores. Alcance y límites: [RELEASE_0_5](RELEASE_0_5.md). App instalada en Aplicaciones con respaldo de la anterior; ejecutable idéntico al paquete Apple Silicon reextraído y firma estricta válida. Revisión visual: `ship` tras corregir el botón al ancho mínimo. CI final Swift 6.2.4 correcta: 108 pruebas Debug/Release, paquete y firma tras reextracción. Descarga y evidencia en [VALIDATION](VALIDATION.md).
+
+## Estado histórico 0.4
+
+### 0.4.0 build 5 · 2026-12-03
 
 La ampliación autorizada añade comparación visual raster e informe PDF, manteniendo la entrada DOCX y el procesamiento local. En Recursos se distinguen identidad SHA-256 y candidatos visuales. Se muestran imágenes A/B, región fija probada, fuentes, distancia de 63 bits y anotaciones manuales. Presupuestos: 32 recursos por lado / 256 candidatos; incidencias de inventario y raster declaran cobertura parcial. Un hipervínculo externo no reduce por sí solo la cobertura de imágenes incorporadas.
 

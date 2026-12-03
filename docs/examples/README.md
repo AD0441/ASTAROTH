@@ -17,3 +17,11 @@ Regenerar: `python3 script/make_controlled_fixtures.py` y `swift run -c release 
 `Revision-visual-sintetica.astaroth` contiene cuatro sujetos y seis pares: una imagen propia base, un recorte central, JPEG y otro patrón. El par activo conserva un candidato visual y una nota artificial. El PDF contiguo reúne los resultados legibles; JSON conserva los modelos y CSV la matriz. La coincidencia textual 100 % se debe al pequeño texto de control idéntico en los cuatro archivos, no a sus imágenes.
 
 Regenerar los controles: `python3 script/make_visual_docx.py`. Crear proyecto y tres informes: `swift run -c release AstarothBench --review-example Tests/AstarothTests/Fixtures docs/examples/Revision-visual-sintetica.astaroth`. Es un control programático de recursos, sin autoría Word ni calibración estadística. Las firmas pueden depender del decodificador y arquitectura; se verifican al abrir, sin promesa universal entre sistemas.
+
+## Excel y Resumen global 0.5
+
+Abre `Corpus-Excel-sintetico.astaroth`: cuatro XLSX, dos DOCX y una referencia XLSX. Quince pares: siete compatibles (seis Excel y uno Word), ocho de formatos distintos. El par activo conserva valores compartidos, fórmulas desplazadas tres filas, un recurso PNG idéntico y una nota de contraste artificial. La métrica de valores puede coincidir aunque la fórmula guardada sea distinta; las tres medidas se presentan por separado. `xlsx-copy` fue generado de forma independiente con el mismo contenido lógico; su nombre no afirma identidad de bytes ZIP.
+
+[PDF del ejemplo](Corpus-Excel-sintetico.pdf), JSON y CSV contiguos incluyen resumen global, métodos, denominadores, hojas/celdas y últimas notas. Son controles OOXML programáticos propios, sin atribuir autoría Microsoft Excel ni compatibilidad amplia con todos los editores. Los resultados guardados de fórmulas son cachés artificiales; ASTAROTH no los recalcula. El recurso de control se inventaría en `xl/media` sin afirmar su colocación visual en una hoja.
+
+Regenerar: `python3 script/make_xlsx_fixtures.py` (requiere los controles DOCX/visuales existentes), después `swift run AstarothBench --xlsx-example Tests/AstarothTests/Fixtures docs/examples/Corpus-Excel-sintetico.astaroth`. Los ejemplos históricos se conservan.

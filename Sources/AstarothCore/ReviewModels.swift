@@ -54,6 +54,7 @@ public struct PairAnalysis: Codable, Equatable, Sendable {
     }
 }
 public struct CorpusPair: Codable, Equatable, Identifiable, Sendable {
+    public var spreadsheet:SpreadsheetMetrics?
     public var leftID: UUID
     public var rightID: UUID
     public var raw: TextMetric?

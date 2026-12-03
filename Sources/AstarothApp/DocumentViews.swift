@@ -12,14 +12,14 @@ struct DocumentsView: View {
         if workspace.project.documents.isEmpty {
             ContentUnavailableView {
                 Label("Aún no hay documentos", systemImage: "doc.on.doc")
-            } description: { Text("Incorpora DOCX para inspeccionar su texto, propiedades y estructura.") }
+            } description: { Text("Incorpora DOCX o XLSX para inspeccionar texto, celdas, propiedades y estructura.") }
             actions: { Button("Incorporar documentos…") { workspace.chooseDocuments(role: .subject) }.disabled(workspace.busy != nil) }
         } else {
             HSplitView {
                 List(workspace.project.documents, selection: $workspace.selectedDocument) { document in
                     VStack(alignment: .leading, spacing: 5) {
                         Label(document.name, systemImage: document.role == .reference ? "doc.text" : "doc").lineLimit(2)
-                        Text(document.role == .reference ? "Referencia · DOCX" : "Documento · DOCX").font(.caption).foregroundStyle(.secondary)
+                        Text((document.role == .reference ? "Referencia · ":"Documento · ")+document.format).font(.caption).foregroundStyle(.secondary)
                         Text("\(document.bytes.count.formatted()) bytes · \(document.parsed.issues.isEmpty ? "Inspeccionado" : "Parcial")").font(.caption).foregroundStyle(.secondary)
                     }.padding(.vertical, 5).tag(document.id)
                 }.frame(minWidth: 220, idealWidth: 245, maxWidth: 300)
@@ -44,7 +44,7 @@ struct DocumentInspector: View {
                 if let modified = document.fileModifiedAt { Text("Modificación en sistema de archivos: \(modified.formatted(date: .abbreviated, time: .standard))").font(.caption).foregroundStyle(.secondary) }
             }.padding(.horizontal, 20).padding(.top, 20)
             Picker("Inspección", selection: $tab) {
-                ForEach(["Propiedades", "Texto", "Estructura", "Cobertura"], id: \.self) { Text(LocalizedStringKey($0)).tag($0) }
+                ForEach(["Propiedades", document.parsed.workbook == nil ? "Texto":"Celdas", "Estructura", "Cobertura"], id: \.self) { Text(LocalizedStringKey($0)).tag($0) }
             }.pickerStyle(.segmented).padding(.horizontal, 20)
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 16) {
@@ -63,6 +63,7 @@ struct DocumentInspector: View {
                             Divider()
                         }
                         Text("Hasta 2000 propiedades visibles; JSON conserva todas las extraídas.").font(.caption).foregroundStyle(.secondary)
+                    case "Celdas": SpreadsheetCellsView(document:document) { source=SourceSelection(document:document,location:$0) }
                     case "Texto":
                         Text("Texto extraído. No es un renderizado completo de Word. Las inserciones también forman parte del texto actual; sus rastros se muestran por separado.").font(.callout).foregroundStyle(.secondary)
                         ForEach(Array(document.parsed.segments.prefix(1000))) { segment in
@@ -76,7 +77,7 @@ struct DocumentInspector: View {
                         }
                         Text("Hasta 1000 segmentos visibles; exportación JSON sin esta abreviación.").font(.caption).foregroundStyle(.secondary)
                     case "Estructura":
-                        Text("Bloques en orden de aparición y estilos explícitos. No representa el diseño visual de Word.").foregroundStyle(.secondary)
+                        Text("Bloques en orden de aparición y estilos explícitos. No representa el diseño visual de Word o Excel.").foregroundStyle(.secondary)
                         ForEach(Array(document.parsed.structure.prefix(1000)), id: \.source) { block in
                             HStack { Text(block.signature).font(.system(.body, design: .monospaced)); Spacer(); Button("Origen") { source = SourceSelection(document: document, location: block.source) }.buttonStyle(.link) }
                         }
@@ -136,7 +137,7 @@ struct SourceView: View {
             Text("Parte original en texto · vista abreviada a 100 000 caracteres").font(.headline)
             ScrollView([.horizontal, .vertical]) { Text(rawPart).font(.system(.caption, design: .monospaced)).textSelection(.enabled).padding(12) }
                 .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(nsColor: .textBackgroundColor))
-            Text("Vista de inspección, sin ejecutar contenido ni resolver enlaces. No es el documento renderizado por Word.").font(.caption).foregroundStyle(.secondary)
+            Text("Vista de inspección, sin ejecutar contenido ni resolver enlaces. No es el documento renderizado por Word o Excel.").font(.caption).foregroundStyle(.secondary)
         }.padding(24).frame(minWidth: 720, idealWidth: 850, minHeight: 560, idealHeight: 650)
             .task(id: selection.id) {
                 do {

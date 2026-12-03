@@ -1,5 +1,6 @@
 import Foundation
 import AstarothCore
+import AstarothAnalysis
 
 public enum ReportExporter {
     public static func json(_ project: Project) throws -> Data {
@@ -9,7 +10,7 @@ public enum ReportExporter {
             var id: UUID; var name: String; var role: DocumentRole; var sha256: String; var bytes: Int; var acquiredAt: Date; var fileModifiedAt: Date?; var parsed: ParsedDocument
         }
         struct Report: Codable {
-            var schema=2
+            var schema=3
             var project:String
             var sources:[Source]
             var runAt:Date?
@@ -33,12 +34,14 @@ public enum ReportExporter {
         let subjects=project.documents.filter { $0.role == .subject }
         var pairs=project.corpus?.pairs ?? []
         if pairs.isEmpty, let pair=project.activePair {
-            pairs=[CorpusPair(leftID:pair.leftID,rightID:pair.rightID,raw:pair.comparison.raw,adjusted:pair.comparison.adjusted,binaryEqual:pair.comparison.binaryEqual)]
+            var row=CorpusPair(leftID:pair.leftID,rightID:pair.rightID,raw:pair.comparison.spreadsheet == nil ? pair.comparison.raw:nil,adjusted:pair.comparison.adjusted,binaryEqual:pair.comparison.binaryEqual)
+            row.spreadsheet=pair.comparison.spreadsheet;pairs=[row]
         } else if pairs.isEmpty, let c=project.comparison, subjects.count == 2 {
-            pairs=[CorpusPair(leftID:subjects[0].id,rightID:subjects[1].id,raw:c.raw,adjusted:c.adjusted,binaryEqual:c.binaryEqual)]
+            var row=CorpusPair(leftID:subjects[0].id,rightID:subjects[1].id,raw:c.spreadsheet == nil ? c.raw:nil,adjusted:c.adjusted,binaryEqual:c.binaryEqual)
+            row.spreadsheet=c.spreadsheet;pairs=[row]
         }
         guard !pairs.isEmpty else { throw AstarothError.invalid("no hay pares calculados para CSV; exporta el cuaderno mediante JSON") }
-        let header=["proyecto","documento_A","documento_B","hash_A","hash_B","identidad_binaria","3gramas_comunes","3gramas_union","jaccard_bruto","jaccard_ajustado","excluidos_A","excluidos_B","metodo","limites","estado_par","anotaciones_manuales"]
+        let header=["proyecto","documento_A","documento_B","hash_A","hash_B","identidad_binaria","3gramas_comunes","3gramas_union","jaccard_bruto","jaccard_ajustado","excluidos_A","excluidos_B","metodo","limites","estado_par","anotaciones_manuales","formato_A","formato_B","excel_valores","excel_valores_ajustados","excel_formulas","excel_formulas_ajustadas","excel_patrones_a1","excel_patrones_ajustados","excel_cobertura_parcial"]
         let limitations="Grupos únicos de tres palabras; no autoría ni infracción. Frecuencia no descontada. Anotaciones manuales separadas de evidencias."
         var rows=[header]
         for pair in pairs {
@@ -52,7 +55,10 @@ public enum ReportExporter {
             let notes=Set(matchingNotes.map { $0.context.key }).count
             let excludedLeft=pair.adjusted.map { String($0.excludedLeft) } ?? (pair.raw == nil ? "" : "0")
             let excludedRight=pair.adjusted.map { String($0.excludedRight) } ?? (pair.raw == nil ? "" : "0")
-            let row:[String]=[project.name,a?.name ?? "",b?.name ?? "",a?.sha256 ?? "",b?.sha256 ?? "",String(pair.binaryEqual),pair.raw.map { String($0.shared) } ?? "",pair.raw.map { String($0.union) } ?? "",rawScore,adjustedScore,excludedLeft,excludedRight,project.configuration.version,limitations,pair.issue ?? (pair.raw?.score == nil ? "no disponible" : "calculado"),String(notes)]
+            var row:[String]=[project.name,a?.name ?? "",b?.name ?? "",a?.sha256 ?? "",b?.sha256 ?? "",String(pair.binaryEqual),pair.raw.map { String($0.shared) } ?? "",pair.raw.map { String($0.union) } ?? "",rawScore,adjustedScore,excludedLeft,excludedRight,pair.spreadsheet == nil ? project.configuration.version:"xlsx-compare-1",pair.spreadsheet == nil ? limitations:SpreadsheetEngine.limits,pair.issue ?? (pair.spreadsheet != nil ? "calculado":pair.raw?.score == nil ? "no disponible" : "calculado"),String(notes)]
+            let sheet=pair.spreadsheet
+            func score(_ value:TextMetric?)->String { value?.score.map { String($0) } ?? "no disponible" }
+            row += [a?.format ?? "",b?.format ?? "",score(sheet?.values),score(sheet?.adjustedValues),score(sheet?.formulas),score(sheet?.adjustedFormulas),score(sheet?.shifted),score(sheet?.adjustedShifted),sheet.map { String($0.partial) } ?? "no aplicable"]
             rows.append(row)
         }
         return Data((rows.map { $0.map(csvCell).joined(separator:",") }.joined(separator:"\r\n")+"\r\n").utf8)

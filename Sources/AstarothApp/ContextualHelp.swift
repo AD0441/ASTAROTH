@@ -2,9 +2,11 @@ import SwiftUI
 import AstarothAnalysis
 
 enum HelpTopic: String, CaseIterable {
-    case visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
+    case global, spreadsheet, visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
     var title: String {
         switch self {
+        case .global: "¿Cómo leo el resumen global?"
+        case .spreadsheet: "¿Qué compara Excel?"
         case .visual: "¿Cómo se busca parecido visual?"
         case .report: "¿Qué incluye el informe PDF?"
         case .matrix: "¿Cómo leo la matriz?"
@@ -25,9 +27,11 @@ enum HelpTopic: String, CaseIterable {
     }
     var explanation: String {
         switch self {
+        case .global: "Reúne los documentos, pares calculados y pendientes, cobertura y anotaciones. Elige una métrica para ordenar los pares y abre sus fuentes. La atención manual viene de tus notas marcadas como requiere contraste."
+        case .spreadsheet: "Compara valores guardados, fórmulas exactas y patrones de referencias locales. Conserva la hoja y celda de cada coincidencia. Un resultado guardado puede venir de un cálculo anterior."
         case .visual: "Busca imágenes que podrían ser versiones de otra, aunque cambie el tamaño, la compresión o una parte recortada. Presenta candidatos para que compares las miniaturas y abras sus fuentes."
         case .report: "Reúne el par revisado, sus pasajes completos, fuentes, resultados visuales, matriz y últimas anotaciones guardadas en un documento que puedes compartir."
-        case .matrix: "Cada fila y columna es un documento. Una celda muestra cuánto texto comparten esos dos archivos según el método de la app. Pulsa la celda para revisar sus evidencias."
+        case .matrix: "Cada fila y columna es un documento. Una celda muestra las coincidencias entre dos archivos según el método elegido: texto DOCX, valores o fórmulas Excel. Pulsa la celda para revisar sus evidencias."
         case .notebook: "Guarda tus notas, estados y marcadores sobre un pasaje o hallazgo. Cada guardado añade un registro al historial, separado de los resultados que calcula la app."
         case .overview: "Reúne lo que la app pudo revisar en los dos documentos. Puedes elegir un análisis y abrir los fragmentos o datos que sustentan cada hallazgo."
         case .text: "Busca grupos de tres palabras seguidas presentes en ambos documentos y los reúne en pasajes consecutivos. El porcentaje compara los grupos compartidos con los grupos diferentes encontrados."
@@ -37,7 +41,7 @@ enum HelpTopic: String, CaseIterable {
         case .resources: "Compara los datos de las imágenes y otros recursos incorporados que la app puede inspeccionar. Permite ver si un recurso está guardado exactamente igual en ambos archivos."
         case .editing: "Algunos archivos conservan inserciones, texto eliminado, comentarios o texto marcado como oculto. Aquí puedes revisar los rastros que todavía están guardados."
         case .identity: "La app calcula una huella a partir de todos los datos del archivo. Si las huellas coinciden, los archivos adquiridos contienen exactamente los mismos datos, aunque sus nombres sean distintos."
-        case .reference: "Es una guía, plantilla o documento base que ambos trabajos podrían compartir. La app muestra cuánto cambia la similitud textual al quitar los grupos de palabras que también están en esa referencia."
+        case .reference: "Es una guía, plantilla o documento base que ambos trabajos podrían compartir. La app muestra cómo cambian las coincidencias al quitar elementos presentes en esa referencia: grupos de palabras en DOCX y valores o fórmulas en Excel."
         case .coverage: "Indica qué se pudo revisar y qué quedó sin comprobar. Disponible: se obtuvo el dato. Ausente: se buscó y no se encontró. No soportado: esta versión no lo revisa. No legible o error: no se pudo obtener con seguridad."
         case .differences: "Se encontró un párrafo que no tiene un equivalente textual exacto en el cuerpo del otro documento, después de aplicar las reglas de comparación."
         case .evidence: "Es un registro de algo observado en los archivos, con acceso a su fuente. En el cuaderno puedes añadir un estado, una nota y un marcador; son tu revisión y se guardan aparte del resultado calculado."
@@ -45,6 +49,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var example: String {
         switch self {
+        case .global: "Puedes ordenar por fórmulas Excel y abrir el par que deseas revisar. Un porcentaje textual de DOCX no se mezcla con el parecido de imágenes."
+        case .spreadsheet: "A1+B1 en C1 y A4+B4 en C4 comparten el mismo patrón de desplazamiento. A1*B1 utiliza otro operador. Las fórmulas se leen, no se ejecutan."
         case .visual: "Una fotografía guardada de nuevo como JPEG puede conservar un aspecto parecido aunque sus datos ya sean distintos."
         case .report: "Puedes entregar los fragmentos A/B con su ubicación y tu comentario de revisión, sin depender de capturas de pantalla."
         case .matrix: "Un guion indica un par pendiente; N/D significa que no había grupos suficientes para calcular el porcentaje. Un error de lectura no se convierte en cero."
@@ -65,6 +71,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var limitation: String {
         switch self {
+        case .global: "Las métricas no son una probabilidad de plagio. Pendiente, parcial, error y N/D son estados distintos. Una anotación revisada no da por terminado todo el par."
+        case .spreadsheet: "La firma local soporta una sintaxis acotada; excluye cadenas, nombres definidos, referencias a otras hojas, tablas y fórmulas compartidas o matriciales. No prueba equivalencia matemática ni autoría."
         case .visual: "La distancia cuenta diferencias entre dos firmas de 63 bits. Un número menor indica parecido dentro de este método; no es un porcentaje ni prueba copia. Los recortes se buscan solo en regiones fijas, marcadas en la miniatura."
         case .report: "Hasta 200 páginas y 16 MiB de texto. Si se supera el límite, no se guarda un PDF incompleto: exporta JSON. El historial completo del cuaderno queda en el proyecto y JSON."
         case .matrix: "La intensidad no mide culpabilidad. Un elemento frecuente puede venir de una plantilla o de otra fuente compartida; no se descuenta automáticamente."
@@ -77,7 +85,7 @@ enum HelpTopic: String, CaseIterable {
         case .resources: "Las miniaturas muestran imágenes raster compatibles. El modo «Mismos bytes» compara datos exactos; «Parecido visual» requiere una búsqueda adicional y revisión humana."
         case .editing: "No recupera todas las versiones anteriores ni todos los cambios que ocurrieron."
         case .identity: "La igualdad del archivo no identifica a su autor ni explica por qué dos personas lo tienen."
-        case .reference: "El ajuste descuenta solo coincidencias de texto. No elimina automáticamente coincidencias de tablas, estilos, imágenes o marcas internas."
+        case .reference: "El ajuste usa una referencia del mismo formato y el método elegido. No descuenta automáticamente estilos, imágenes ni marcas internas."
         case .coverage: "Una ausencia o un error de lectura no prueban manipulación. Un análisis parcial tiene límites."
         case .differences: "No indica qué versión fue primero ni demuestra que ese párrafo sea original o añadido."
         case .evidence: "Un hallazgo ayuda a investigar; no sustituye la revisión humana ni establece una infracción académica."
@@ -85,6 +93,7 @@ enum HelpTopic: String, CaseIterable {
     }
     static func dimension(_ dimension: ReviewDimension) -> Self {
         switch dimension {
+        case .spreadsheet: .spreadsheet
         case .overview: .overview
         case .text: .text
         case .structure: .structure
@@ -96,6 +105,7 @@ enum HelpTopic: String, CaseIterable {
     }
     static func finding(_ dimension: String) -> Self {
         switch dimension {
+        case "Valores Excel", "Fórmulas Excel", "Referencias Excel": .spreadsheet
         case "Texto": .text
         case "Diferencias textuales": .differences
         case "Estructura": .structure

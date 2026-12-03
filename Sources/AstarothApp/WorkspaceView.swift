@@ -47,7 +47,7 @@ struct WorkspaceView: View {
                 .navigationTitle(workspace.project.name)
                 .toolbar {
                     ToolbarItemGroup {
-                        Button { workspace.chooseDocuments(role: .subject) } label: { Label("Incorporar DOCX", systemImage: "doc.badge.plus") }
+                        Button { workspace.chooseDocuments(role: .subject) } label: { Label("Incorporar archivos", systemImage: "doc.badge.plus") }
                             .disabled(workspace.busy != nil || workspace.subjects.count >= CorpusBudget.subjects).help("Incorporar hasta 40 documentos (⌘I)")
                         Button(action: workspace.compare) { Label("Comparar", systemImage: "rectangle.split.2x1") }
                             .disabled(workspace.canCompare == false).help("Comparar los documentos (⌘R)")
@@ -88,7 +88,7 @@ struct ProjectView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Revisa lo que comparten tus documentos").font(.largeTitle).fontWeight(.semibold)
                     Text("Document Forensics & Provenance Analysis").font(.title3).foregroundStyle(.secondary)
-                    Text("Incorpora DOCX, añade una referencia común si la hay y examina las coincidencias desde sus fuentes.")
+                    Text("Incorpora DOCX o XLSX, añade una referencia común si la hay y examina las coincidencias desde sus fuentes.")
                         .foregroundStyle(.secondary).frame(maxWidth: 660, alignment: .leading)
                 }
                 TextField("Nombre del proyecto", text: Binding(get: { workspace.project.name }, set: { value in workspace.rename(value) }))
@@ -141,7 +141,7 @@ struct ProjectDocumentRow: View {
             Image(systemName: document.role == .reference ? "doc.text" : "doc").foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 3) {
                 Text(document.name).lineLimit(1)
-                Text("DOCX · \(document.bytes.count.formatted()) bytes · \(document.parsed.issues.isEmpty ? "Inspeccionado" : "Cobertura parcial")").font(.caption).foregroundStyle(.secondary)
+                Text("\(document.format) · \(document.bytes.count.formatted()) bytes · \(document.parsed.issues.isEmpty ? "Inspeccionado" : "Cobertura parcial")").font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
             Button("Inspeccionar") { workspace.selectedDocument = document.id; workspace.section = .documents }

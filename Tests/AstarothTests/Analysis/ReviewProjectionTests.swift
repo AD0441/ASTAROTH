@@ -11,7 +11,7 @@ struct ReviewProjectionTests {
         #expect(textual.contains { $0.dimension == "Metadatos" } == false)
         #expect(result.raw.shared == 1 && result.raw.union == 3)
         #expect(result.adjusted?.shared == 0 && result.adjusted?.union == 2)
-        #expect(ReviewDimension.allCases.count == 7)
+        #expect(ReviewProjection.dimensions(for:try snapshot("a").parsed).count == 7)
     }
     @Test func metadataUnionRetainsMissingAndOriginalValues() throws {
         var a = try snapshot("a").parsed, b = try snapshot("b").parsed

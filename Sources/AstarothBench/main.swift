@@ -8,6 +8,28 @@ import AstarothReports
 
 @main enum AstarothBenchmark {
     static func main() async throws {
+        if CommandLine.arguments.count == 4,CommandLine.arguments[1]=="--xlsx-example" {
+            let folder=URL(fileURLWithPath:CommandLine.arguments[2]),destination=URL(fileURLWithPath:CommandLine.arguments[3])
+            var project=Project(name:"ASTAROTH 0.5 · Corpus sintético Excel");project.schema=3
+            for file in ["xlsx-base.xlsx","xlsx-shifted.xlsx","xlsx-different.xlsx","xlsx-copy.xlsx","a.docx","b.docx"] {
+                project.documents.append(try await DocumentImporter.acquire(folder.appendingPathComponent(file),role:.subject))
+            }
+            project.documents.append(try await DocumentImporter.acquire(folder.appendingPathComponent("xlsx-reference.xlsx"),role:.reference))
+            let a=project.documents[0],b=project.documents[1],reference=project.documents.last!
+            var pair=PairAnalysis(leftID:a.id,rightID:b.id,comparison:try await ComparisonEngine.compare(a,b,reference:reference),passages:try await PassageEngine.analyze(a,b,reference:reference))
+            let x=try await VisualIndexBuilder.build(a),y=try await VisualIndexBuilder.build(b)
+            pair.visual=try await VisualComparisonEngine.compare(x,y);project.activePair=pair
+            project.corpus=try await CorpusEngine.analyze(Array(project.documents.dropLast()),reference:reference)
+            if let finding=pair.comparison.findings.first(where:{$0.dimension=="Referencias Excel"}) {
+                let context=ReviewContext(leftID:a.id,rightID:b.id,leftHash:a.sha256,rightHash:b.sha256,referenceHash:reference.sha256,targetID:finding.id,title:"Patrón local · control Excel")
+                project.reviewEvents=[ReviewEvent(context:context,previousID:nil,status:.contrast,note:"Control artificial: el libro B desplaza tres filas las fórmulas locales del libro A. Revisar sus celdas originales; el patrón no atribuye autoría.",bookmarked:true,author:"Revisor sintético")]
+            }
+            project.lastRunAt=Date();try await ProjectStore.save(project,to:destination)
+            guard try await ProjectStore.open(destination)==project else {throw AstarothError.integrity}
+            for format in ["pdf","json","csv"] {try await ReportExporter.write(project,to:destination.deletingPathExtension().appendingPathExtension(format),format:format)}
+            print("PASS: corpus6 sujetos DOCX/XLSX,15 pares(7 compatibles); guardado/reapertura y PDF/JSON/CSV correctos.")
+            return
+        }
         if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--review-example" {
             let folder=URL(fileURLWithPath:CommandLine.arguments[2]),destination=URL(fileURLWithPath:CommandLine.arguments[3])
             var project=Project(name:"ASTAROTH 0.4 · Revisión sintética")

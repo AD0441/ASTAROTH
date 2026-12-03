@@ -7,6 +7,12 @@ public enum PassageEngine {
     struct Run { let a: Int; let b: Int; var from: Int; var last: Int; let shift: Int; var length: Int { last - from + 3 } }
     @concurrent public static func analyze(_ left: DocumentSnapshot, _ right: DocumentSnapshot, reference: DocumentSnapshot? = nil) async throws -> PassageReport { try run(left, right, reference: reference) }
     public static func run(_ left: DocumentSnapshot, _ right: DocumentSnapshot, reference: DocumentSnapshot? = nil) throws -> PassageReport {
+        if left.parsed.workbook != nil || right.parsed.workbook != nil {
+            var report=PassageReport(passages:[],partial:false,candidatePairs:0)
+            report.coverage="Pasajes de párrafos DOCX no aplicables a XLSX; consulta las celdas y fórmulas."
+            return report
+        }
+        let reference=reference?.parsed.workbook == nil ? reference:nil
         let a = try TextIndex(left), b = try TextIndex(right), ref = try reference.map { try TextIndex($0) }
         var positions: [String: [Position]] = [:], partial = a.unalignedParagraphs + b.unalignedParagraphs + (ref?.unalignedParagraphs ?? 0) > 0, candidates = 0
         for (pi, p) in b.paragraphs.enumerated() {

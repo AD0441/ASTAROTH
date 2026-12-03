@@ -1,0 +1,6 @@
+Mutation: removed expanded-SST per-occurrence byte charge. Target budget test failed; original code restored before full suite. Diagnostics abbreviated to 500 chars per line.
+◇ Test run started.
+✘ Test expandedSSTBudgetIsChargedBeforeModelSerialization() recorded an issue at SpreadsheetComparisonTests.swift:65:9: Expectation failed: an error was expected but none was thrown and "ParsedDocument(workbook: Optional(AstarothCore.SpreadsheetBook(version: "xlsx-1", incompleteValues: false, date1904: true, sheets: [AstarothCore.SpreadsheetSheet(name: "Datos", part: "xl/worksheets/sheet1.xml", state: "visible", dimension: nil, mergedRanges: [], cells: [AstarothCore.SpreadsheetCell(address: "A1"
+✘ Test expandedSSTBudgetIsChargedBeforeModelSerialization() failed after 0.025 seconds with 1 issue.
+✘ Suite SpreadsheetComparisonTests failed after 0.025 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 0.025 seconds with 1 issue.

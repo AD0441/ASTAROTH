@@ -40,6 +40,14 @@ struct EvidenceView: View {
 struct FindingDetail: View {
     let finding: Finding
     let workspace: Workspace
+    private func document(for source:SourceEvidence)->DocumentSnapshot? {
+        let doc=source.side=="A" ? workspace.leftDocument:source.side=="B" ? workspace.rightDocument:workspace.reference
+        return doc?.sha256==source.sha256 ? doc:nil
+    }
+    private func locationCaption(_ location:Location)->String {
+        if location.path.contains("!"),let range=location.path.range(of:" · /{",options:.backwards) { return String(location.path[..<range.lowerBound])+" · "+location.part }
+        return location.part+(location.tokenStart.map {" · token \($0+1)"} ?? "")
+    }
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -50,12 +58,21 @@ struct FindingDetail: View {
                 Divider()
                 ForEach(finding.sources, id: \.side) { source in
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(source.side).font(.headline)
+                        Text(source.side+(document(for:source).map {" · "+$0.name} ?? "")).font(.headline)
                         Text(source.value).textSelection(.enabled)
                         Text("SHA-256 " + source.sha256).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
-                        ForEach(source.locations, id: \.self) { location in
+                        if let occurrences=source.occurrences {
+                            ForEach(occurrences) { occurrence in
+                                VStack(alignment:.leading,spacing:5) {
+                                    Text(locationCaption(occurrence.location)).font(.caption).fontWeight(.medium)
+                                    Text(occurrence.value).textSelection(.enabled)
+                                    Button("Abrir esta celda") { workspace.showSource(source,at:occurrence.location) }.buttonStyle(.link)
+                                }.foregroundStyle(.primary)
+                            }
+                        }
+                        ForEach(source.locations.filter { location in source.occurrences?.contains { $0.location==location } != true }, id: \.self) { location in
                             Button { workspace.showSource(source, at: location) } label: {
-                                Label(location.part + (location.tokenStart.map { " · token \($0 + 1)" } ?? ""), systemImage: "doc.text.magnifyingglass")
+                                Label(locationCaption(location), systemImage: "doc.text.magnifyingglass")
                             }.buttonStyle(.link).help(location.label)
                         }
                     }
