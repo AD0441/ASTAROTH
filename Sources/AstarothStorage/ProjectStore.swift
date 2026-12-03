@@ -118,6 +118,9 @@ public enum ProjectStore {
             if let coverage=pair.textCoverage {
                 guard coverage == (try TextCoverageEngine.run(left,right,reference:reference)) else {throw AstarothError.integrity}
             }
+            if let range=pair.rangeComparison {
+                guard range == (try SpreadsheetRangeEngine.run(left,right,leftSelection:range.leftSelection,rightSelection:range.rightSelection)) else {throw AstarothError.integrity}
+            }
             if let visual=pair.visual {
                 let a=try VisualIndexBuilder.run(left),b=try VisualIndexBuilder.run(right)
                 guard visual == (try VisualComparisonEngine.run(a,b)) else { throw AstarothError.integrity }
