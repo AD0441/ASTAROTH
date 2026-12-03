@@ -34,11 +34,11 @@ public enum StableAcquisition {
 }
 public enum DocumentImporter {
     @concurrent public static func acquire(_ url: URL, role: DocumentRole, limits: Limits = Limits()) async throws -> DocumentSnapshot {
-        guard url.pathExtension.lowercased() == "docx" else { throw AstarothError.unsupported }
+        guard ["docx","xlsx"].contains(url.pathExtension.lowercased()) else { throw AstarothError.unsupported }
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let (bytes, modified) = try StableAcquisition.read(url, limits: limits)
-        let parsed = try DOCXParser.parse(bytes, limits: limits)
+        let parsed = try DocumentParser.parse(bytes, limits: limits)
         try Task.checkCancellation()
         return DocumentSnapshot(name: url.lastPathComponent, role: role, bytes: bytes, acquiredAt: Date(), fileModifiedAt: modified, parsed: parsed)
     }

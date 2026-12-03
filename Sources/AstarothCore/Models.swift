@@ -5,7 +5,7 @@ public enum AstarothError: Error, LocalizedError, Equatable, Sendable {
     case unsupported, invalid(String), limit(String), changedSource, schema, integrity
     public var errorDescription: String? {
         switch self {
-        case .unsupported: "Formato no admitido. Selecciona un archivo DOCX."
+        case .unsupported: "Formato no admitido. Selecciona un archivo DOCX o XLSX."
         case .invalid(let detail): "No se pudo inspeccionar el documento: \(detail)"
         case .limit(let detail): "Límite de seguridad excedido: \(detail)."
         case .changedSource: "El archivo cambió durante la adquisición. Reintenta con una copia estable."
@@ -85,6 +85,7 @@ public struct StructureBlock: Codable, Equatable, Sendable {
 }
 public struct ParsedDocument: Codable, Equatable, Sendable {
     public static let version = "docx-1"
+    public var workbook:SpreadsheetBook?
     public var parserVersion = version
     public var mainPart: String
     public var properties: [Property]
@@ -110,6 +111,7 @@ public struct DocumentSnapshot: Codable, Equatable, Identifiable, Sendable {
     public var acquiredAt: Date
     public var fileModifiedAt: Date?
     public var parsed: ParsedDocument
+    public var format:String { parsed.workbook == nil ? "DOCX":"XLSX" }
     public init(name: String, role: DocumentRole, bytes: Data, acquiredAt: Date, fileModifiedAt: Date?, parsed: ParsedDocument) {
         id = UUID(); self.name = name; self.role = role; self.bytes = bytes; sha256 = Hashing.sha256(bytes)
         self.acquiredAt = acquiredAt; self.fileModifiedAt = fileModifiedAt; self.parsed = parsed
@@ -162,6 +164,7 @@ public struct TextMetric: Codable, Equatable, Sendable {
     }
 }
 public struct Comparison: Codable, Equatable, Sendable {
+    public var spreadsheet:SpreadsheetMetrics?
     public var configuration: AnalysisConfiguration
     public var leftHash: String
     public var rightHash: String
