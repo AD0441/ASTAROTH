@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "generator": "script/make_controlled_fixtures.py",
+  "editor": "programmatic OOXML; not Microsoft Word",
+  "controls": {
+    "base/reference/independent": "same template text and RSID; adjusted text intersection zero",
+    "copy": "exact body paragraph retained at a different position",
+    "retained/accepted/rejected": "explicit change markup vs synthetic accepted/rejected current views",
+    "clean": "core properties removed; body and IDs unchanged",
+    "format": "bold markup added; current text preserved",
+    "repacked": "ZIP order/compression changed; XML bytes preserved",
+    "image": "own deterministic raster 32x16; invalid variant tests decoder failure"
+  }
+}

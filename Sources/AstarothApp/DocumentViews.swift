@@ -12,7 +12,7 @@ struct DocumentsView: View {
         if workspace.project.documents.isEmpty {
             ContentUnavailableView {
                 Label("Aún no hay documentos", systemImage: "doc.on.doc")
-            } description: { Text("Incorpora dos DOCX para inspeccionar su texto, propiedades y estructura.") }
+            } description: { Text("Incorpora DOCX para inspeccionar su texto, propiedades y estructura.") }
             actions: { Button("Incorporar documentos…") { workspace.chooseDocuments(role: .subject) }.disabled(workspace.busy != nil) }
         } else {
             HSplitView {

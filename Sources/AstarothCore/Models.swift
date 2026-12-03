@@ -174,7 +174,10 @@ public struct Comparison: Codable, Equatable, Sendable {
     }
 }
 public struct Project: Codable, Equatable, Sendable {
-    public var schema = 1
+    public var schema = 2
+    public var activePair: PairAnalysis?
+    public var corpus: CorpusResult?
+    public var reviewEvents: [ReviewEvent]?
     public var name: String
     public var documents: [DocumentSnapshot] = []
     public var configuration = AnalysisConfiguration()

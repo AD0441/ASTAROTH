@@ -17,7 +17,7 @@ final class AstarothApplicationDelegate: NSObject, NSApplicationDelegate {
         if urls.allSatisfy({ $0.pathExtension.lowercased() == "docx" }) {
             workspace.importDocuments(urls, role: .subject)
         } else if urls.count == 1, let url = urls.first { workspace.openURL(url) }
-        else { workspace.errorMessage = "Abre un proyecto a la vez, o selecciona hasta dos DOCX." }
+        else { workspace.errorMessage = "Abre un proyecto a la vez, o selecciona hasta 40 DOCX." }
     }
     private var termination: Task<Void, Never>?
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {

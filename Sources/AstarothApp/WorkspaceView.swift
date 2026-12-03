@@ -21,6 +21,8 @@ struct WorkspaceView: View {
                     case .documents: DocumentsView(workspace: workspace)
                     case .comparison: ComparisonView(workspace: workspace)
                     case .evidence: EvidenceView(workspace: workspace)
+                    case .notebook: NotebookView(workspace: workspace)
+                    case .matrix: MatrixView(workspace: workspace)
                     }
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
                 Divider()
@@ -35,6 +37,7 @@ struct WorkspaceView: View {
                     } else {
                         Text(workspace.message).lineLimit(2)
                         Spacer()
+                        if workspace.reviewDraft?.modified == true { Button("Descartar borrador",action:workspace.discardReviewDraft) }
                         if workspace.dirty { Text("Sin guardar").foregroundStyle(.secondary) }
                         Image(systemName: "lock.shield").accessibilityLabel("Procesamiento local")
                     }
@@ -45,14 +48,14 @@ struct WorkspaceView: View {
                 .toolbar {
                     ToolbarItemGroup {
                         Button { workspace.chooseDocuments(role: .subject) } label: { Label("Incorporar DOCX", systemImage: "doc.badge.plus") }
-                            .disabled(workspace.busy != nil || workspace.subjects.count == 2).help("Incorporar hasta dos documentos (⌘I)")
+                            .disabled(workspace.busy != nil || workspace.subjects.count >= CorpusBudget.subjects).help("Incorporar hasta 40 documentos (⌘I)")
                         Button(action: workspace.compare) { Label("Comparar", systemImage: "rectangle.split.2x1") }
                             .disabled(workspace.canCompare == false).help("Comparar los documentos (⌘R)")
                         Menu {
                             Button("Guardar proyecto…", action: workspace.save)
                             Divider()
-                            Button("Exportar evidencias JSON…") { workspace.export("json") }.disabled(workspace.project.comparison == nil)
-                            Button("Exportar resumen CSV…") { workspace.export("csv") }.disabled(workspace.project.comparison == nil)
+                            Button("Exportar evidencias JSON…") { workspace.export("json") }.disabled(!workspace.hasExport)
+                            Button("Exportar resumen CSV…") { workspace.export("csv") }.disabled(workspace.comparison == nil && workspace.project.corpus == nil)
                         } label: { Label("Guardar y exportar", systemImage: "square.and.arrow.up") }.disabled(workspace.busy != nil)
                     }
                 }
@@ -84,7 +87,7 @@ struct ProjectView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Revisa lo que comparten tus documentos").font(.largeTitle).fontWeight(.semibold)
                     Text("Document Forensics & Provenance Analysis").font(.title3).foregroundStyle(.secondary)
-                    Text("Incorpora dos DOCX, añade una referencia común si la hay y examina las coincidencias desde sus fuentes.")
+                    Text("Incorpora DOCX, añade una referencia común si la hay y examina las coincidencias desde sus fuentes.")
                         .foregroundStyle(.secondary).frame(maxWidth: 660, alignment: .leading)
                 }
                 TextField("Nombre del proyecto", text: Binding(get: { workspace.project.name }, set: { value in workspace.rename(value) }))
@@ -93,12 +96,12 @@ struct ProjectView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack {
                         Label("Documentos para comparar", systemImage: "doc.on.doc").font(.headline)
-                        Spacer(); Text("\(workspace.subjects.count) de 2").monospacedDigit().foregroundStyle(.secondary)
+                        Spacer(); Text("\(workspace.subjects.count) de 40").monospacedDigit().foregroundStyle(.secondary)
                     }
                     if workspace.subjects.isEmpty { Text("Selecciona los documentos que quieres revisar.").foregroundStyle(.secondary) }
                     ForEach(workspace.subjects) { document in ProjectDocumentRow(document: document, workspace: workspace) }
                     Button("Incorporar documentos…") { workspace.chooseDocuments(role: .subject) }
-                        .disabled(workspace.subjects.count == 2 || workspace.busy != nil)
+                        .disabled(workspace.subjects.count >= CorpusBudget.subjects || workspace.busy != nil)
                 }
                 Divider()
                 VStack(alignment: .leading, spacing: 12) {
@@ -110,7 +113,9 @@ struct ProjectView: View {
                         Button("Incorporar referencia…") { workspace.chooseDocuments(role: .reference) }.disabled(workspace.busy != nil)
                     }
                 }
+                if workspace.subjects.count >= 2 { PairSelectors(workspace: workspace) }
                 HStack {
+                    Button("Calcular matriz", action: workspace.analyzeCorpus).disabled(workspace.subjects.count < 2 || workspace.busy != nil)
                     Button("Comparar documentos", action: workspace.compare).buttonStyle(.borderedProminent).disabled(workspace.canCompare == false)
                     Button("Abrir proyecto…", action: workspace.open).disabled(workspace.busy != nil)
                 }

@@ -1,4 +1,20 @@
-# Pruebas · 2026-12-02
+# Pruebas · 0.3.0 · 2026-12-02
+
+**67 pruebas en 11 suites pasan en Debug y Release** con Swift 6.4.2. Ejecutar `./script/test.sh` y `./script/test.sh -c release`. Registros actuales: `docs/evidence/v03-debug-tests.txt` y `v03-release-tests.txt`.
+
+La ampliación añade controles de transformaciones OOXML (copia conservada, referencia compartida, revisiones retenidas/aceptadas/rechazadas, limpieza de propiedades, formato, reempaquetado y raster propio), pasajes de más de 200 grupos y más de 12000 caracteres, posiciones repetidas, normalización U+2ADC, referencia en párrafos separados y límites de índice/modelos. Verifica igualdad matriz/par, frecuencia por documento, lectura de un proyecto real esquema 1, resultados alterados, historial con raíces/forks, notas invertidas y referencia cambiada, CSV con exclusiones desconocidas y decodificador raster inválido.
+
+La prueba de historial incluye una cadena válida y ramas inválidas. Invertir su condición de predecesor provoca fallo; se restauró antes de las suites finales. Los fixtures programáticos no se presentan como archivos creados en Word.
+
+Tres DOCX sintéticos recién creados con Microsoft Word 16.107 se adquirieron y compararon: 7 grupos comunes brutos, 0 ajustados. Se verificaron hashes después; permanecen locales para no publicar propiedades del editor. El informe limitado está en `docs/evidence/v03-word-controls.json`. No se probaron cambios retenidos en Word ni un conjunto amplio de editores reales.
+
+No hay batería XCTestUI completa. Comprobaciones nativas de AX y capturas solo de ventanas ASTAROTH con datos sintéticos; alcance concreto y pendientes en VALIDATION.md. Las pruebas no calibran plagio, falsos positivos o autoría.
+
+CI final sobre 104da62: [47034568081](https://github.com/AD0441/ASTAROTH/actions/runs/47034568081), Swift 6.2.4 / macOS Intel; mismas 67 pruebas / 11 suites en ambas configuraciones y paquete verificado. La corrección de contraste no altera el motor.
+
+## Antecedentes de 0.2.1
+
+### Registro histórico
 
 Comandos: `./script/test.sh` y `./script/test.sh -c release`.
 Resultado final: **37 pruebas en 6 suites, sin fallos**, en ambas configuraciones. Swift Testing 2403, Swift 6.4.2. Los casos parametrizados se informan dentro de esas pruebas; no confundir con 37 documentos o cobertura universal.

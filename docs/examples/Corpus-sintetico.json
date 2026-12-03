@@ -1,0 +1,4451 @@
+{
+  "activePair" : {
+    "comparison" : {
+      "adjusted" : {
+        "excludedLeft" : 7,
+        "excludedRight" : 7,
+        "left" : 7,
+        "right" : 7,
+        "shared" : 7,
+        "union" : 7
+      },
+      "binaryEqual" : false,
+      "configuration" : {
+        "ngramSize" : 3,
+        "normalization" : "text-1",
+        "version" : "astaroth-1"
+      },
+      "findings" : [
+        {
+          "coverage" : "Primeros 20 párrafos diferentes por lado; sin alineación LCS, dirección temporal o similitud semántica.",
+          "denominator" : 3,
+          "description" : "Párrafo de B sin equivalente textual exacto en el otro documento.",
+          "dimension" : "Diferencias textuales",
+          "id" : "582a9056e33a7865c5fb003d7844d910e20fd755b8f8ebd9e86ea64eee54276d",
+          "limitations" : "No significa que el párrafo sea nuevo, original o añadido. Solo registra ausencia de un equivalente normalizado exacto en el cuerpo del otro documento.",
+          "method" : "paragraph-difference-1 · text-1",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "Contexto adicional"
+            }
+          ]
+        },
+        {
+          "coverage" : "Secuencia completa soportada: 2 bloques A y 3 B. Ubicación del primer bloque coincidente o diferente.",
+          "denominator" : 1,
+          "description" : "Primera diferencia estructural en el bloque 3.",
+          "dimension" : "Estructura",
+          "id" : "b4d0188886841c440e886915d2e51422e73abcbd4c740d3bc22c0828a8a7c3f4",
+          "limitations" : "Sin estilos heredados, diseño visual o equivalencia XML completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+          "method" : "structure-1 · igualdad ordenada",
+          "numerator" : 0,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/"
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "(fin de secuencia)"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]"
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "p:"
+            }
+          ]
+        },
+        {
+          "coverage" : "Hasta 200 identificadores únicos, primeras 8 ubicaciones por lado.",
+          "denominator" : 1,
+          "description" : "rsidR compartido",
+          "dimension" : "Identificadores",
+          "id" : "b3d5a486a3b108ad96f858bbe3a630296f0644979416c0ab9807b105e20a0447",
+          "limitations" : "Un RSID o identificador compartido no establece procedencia; puede heredarse de una plantilla. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+          "method" : "exact-id-1",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+                },
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "00112233"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+                },
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+                },
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "00112233"
+            }
+          ]
+        },
+        {
+          "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+          "denominator" : 1,
+          "description" : "Valor declarado compartido: {http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+          "dimension" : "Metadatos",
+          "id" : "5c488efc6690d8ee10047e013fbffeafd1fb30ed2026f260d50a8f8ba414d41c",
+          "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+          "method" : "exact-property-1 · clave y valor original",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "docProps\/core.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "Autor sintético de control"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "docProps\/core.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "Autor sintético de control"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: común para revisar · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "0fc2e72694d2a8d0573dc0d879db51ca739872a74416f7bab49c0017295de426",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "común para revisar"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "común para revisar"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+              "side" : "Referencia",
+              "value" : "común para revisar"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: revisar los documentos · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "37bf198adedc9ab423549002b5a251afaac1462b1c1c2acbb183a196c7cf48a5",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "revisar los documentos"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "revisar los documentos"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+              "side" : "Referencia",
+              "value" : "revisar los documentos"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: para revisar los · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "689ef0239fdca3f1294ed3b56cba1560ad84f0bca045d7ebd023eea5afe3de6e",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "para revisar los"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "para revisar los"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+              "side" : "Referencia",
+              "value" : "para revisar los"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: los documentos y · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "797dc9e390853e1e52ed1c499fe8a19e23c668b19a14d70cfda3a05deafed6ef",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "los documentos y"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "los documentos y"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+              "side" : "Referencia",
+              "value" : "los documentos y"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: datos originales del",
+          "dimension" : "Texto",
+          "id" : "8369efcec161128d53a246f2556f1672f8ae6796d51149eaca85092570ea7c48",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "datos originales del"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "datos originales del"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: el análisis local",
+          "dimension" : "Texto",
+          "id" : "911dddfb1a1625bc47dd6842a788e3699a8bd4e4d10570cc93e4c618baa2da84",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "El análisis local"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "El análisis local"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: documentos y sus · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "9cd701defd8df138cd6815fa2de4988dd617b35b061f9ec3260e59c4206531ca",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "documentos y sus"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "documentos y sus"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+              "side" : "Referencia",
+              "value" : "documentos y sus"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: y sus fuentes · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "9d50359b2fb2a18be5b6236720d37372a93f89e9bbcb74fe379a01e4a23542ea",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "y sus fuentes"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "y sus fuentes"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+              "side" : "Referencia",
+              "value" : "y sus fuentes"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: guía común para · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "a0d386927ea14f9a150c9829899c93d1abb89ba6ff55b52b25ace5f5662a2e27",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "Guía común para"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "Guía común para"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+              "side" : "Referencia",
+              "value" : "Guía común para"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: originales del documento",
+          "dimension" : "Texto",
+          "id" : "b426b6c97df63fd405ce3de43cf624f2b8b5877d270ca1f6b671bd80dec4af62",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "originales del documento"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "originales del documento"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: local conserva los",
+          "dimension" : "Texto",
+          "id" : "bb6197ea7720a9e1af82c4b55968fce054b0d5a2ad1b24a4fff937bf2ab0979c",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "local conserva los"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "local conserva los"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: conserva los datos",
+          "dimension" : "Texto",
+          "id" : "ccb41baa8cdd3e88ef7ae78042507c285ab74c4f9c866d35b13644f0563e28b0",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "conserva los datos"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "conserva los datos"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: análisis local conserva",
+          "dimension" : "Texto",
+          "id" : "e5fdffb581d631b5c8920fddcf45f596e532546681d34aec01cec508dd187162",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "análisis local conserva"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "análisis local conserva"
+            }
+          ]
+        },
+        {
+          "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 14,
+          "description" : "3-grama compartido: los datos originales",
+          "dimension" : "Texto",
+          "id" : "e8e24f0cea243fe966962bd4af6fa4182efc9f6130c6a48de5a43cb77cf3aaf4",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+              "side" : "A",
+              "value" : "los datos originales"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "word\/document.xml",
+                  "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+              "side" : "B",
+              "value" : "los datos originales"
+            }
+          ]
+        }
+      ],
+      "leftHash" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+      "limitations" : [
+        "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "Sin índice global ni categorías calibradas.",
+        "Si unión=0, similitud no disponible; menos de 3 tokens no generan 3-gramas.",
+        "Referencia descuenta solo conjuntos de 3-gramas, sin descontaminación estructural.",
+        "Las propiedades opcionales ilegibles reducen cobertura; véase inspector."
+      ],
+      "raw" : {
+        "excludedLeft" : 0,
+        "excludedRight" : 0,
+        "left" : 14,
+        "right" : 14,
+        "shared" : 14,
+        "union" : 14
+      },
+      "referenceHash" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+      "rightHash" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f"
+    },
+    "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+    "passages" : {
+      "candidatePairs" : 14,
+      "coverage" : "Cuerpo actual, dentro de párrafos. Hasta 64 posiciones por grupo en B, 250000 candidatos, 4000 rangos, 2000000 comprobaciones de extensión, 500 pasajes y 8 MiB de texto de pasajes. Se omiten rangos sin alineación Unicode verificable y semillas cuya extensión no termina dentro del presupuesto. La limitación de pasajes no cambia Jaccard.",
+      "partial" : false,
+      "passages" : [
+        {
+          "id" : "d317c5c441a8c43c5ecb5933fdd971fa9301496c0be3fb997e86767e2e6738dc",
+          "left" : {
+            "location" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 9,
+              "tokenStart" : 0
+            },
+            "runs" : [
+              {
+                "inReference" : true,
+                "text" : "Guía común para revisar los documentos y sus fuentes"
+              }
+            ]
+          },
+          "referenceGrams" : 7,
+          "referenceLocations" : [
+            {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 3,
+              "tokenStart" : 0
+            },
+            {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 3,
+              "tokenStart" : 1
+            },
+            {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 3,
+              "tokenStart" : 2
+            },
+            {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 3,
+              "tokenStart" : 3
+            },
+            {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 3,
+              "tokenStart" : 4
+            },
+            {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 3,
+              "tokenStart" : 5
+            },
+            {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 3,
+              "tokenStart" : 6
+            }
+          ],
+          "right" : {
+            "location" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+              "tokenCount" : 9,
+              "tokenStart" : 0
+            },
+            "runs" : [
+              {
+                "inReference" : true,
+                "text" : "Guía común para revisar los documentos y sus fuentes"
+              }
+            ]
+          },
+          "words" : 9
+        },
+        {
+          "id" : "56f95e393605b49c4dff85bf64ea0a38867867da155b7232eb257ec17dcd0803",
+          "left" : {
+            "location" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+              "tokenCount" : 9,
+              "tokenStart" : 0
+            },
+            "runs" : [
+              {
+                "inReference" : false,
+                "text" : "El análisis local conserva los datos originales del documento"
+              }
+            ]
+          },
+          "referenceGrams" : 0,
+          "referenceLocations" : [
+
+          ],
+          "right" : {
+            "location" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+              "tokenCount" : 9,
+              "tokenStart" : 0
+            },
+            "runs" : [
+              {
+                "inReference" : false,
+                "text" : "El análisis local conserva los datos originales del documento"
+              }
+            ]
+          },
+          "words" : 9
+        }
+      ],
+      "version" : "passages-1"
+    },
+    "rightID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F"
+  },
+  "comparison" : {
+    "adjusted" : {
+      "excludedLeft" : 7,
+      "excludedRight" : 7,
+      "left" : 7,
+      "right" : 7,
+      "shared" : 7,
+      "union" : 7
+    },
+    "binaryEqual" : false,
+    "configuration" : {
+      "ngramSize" : 3,
+      "normalization" : "text-1",
+      "version" : "astaroth-1"
+    },
+    "findings" : [
+      {
+        "coverage" : "Primeros 20 párrafos diferentes por lado; sin alineación LCS, dirección temporal o similitud semántica.",
+        "denominator" : 3,
+        "description" : "Párrafo de B sin equivalente textual exacto en el otro documento.",
+        "dimension" : "Diferencias textuales",
+        "id" : "582a9056e33a7865c5fb003d7844d910e20fd755b8f8ebd9e86ea64eee54276d",
+        "limitations" : "No significa que el párrafo sea nuevo, original o añadido. Solo registra ausencia de un equivalente normalizado exacto en el cuerpo del otro documento.",
+        "method" : "paragraph-difference-1 · text-1",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "Contexto adicional"
+          }
+        ]
+      },
+      {
+        "coverage" : "Secuencia completa soportada: 2 bloques A y 3 B. Ubicación del primer bloque coincidente o diferente.",
+        "denominator" : 1,
+        "description" : "Primera diferencia estructural en el bloque 3.",
+        "dimension" : "Estructura",
+        "id" : "b4d0188886841c440e886915d2e51422e73abcbd4c740d3bc22c0828a8a7c3f4",
+        "limitations" : "Sin estilos heredados, diseño visual o equivalencia XML completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "structure-1 · igualdad ordenada",
+        "numerator" : 0,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/"
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "(fin de secuencia)"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]"
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "p:"
+          }
+        ]
+      },
+      {
+        "coverage" : "Hasta 200 identificadores únicos, primeras 8 ubicaciones por lado.",
+        "denominator" : 1,
+        "description" : "rsidR compartido",
+        "dimension" : "Identificadores",
+        "id" : "b3d5a486a3b108ad96f858bbe3a630296f0644979416c0ab9807b105e20a0447",
+        "limitations" : "Un RSID o identificador compartido no establece procedencia; puede heredarse de una plantilla. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-id-1",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+              },
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "00112233"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+              },
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+              },
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "00112233"
+          }
+        ]
+      },
+      {
+        "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+        "denominator" : 1,
+        "description" : "Valor declarado compartido: {http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+        "dimension" : "Metadatos",
+        "id" : "5c488efc6690d8ee10047e013fbffeafd1fb30ed2026f260d50a8f8ba414d41c",
+        "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-property-1 · clave y valor original",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "docProps\/core.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "Autor sintético de control"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "docProps\/core.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "Autor sintético de control"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: común para revisar · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "0fc2e72694d2a8d0573dc0d879db51ca739872a74416f7bab49c0017295de426",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "común para revisar"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "común para revisar"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+            "side" : "Referencia",
+            "value" : "común para revisar"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: revisar los documentos · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "37bf198adedc9ab423549002b5a251afaac1462b1c1c2acbb183a196c7cf48a5",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "revisar los documentos"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "revisar los documentos"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+            "side" : "Referencia",
+            "value" : "revisar los documentos"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: para revisar los · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "689ef0239fdca3f1294ed3b56cba1560ad84f0bca045d7ebd023eea5afe3de6e",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "para revisar los"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "para revisar los"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+            "side" : "Referencia",
+            "value" : "para revisar los"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: los documentos y · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "797dc9e390853e1e52ed1c499fe8a19e23c668b19a14d70cfda3a05deafed6ef",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "los documentos y"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "los documentos y"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+            "side" : "Referencia",
+            "value" : "los documentos y"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: datos originales del",
+        "dimension" : "Texto",
+        "id" : "8369efcec161128d53a246f2556f1672f8ae6796d51149eaca85092570ea7c48",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "datos originales del"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "datos originales del"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: el análisis local",
+        "dimension" : "Texto",
+        "id" : "911dddfb1a1625bc47dd6842a788e3699a8bd4e4d10570cc93e4c618baa2da84",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "El análisis local"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "El análisis local"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: documentos y sus · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "9cd701defd8df138cd6815fa2de4988dd617b35b061f9ec3260e59c4206531ca",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "documentos y sus"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "documentos y sus"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+            "side" : "Referencia",
+            "value" : "documentos y sus"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: y sus fuentes · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "9d50359b2fb2a18be5b6236720d37372a93f89e9bbcb74fe379a01e4a23542ea",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "y sus fuentes"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "y sus fuentes"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+            "side" : "Referencia",
+            "value" : "y sus fuentes"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: guía común para · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "a0d386927ea14f9a150c9829899c93d1abb89ba6ff55b52b25ace5f5662a2e27",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "Guía común para"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "Guía común para"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]",
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+            "side" : "Referencia",
+            "value" : "Guía común para"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: originales del documento",
+        "dimension" : "Texto",
+        "id" : "b426b6c97df63fd405ce3de43cf624f2b8b5877d270ca1f6b671bd80dec4af62",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "originales del documento"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "originales del documento"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: local conserva los",
+        "dimension" : "Texto",
+        "id" : "bb6197ea7720a9e1af82c4b55968fce054b0d5a2ad1b24a4fff937bf2ab0979c",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "local conserva los"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "local conserva los"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: conserva los datos",
+        "dimension" : "Texto",
+        "id" : "ccb41baa8cdd3e88ef7ae78042507c285ab74c4f9c866d35b13644f0563e28b0",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "conserva los datos"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "conserva los datos"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: análisis local conserva",
+        "dimension" : "Texto",
+        "id" : "e5fdffb581d631b5c8920fddcf45f596e532546681d34aec01cec508dd187162",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "análisis local conserva"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "análisis local conserva"
+          }
+        ]
+      },
+      {
+        "coverage" : "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 14 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 14,
+        "description" : "3-grama compartido: los datos originales",
+        "dimension" : "Texto",
+        "id" : "e8e24f0cea243fe966962bd4af6fa4182efc9f6130c6a48de5a43cb77cf3aaf4",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]",
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+            "side" : "A",
+            "value" : "los datos originales"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "word\/document.xml",
+                "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]",
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+            "side" : "B",
+            "value" : "los datos originales"
+          }
+        ]
+      }
+    ],
+    "leftHash" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+    "limitations" : [
+      "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+      "Sin índice global ni categorías calibradas.",
+      "Si unión=0, similitud no disponible; menos de 3 tokens no generan 3-gramas.",
+      "Referencia descuenta solo conjuntos de 3-gramas, sin descontaminación estructural.",
+      "Las propiedades opcionales ilegibles reducen cobertura; véase inspector."
+    ],
+    "raw" : {
+      "excludedLeft" : 0,
+      "excludedRight" : 0,
+      "left" : 14,
+      "right" : 14,
+      "shared" : 14,
+      "union" : 14
+    },
+    "referenceHash" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+    "rightHash" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f"
+  },
+  "corpus" : {
+    "documentIDs" : [
+      "7CFB99B4-AD70-44E2-9380-812182B288DE",
+      "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+      "8A3D5A05-687D-45D0-A534-8046DF519C09",
+      "349C4D55-93BC-46BB-8579-FA9F3AB6F063",
+      "8C359BFC-B2A8-40D4-AF57-2A7187299C62",
+      "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7",
+      "AC845F70-0745-4E74-A9CB-A4F6560FCBA9"
+    ],
+    "frequencies" : [
+      {
+        "documents" : 6,
+        "inReference" : false,
+        "text" : "análisis local conserva"
+      },
+      {
+        "documents" : 6,
+        "inReference" : false,
+        "text" : "conserva los datos"
+      },
+      {
+        "documents" : 6,
+        "inReference" : false,
+        "text" : "datos originales del"
+      },
+      {
+        "documents" : 6,
+        "inReference" : false,
+        "text" : "el análisis local"
+      },
+      {
+        "documents" : 6,
+        "inReference" : false,
+        "text" : "local conserva los"
+      },
+      {
+        "documents" : 6,
+        "inReference" : false,
+        "text" : "los datos originales"
+      },
+      {
+        "documents" : 6,
+        "inReference" : false,
+        "text" : "originales del documento"
+      },
+      {
+        "documents" : 5,
+        "inReference" : true,
+        "text" : "común para revisar"
+      },
+      {
+        "documents" : 5,
+        "inReference" : true,
+        "text" : "documentos y sus"
+      },
+      {
+        "documents" : 5,
+        "inReference" : true,
+        "text" : "guía común para"
+      },
+      {
+        "documents" : 5,
+        "inReference" : true,
+        "text" : "los documentos y"
+      },
+      {
+        "documents" : 5,
+        "inReference" : true,
+        "text" : "para revisar los"
+      },
+      {
+        "documents" : 5,
+        "inReference" : true,
+        "text" : "revisar los documentos"
+      },
+      {
+        "documents" : 5,
+        "inReference" : true,
+        "text" : "y sus fuentes"
+      }
+    ],
+    "hashes" : [
+      "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+      "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+      "3f576005ccf07385191f261afe7122920f47fa04c75dad53d7d0b223fc40eca7",
+      "779511ec8d01fcd59ffeb0dc47f125e10c0f0d17f4efacf67e86dc0942d97288",
+      "f4bf0641b42e9902ab3e2b4d3d071605149b2fc173990e3a8a1f9b660e7b82c0",
+      "6b89e059be1723a32a675adce0098f6a33568c9dca842a4a0d752bf82031532f",
+      "699b91e0788652fa26f9bfc2080c469a974f2265c216d1a9dbbcd0f66ed674cf"
+    ],
+    "indexedDocumentIDs" : [
+      "7CFB99B4-AD70-44E2-9380-812182B288DE",
+      "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+      "8A3D5A05-687D-45D0-A534-8046DF519C09",
+      "349C4D55-93BC-46BB-8579-FA9F3AB6F063",
+      "8C359BFC-B2A8-40D4-AF57-2A7187299C62",
+      "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7",
+      "AC845F70-0745-4E74-A9CB-A4F6560FCBA9"
+    ],
+    "pairs" : [
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 14,
+          "union" : 14
+        },
+        "rightID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 0,
+          "union" : 14
+        },
+        "binaryEqual" : false,
+        "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 7,
+          "union" : 21
+        },
+        "rightID" : "8A3D5A05-687D-45D0-A534-8046DF519C09"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 14,
+          "union" : 14
+        },
+        "rightID" : "349C4D55-93BC-46BB-8579-FA9F3AB6F063"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 14,
+          "union" : 14
+        },
+        "rightID" : "8C359BFC-B2A8-40D4-AF57-2A7187299C62"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 14
+        },
+        "rightID" : "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 14
+        },
+        "rightID" : "AC845F70-0745-4E74-A9CB-A4F6560FCBA9"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 0,
+          "union" : 14
+        },
+        "binaryEqual" : false,
+        "leftID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 7,
+          "union" : 21
+        },
+        "rightID" : "8A3D5A05-687D-45D0-A534-8046DF519C09"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 14,
+          "union" : 14
+        },
+        "rightID" : "349C4D55-93BC-46BB-8579-FA9F3AB6F063"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 14,
+          "union" : 14
+        },
+        "rightID" : "8C359BFC-B2A8-40D4-AF57-2A7187299C62"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 14
+        },
+        "rightID" : "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 14
+        },
+        "rightID" : "AC845F70-0745-4E74-A9CB-A4F6560FCBA9"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 0,
+          "union" : 14
+        },
+        "binaryEqual" : false,
+        "leftID" : "8A3D5A05-687D-45D0-A534-8046DF519C09",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 7,
+          "union" : 21
+        },
+        "rightID" : "349C4D55-93BC-46BB-8579-FA9F3AB6F063"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 0,
+          "union" : 14
+        },
+        "binaryEqual" : false,
+        "leftID" : "8A3D5A05-687D-45D0-A534-8046DF519C09",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 7,
+          "union" : 21
+        },
+        "rightID" : "8C359BFC-B2A8-40D4-AF57-2A7187299C62"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 0,
+          "union" : 14
+        },
+        "binaryEqual" : false,
+        "leftID" : "8A3D5A05-687D-45D0-A534-8046DF519C09",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 0,
+          "union" : 21
+        },
+        "rightID" : "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 0,
+          "union" : 14
+        },
+        "binaryEqual" : false,
+        "leftID" : "8A3D5A05-687D-45D0-A534-8046DF519C09",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 0,
+          "union" : 21
+        },
+        "rightID" : "AC845F70-0745-4E74-A9CB-A4F6560FCBA9"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "349C4D55-93BC-46BB-8579-FA9F3AB6F063",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 14,
+          "shared" : 14,
+          "union" : 14
+        },
+        "rightID" : "8C359BFC-B2A8-40D4-AF57-2A7187299C62"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "349C4D55-93BC-46BB-8579-FA9F3AB6F063",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 14
+        },
+        "rightID" : "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "349C4D55-93BC-46BB-8579-FA9F3AB6F063",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 14
+        },
+        "rightID" : "AC845F70-0745-4E74-A9CB-A4F6560FCBA9"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "8C359BFC-B2A8-40D4-AF57-2A7187299C62",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 14
+        },
+        "rightID" : "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "8C359BFC-B2A8-40D4-AF57-2A7187299C62",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 14,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 14
+        },
+        "rightID" : "AC845F70-0745-4E74-A9CB-A4F6560FCBA9"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "binaryEqual" : false,
+        "leftID" : "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 7,
+          "right" : 7,
+          "shared" : 7,
+          "union" : 7
+        },
+        "rightID" : "AC845F70-0745-4E74-A9CB-A4F6560FCBA9"
+      }
+    ],
+    "referenceHash" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+    "version" : "corpus-1"
+  },
+  "errors" : [
+
+  ],
+  "project" : "ASTAROTH 0.3 · Corpus sintético",
+  "reviewEvents" : [
+    {
+      "author" : "Revisor sintético",
+      "bookmarked" : false,
+      "context" : {
+        "leftHash" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+        "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+        "referenceHash" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+        "rightHash" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+        "rightID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+        "targetID" : "d317c5c441a8c43c5ecb5933fdd971fa9301496c0be3fb997e86767e2e6738dc",
+        "title" : "Pasaje sintético de 9 palabras"
+      },
+      "id" : "3DA732A5-B110-4176-8F79-FD56C7148371",
+      "note" : "Anotación artificial para demostrar el historial.",
+      "recordedAt" : "2026-12-03T00:26:09Z",
+      "status" : "Sin revisar"
+    },
+    {
+      "author" : "Revisor sintético",
+      "bookmarked" : true,
+      "context" : {
+        "leftHash" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e",
+        "leftID" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+        "referenceHash" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d",
+        "rightHash" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f",
+        "rightID" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+        "targetID" : "d317c5c441a8c43c5ecb5933fdd971fa9301496c0be3fb997e86767e2e6738dc",
+        "title" : "Pasaje sintético de 9 palabras"
+      },
+      "id" : "ECE89E24-73B2-47D0-82D9-57C99563FBF3",
+      "note" : "Ejemplo de nota manual; todos los documentos son sintéticos.",
+      "previousID" : "3DA732A5-B110-4176-8F79-FD56C7148371",
+      "recordedAt" : "2026-12-03T00:26:09Z",
+      "status" : "Explicado por referencia"
+    }
+  ],
+  "runAt" : "2026-12-03T00:26:09Z",
+  "schema" : 2,
+  "sources" : [
+    {
+      "acquiredAt" : "2026-12-03T00:26:09Z",
+      "bytes" : 1138,
+      "fileModifiedAt" : "2026-12-03T00:05:44Z",
+      "id" : "7CFB99B4-AD70-44E2-9380-812182B288DE",
+      "name" : "control-base.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético de control",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}created"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "Guía común para revisar los documentos y sus fuentes"
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            },
+            "text" : "El análisis local conserva los datos originales del documento"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          },
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "ce76364669b3e46af12c14ee08624a26840e0fc7fde1b5b93c69c555464c7a9e"
+    },
+    {
+      "acquiredAt" : "2026-12-03T00:26:09Z",
+      "bytes" : 1155,
+      "fileModifiedAt" : "2026-12-03T00:05:44Z",
+      "id" : "FC4DDE71-9E90-42AA-BBAD-946F4F8C749F",
+      "name" : "control-copy.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético de control",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}created"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "Guía común para revisar los documentos y sus fuentes"
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            },
+            "text" : "Contexto adicional"
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]"
+            },
+            "text" : "El análisis local conserva los datos originales del documento"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          },
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            }
+          },
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[3]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "756edc4f48d8309a9d0f43e6f9b724a0537d879e9c865ac82fb0ceb4b2e1bd8f"
+    },
+    {
+      "acquiredAt" : "2026-12-03T00:26:09Z",
+      "bytes" : 1145,
+      "fileModifiedAt" : "2026-12-03T00:05:44Z",
+      "id" : "8A3D5A05-687D-45D0-A534-8046DF519C09",
+      "name" : "control-independent.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético de control",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}created"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "Guía común para revisar los documentos y sus fuentes"
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            },
+            "text" : "Esta respuesta desarrolla argumentos propios sobre paisajes y biodiversidad"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          },
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "3f576005ccf07385191f261afe7122920f47fa04c75dad53d7d0b223fc40eca7"
+    },
+    {
+      "acquiredAt" : "2026-12-03T00:26:09Z",
+      "bytes" : 1147,
+      "fileModifiedAt" : "2026-12-03T00:05:44Z",
+      "id" : "349C4D55-93BC-46BB-8579-FA9F3AB6F063",
+      "name" : "control-format.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético de control",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}created"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "Guía común para revisar los documentos y sus fuentes"
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            },
+            "text" : "El análisis local conserva los datos originales del documento"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          },
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "779511ec8d01fcd59ffeb0dc47f125e10c0f0d17f4efacf67e86dc0942d97288"
+    },
+    {
+      "acquiredAt" : "2026-12-03T00:26:09Z",
+      "bytes" : 845,
+      "fileModifiedAt" : "2026-12-03T00:05:44Z",
+      "id" : "8C359BFC-B2A8-40D4-AF57-2A7187299C62",
+      "name" : "control-clean.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='core-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          },
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "source" : {
+              "part" : "(core-properties)",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "(core-properties)",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "source" : {
+              "part" : "(core-properties)",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}created"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "(core-properties)",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "source" : {
+              "part" : "(core-properties)",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "(core-properties)",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "Guía común para revisar los documentos y sus fuentes"
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            },
+            "text" : "El análisis local conserva los datos originales del documento"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          },
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[2]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "f4bf0641b42e9902ab3e2b4d3d071605149b2fc173990e3a8a1f9b660e7b82c0"
+    },
+    {
+      "acquiredAt" : "2026-12-03T00:26:09Z",
+      "bytes" : 1304,
+      "fileModifiedAt" : "2026-12-03T00:05:44Z",
+      "id" : "B4BE5E6F-280F-47C1-8CF8-C4363939A2F7",
+      "name" : "control-image.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml",
+          "word\/media\/control.png"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético de control",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}created"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+          {
+            "bytes" : 91,
+            "part" : "word\/media\/control.png",
+            "sha256" : "fd5d1e2e02011b1a002b121de7d8f9776167b199f15ec34cf8983ddd08277348"
+          }
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "El análisis local conserva los datos originales del documento"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "6b89e059be1723a32a675adce0098f6a33568c9dca842a4a0d752bf82031532f"
+    },
+    {
+      "acquiredAt" : "2026-12-03T00:26:09Z",
+      "bytes" : 1717,
+      "fileModifiedAt" : "2026-12-03T00:05:44Z",
+      "id" : "AC845F70-0745-4E74-A9CB-A4F6560FCBA9",
+      "name" : "control-image-repacked.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml",
+          "word\/media\/control.png"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético de control",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}created"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+          {
+            "bytes" : 91,
+            "part" : "word\/media\/control.png",
+            "sha256" : "fd5d1e2e02011b1a002b121de7d8f9776167b199f15ec34cf8983ddd08277348"
+          }
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "El análisis local conserva los datos originales del documento"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          }
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "699b91e0788652fa26f9bfc2080c469a974f2265c216d1a9dbbcd0f66ed674cf"
+    },
+    {
+      "acquiredAt" : "2026-12-03T00:26:09Z",
+      "bytes" : 1096,
+      "fileModifiedAt" : "2026-12-03T00:05:44Z",
+      "id" : "39642531-CE9F-4832-991E-4F8836E782AC",
+      "name" : "control-reference.docx",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "PDF",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XLSX",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "XML no relacionado",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "campos calculados",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "comments",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='comments']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "core-properties",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "custom-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='custom-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "extended-properties",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='extended-properties']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "footer",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='footer']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "header",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='header']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "historial completo",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "main",
+            "original" : "Texto y atributos expresamente soportados; véase metodología",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "notas al pie\/final",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          },
+          {
+            "key" : "numbering",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='numbering']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "settings",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='settings']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "styles",
+            "source" : {
+              "part" : "_rels\/.rels + word\/_rels\/document.xml.rels",
+              "path" : "Relationship[@Type='styles']"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "visibilidad heredada",
+            "source" : {
+              "part" : "",
+              "path" : "\/"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+          {
+            "kind" : "rsidR",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]\/@http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main|rsidR"
+            },
+            "value" : "00112233"
+          }
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "word\/document.xml",
+        "parserVersion" : "docx-1",
+        "parts" : [
+          "[Content_Types].xml",
+          "_rels\/.rels",
+          "docProps\/core.xml",
+          "word\/document.xml"
+        ],
+        "properties" : [
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}creator",
+            "original" : "Autor sintético de control",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}coreProperties[1]\/{http:\/\/purl.org\/dc\/elements\/1.1\/}creator[1]"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/elements\/1.1\/}title",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/elements\/1.1\/}title"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}created",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}created"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/purl.org\/dc\/terms\/}modified",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/purl.org\/dc\/terms\/}modified"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}lastModifiedBy"
+            },
+            "state" : "absent"
+          },
+          {
+            "key" : "{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision",
+            "source" : {
+              "part" : "docProps\/core.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/package\/2006\/metadata\/core-properties}revision"
+            },
+            "state" : "absent"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            },
+            "text" : "Guía común para revisar los documentos y sus fuentes"
+          }
+        ],
+        "structure" : [
+          {
+            "kind" : "p",
+            "source" : {
+              "part" : "word\/document.xml",
+              "path" : "\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}document[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}body[1]\/{http:\/\/schemas.openxmlformats.org\/wordprocessingml\/2006\/main}p[1]"
+            }
+          }
+        ]
+      },
+      "role" : "reference",
+      "sha256" : "a97600fab2c2634ff3e2ba5f93111a4e7dccb2dc76f496cef29d23ddc723d03d"
+    }
+  ]
+}

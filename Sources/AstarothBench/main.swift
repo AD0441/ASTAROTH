@@ -8,6 +8,40 @@ import AstarothReports
 
 @main enum AstarothBenchmark {
     static func main() async throws {
+        if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--corpus-example" {
+            let folder=URL(fileURLWithPath:CommandLine.arguments[2]), destination=URL(fileURLWithPath:CommandLine.arguments[3])
+            var project=Project(name:"ASTAROTH 0.3 · Corpus sintético")
+            for name in ["control-base","control-copy","control-independent","control-format","control-clean","control-image","control-image-repacked"] {
+                project.documents.append(try await DocumentImporter.acquire(folder.appendingPathComponent(name+".docx"),role:.subject))
+            }
+            project.documents.append(try await DocumentImporter.acquire(folder.appendingPathComponent("control-reference.docx"),role:.reference))
+            let a=project.documents[0],b=project.documents[1],ref=project.documents.last!
+            let c=try await ComparisonEngine.compare(a,b,reference:ref), passages=try await PassageEngine.analyze(a,b,reference:ref)
+            project.activePair=PairAnalysis(leftID:a.id,rightID:b.id,comparison:c,passages:passages)
+            project.corpus=try await CorpusEngine.analyze(Array(project.documents.dropLast()),reference:ref)
+            if let passage=passages.passages.first {
+                let context=ReviewContext(leftID:a.id,rightID:b.id,leftHash:a.sha256,rightHash:b.sha256,referenceHash:ref.sha256,targetID:passage.id,title:"Pasaje sintético de \(passage.words) palabras")
+                let first=ReviewEvent(context:context,previousID:nil,status:.pending,note:"Anotación artificial para demostrar el historial.",bookmarked:false,author:"Revisor sintético")
+                project.reviewEvents=[first,ReviewEvent(context:context,previousID:first.id,status:passage.allGramsInReference ? .reference : .reviewed,note:"Ejemplo de nota manual; todos los documentos son sintéticos.",bookmarked:true,author:"Revisor sintético")]
+            }
+            project.lastRunAt=Date()
+            try await ProjectStore.save(project,to:destination)
+            guard try await ProjectStore.open(destination) == project else { throw AstarothError.integrity }
+            try await ReportExporter.write(project,to:destination.deletingPathExtension().appendingPathExtension("json"),format:"json")
+            try await ReportExporter.write(project,to:destination.deletingPathExtension().appendingPathExtension("csv"),format:"csv")
+            print("Corpus sintético: 7 sujetos, 21 pares; guardado, reapertura y exportación correctos.")
+            return
+        }
+        if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--word-controls" {
+            let folder=URL(fileURLWithPath:CommandLine.arguments[2])
+            let a=try await DocumentImporter.acquire(folder.appendingPathComponent("word-base.docx"),role:.subject)
+            let b=try await DocumentImporter.acquire(folder.appendingPathComponent("word-independent.docx"),role:.subject)
+            let ref=try await DocumentImporter.acquire(folder.appendingPathComponent("word-reference.docx"),role:.reference)
+            let c=try await ComparisonEngine.compare(a,b,reference:ref)
+            guard c.raw.shared > 0,c.adjusted?.shared == 0,c.binaryEqual == false else { throw AstarothError.integrity }
+            let payload:[String:Any]=["control":"Microsoft Word, three newly authored synthetic documents", "rawShared":c.raw.shared,"adjustedShared":c.adjusted!.shared,"hashes":[a.sha256,b.sha256,ref.sha256],"originalsIntact":a.sha256 == Hashing.sha256(try Data(contentsOf:folder.appendingPathComponent("word-base.docx"))),"limits":"One local Word version; no retained-changes interaction or broad editor validation. Documents remain local; no source properties exported."]
+            FileHandle.standardOutput.write(try JSONSerialization.data(withJSONObject:payload,options:[.prettyPrinted,.sortedKeys])); return
+        }
         if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--example" {
             let folder = URL(fileURLWithPath: CommandLine.arguments[2])
             var project = Project(name: "Revisión documental sintética")

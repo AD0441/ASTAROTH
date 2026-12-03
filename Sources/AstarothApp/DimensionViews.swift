@@ -84,7 +84,7 @@ struct ResourceComparison: View {
                     TableColumn("Resultado") { Text($0.left.isEmpty == false && $0.right.isEmpty == false ? "Mismos bytes" : "Observado en un lado") }
                 }.tableStyle(.inset)
             }
-            Text("\(min(rows.count, 2000)) de \(rows.count) hashes visibles. Identidad binaria del recurso; sin comparación perceptual o miniaturas ejecutables.").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 20).padding(.bottom, 12)
+            Text("\(min(rows.count, 2000)) de \(rows.count) hashes visibles. Identidad binaria del recurso; miniaturas raster acotadas, sin comparación perceptual.").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 20).padding(.bottom, 12)
         }
     }
 }
@@ -96,6 +96,7 @@ struct ResourceSources: View {
         VStack(alignment: .leading, spacing: 7) {
             if items.isEmpty { Text("No observado").foregroundStyle(.secondary) }
             ForEach(Array(items.prefix(8)), id: \.part) { item in
+                ResourcePreview(document:document,resource:item)
                 Button(item.part) { workspace.sourceSelection = SourceSelection(document: document, location: Location(item.part, "/(bytes)")) }.buttonStyle(.link)
                 Text("\(item.bytes.formatted()) bytes").font(.caption).foregroundStyle(.secondary)
             }
@@ -117,7 +118,7 @@ struct StructureComparison: View {
             HStack {
                 Text(left.parsed.structure.isEmpty && right.parsed.structure.isEmpty ? "Sin bloques soportados para comparar. Consulta la cobertura." : firstDifference.map { "Primera divergencia: bloque \($0 + 1)" } ?? "Las secuencias soportadas coinciden.").font(.headline)
                 Spacer()
-                if let finding = workspace.project.comparison?.findings.first(where: { $0.dimension == "Estructura" }) { Button("Ficha de evidencia") { workspace.showEvidence(finding) } }
+                if let finding = workspace.comparison?.findings.first(where: { $0.dimension == "Estructura" }) { Button("Ficha de evidencia") { workspace.showEvidence(finding) } }
             }.padding(.horizontal, 20).padding(.top, 18)
             HSplitView {
                 StructureColumn(side: "A", document: left, differingIndex: firstDifference, workspace: workspace)

@@ -1,4 +1,14 @@
 # Changelog
+## 0.3.0 · 2026-12-03 · Revisión y corpus
+- Pasajes consecutivos completos con rangos A/B, referencia visible y lectura por páginas.
+- Cuaderno con notas/estados/marcadores manuales e historial por contexto; apertura de la evidencia anotada y descarte de borradores.
+- Matriz de hasta 40 sujetos, métricas brutas/ajustadas, frecuencias y exportación de pares.
+- Texto informativo y referencia con contraste reforzado, conservando subrayado y apariencia nativa.
+- Miniaturas raster ImageIO acotadas; se conserva identidad exacta SHA-256, sin comparación perceptual.
+- Esquema 2 compacto reconstruido desde originales y lector de esquema 1, validación y límites antes de publicar cambios.
+- 67 pruebas / 11 suites Debug y Release; controles programáticos y tres documentos recién creados en Word 16.107.
+- Correcciones de coherencia Unicode, orientación A/B, referencia histórica, denominadores, cancelación e historial.
+
 ## 0.2.1 · 2026-12-02 · Compatibilidad
 - Expresión CSV dividida y tipada para compilar con Swift 6.2.4 además de Swift 6.4.2, sin cambiar el formato ni el método.
 - Cierres explícitos en el nombre del proyecto evitan un fallo interno de IRGen de Swift 6.2 al convertir métodos aislados.

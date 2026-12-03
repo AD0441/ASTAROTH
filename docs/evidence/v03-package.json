@@ -1,0 +1,12 @@
+{
+  "version": "0.3.0",
+  "build": 4,
+  "sourceCommit": "104da62c12d9812b04921b1f164b18f4164e998f",
+  "architecture": "arm64",
+  "zipSHA256": "d2f85c7f124c401d3ea5faa46733e403e41f44ae12a16bd355c3ce242f7eb25e",
+  "executableSHA256": "1fc29382365e58a576eaf7f9d7422d74070317a5c4d89f8345d7cef7c130fd52",
+  "signature": "ad hoc; strict verified after ZIP extraction",
+  "notarized": false,
+  "installedMatchesPackage": true,
+  "installedPath": "/Applications/Astaroth.app"
+}

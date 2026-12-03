@@ -6,7 +6,7 @@ import AstarothAnalysis
 struct ProjectDashboard: View {
     @Bindable var workspace: Workspace
     var body: some View {
-        if workspace.project.comparison == nil { ProjectView(workspace: workspace) }
+        if workspace.comparison == nil { ProjectView(workspace: workspace) }
         else {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
@@ -23,7 +23,7 @@ struct ProjectDashboard: View {
                     if let time = workspace.project.lastRunAt { Text("Última comparación: \(time.formatted(date: .abbreviated, time: .shortened))").font(.caption).foregroundStyle(.secondary) }
                     DocumentPairSummary(workspace: workspace)
                     Divider()
-                    if let comparison = workspace.project.comparison {
+                    if let comparison = workspace.comparison {
                         HStack { Text("Similitud textual y referencia").font(.title2).fontWeight(.semibold); HelpButton(topic: .text) }
                         TextMetricChart(comparison: comparison)
                         HStack {
@@ -51,9 +51,13 @@ struct DocumentPairSummary: View {
     let workspace: Workspace
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            ForEach(workspace.project.documents) { document in
+            if workspace.subjects.count > 2 {
+                PairSelectors(workspace: workspace)
+                Button("Abrir matriz del corpus") { workspace.section = .matrix }
+            }
+            ForEach([workspace.leftDocument,workspace.rightDocument,workspace.reference].compactMap { $0 }) { document in
                 HStack {
-                    HStack(spacing: 6) { Text(document.role == .reference ? "Referencia" : workspace.subjects.first?.id == document.id ? "Documento A" : "Documento B").fontWeight(.medium); if document.role == .reference { HelpButton(topic: .reference) } }.frame(width: 130, alignment: .leading)
+                    HStack(spacing: 6) { Text(document.role == .reference ? "Referencia" : workspace.leftDocument?.id == document.id ? "Documento A" : "Documento B").fontWeight(.medium); if document.role == .reference { HelpButton(topic: .reference) } }.frame(width: 130, alignment: .leading)
                     Text(document.name).lineLimit(2).textSelection(.enabled)
                     Spacer()
                     Text("\(document.bytes.count.formatted()) bytes").font(.caption).monospacedDigit().foregroundStyle(.secondary)
@@ -110,6 +114,13 @@ struct TextMetricChart: View {
                     }.accessibilityElement(children: .combine)
                 }
             }
+            Group {
+                let a = comparison.raw.left == 0 ? nil : Double(comparison.raw.shared)/Double(comparison.raw.left)
+                let b = comparison.raw.right == 0 ? nil : Double(comparison.raw.shared)/Double(comparison.raw.right)
+                Text("Grupos de A presentes en B: " + (a.map { $0.formatted(.percent.precision(.fractionLength(1))) } ?? "No disponible"))
+                Text("Grupos de B presentes en A: " + (b.map { $0.formatted(.percent.precision(.fractionLength(1))) } ?? "No disponible"))
+                Text("Proporciones de grupos únicos de tres palabras; no porcentaje de palabras ni de autoría.").font(.caption).foregroundStyle(.secondary)
+            }.font(.callout)
             if let adjusted = comparison.adjusted {
                 Text("Referencia aplicada: se excluyeron \(adjusted.excludedLeft) 3-gramas de A y \(adjusted.excludedRight) de B.").font(.callout).foregroundStyle(.secondary)
             }
@@ -126,9 +137,9 @@ struct DimensionCoverageTable: View {
             ForEach(dimensions) { dimension in
                 GridRow {
                     HStack(spacing: 7) { Label(dimension.title, systemImage: dimension.icon); HelpButton(topic: .dimension(dimension)) }
-                    CoverageCell(coverage: workspace.subjects.first.map { ReviewProjection.coverage(dimension, document: $0.parsed) })
-                    CoverageCell(coverage: workspace.subjects.dropFirst().first.map { ReviewProjection.coverage(dimension, document: $0.parsed) })
-                    Text((workspace.project.comparison?.findings.filter(dimension.includes).count ?? 0).formatted()).monospacedDigit()
+                    CoverageCell(coverage: workspace.leftDocument.map { ReviewProjection.coverage(dimension, document: $0.parsed) })
+                    CoverageCell(coverage: workspace.rightDocument.map { ReviewProjection.coverage(dimension, document: $0.parsed) })
+                    Text((workspace.comparison?.findings.filter(dimension.includes).count ?? 0).formatted()).monospacedDigit()
                     Button("Revisar") { workspace.review(dimension) }.accessibilityLabel("Revisar \(dimension.title)")
                 }
             }
