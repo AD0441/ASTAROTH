@@ -71,10 +71,10 @@ struct ReviewRegressionTests {
         p.reviewEvents=[ReviewEvent(context:c,previousID:nil,status:.reviewed,note:"Revisión invertida",bookmarked:false,author:"Control")]
         #expect(c.isAvailable(in:p.documents))
         let csv=String(decoding:try ReportExporter.csv(p),as:UTF8.self)
-        #expect(csv.components(separatedBy:"\r\n")[1].hasSuffix(",\"1\""))
+        #expect(csv.components(separatedBy:"\r\n")[1].components(separatedBy:",")[15] == "\"1\"")
         p.documents.append(try snapshot("reference",role:.reference))
         #expect(!c.isAvailable(in:p.documents))
-        #expect(String(decoding:try ReportExporter.csv(p),as:UTF8.self).components(separatedBy:"\r\n")[1].hasSuffix(",\"0\""))
+        #expect(String(decoding:try ReportExporter.csv(p),as:UTF8.self).components(separatedBy:"\r\n")[1].components(separatedBy:",")[15] == "\"0\"")
     }
     @Test func refusesOversizedRetainedModelsBeforePublishingCorpus() async throws {
         var p=Project()
