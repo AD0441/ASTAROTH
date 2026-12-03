@@ -126,3 +126,7 @@ La puntuación del finisher devolvió `resolved` y `disposition: ship` para el �
 Paquete final Apple Silicon instalado en `/Applications/Astaroth.app`, versión 0.5.0/build 6, con respaldo de la versión previa. Se verificaron firma estricta, ZIP reextraído y SHA-256 de ejecutable instalado idéntico al paquete. SHA del ZIP y binario en `evidence/v05-package.json`. Firma ad hoc, no Developer ID/notarización; no se modifica Gatekeeper.
 
 La CI [47169257499](https://github.com/AD0441/ASTAROTH/actions/runs/47169257499) de `c6c6aa9` completó Debug/Release, archivo y firma tras reextracción en macOS Intel/Swift 6.2.4. La CI final de `bd2178a` comprueba además las cinco constantes de ancho mínimo. El artefacto de CI es Intel; el paquete distribuido e instalado es Apple Silicon local.
+
+CI final [47171026929](https://github.com/AD0441/ASTAROTH/actions/runs/47171026929), fuente `bd2178a2741ec01938c39b156d2a8c9055b14448`: **success**. 108 pruebas / 17 suites en Debug y Release, construcción y firma estricta tras extraer ZIP, artefacto Intel subido. Registro `evidence/v05-ci.json`. Los commits posteriores son exclusivamente documentación/evidencia y no cambian Sources, Tests, script, Package ni CI.
+
+Entrega 0.5: [release](https://github.com/AD0441/ASTAROTH/releases/tag/v0.5.0), ZIP Apple Silicon/checksum y proyecto/PDF completamente sintéticos. Se conservan las limitaciones de firma ad hoc, controles programáticos, sintaxis acotada de fórmulas y aceptación de accesibilidad/paneles.
