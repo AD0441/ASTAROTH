@@ -74,18 +74,29 @@ struct GlobalDashboard:View {
                                 if let value=metric.metric(row,adjusted:adjusted) { Text("\(value.shared) / \(value.union) grupos").font(.caption) }
                             }
                         }.width(min:90,ideal:115)
-                        TableColumn("Cobertura") { Text($0.state).help($0.issue ?? $0.format) }.width(min:85,ideal:100)
-                        TableColumn("Atención") { row in
+                        TableColumn("Estado") { row in
                             VStack(alignment:.leading,spacing:3) {
-                                Text(row.contrast>0 ? "Requiere contraste":"\(row.annotations) notas").font(.callout)
-                                if row.binaryEqual { Text("Mismos bytes").font(.caption).fontWeight(.medium) }
-                                if row.bookmarks>0 { Label("\(row.bookmarks)",systemImage:"bookmark").font(.caption) }
+                                Text(row.state).help(row.issue ?? row.format)
+                                Text(row.contrast>0 ? "Contraste manual":"\(row.annotations) notas").font(.caption)
                             }
-                        }.width(min:90,ideal:130)
+                        }.width(min:90,ideal:110)
+                        TableColumn("Detalles") { row in
+                            VStack(alignment:.leading,spacing:3) {
+                                if row.binaryEqual { Text("Mismos bytes").fontWeight(.medium) }
+                                if let count=row.passages {
+                                    Button("\(count) pasajes retenidos") { workspace.showActiveEvidence(.text) }.buttonStyle(.link)
+                                } else if let sheet=row.spreadsheet { Text("\(sheet.formulas.shared) fórmulas · \(sheet.shifted.shared) patrones") }
+                                else if let text=row.raw { Text("\(text.shared) grupos de texto") }
+                                if let count=row.visualCandidates,let exact=row.visualExact {
+                                    Button("Visual: \(count) candidatos · \(exact) pares idénticos") {workspace.showActiveEvidence(.resources,visual:true)}.buttonStyle(.link)
+                                } else { Text("Visual: sin calcular") }
+                                if row.bookmarks>0 { Label("\(row.bookmarks)",systemImage:"bookmark") }
+                            }.font(.caption)
+                        }.width(min:130,ideal:170)
                         TableColumn("") { row in Button("Revisar") { workspace.openPair(row.leftID,row.rightID) }.disabled(!row.comparable || workspace.busy != nil) }.width(65)
                     }.frame(height:320)
                 }
-                Text("N/D = método no aplicable o unión vacía. Cada porcentaje conserva su denominador; no se suman texto, fórmulas e imágenes. La prioridad manual proviene de las anotaciones, no de una probabilidad de plagio.").font(.caption)
+                Text("N/D = método no aplicable o unión vacía. Cada porcentaje conserva su denominador; no se suman texto, fórmulas e imágenes. Los recuentos de pasajes e imágenes son los retenidos del par activo; visual sin calcular no significa ausencia. La prioridad manual proviene de las anotaciones, no de una probabilidad de plagio.").font(.caption)
                 if summary.historicalAnnotations>0 { Text("\(summary.historicalAnnotations) contextos históricos fuera del corpus o referencia actuales; conservados en el cuaderno.").font(.caption) }
                 Divider()
                 HStack {

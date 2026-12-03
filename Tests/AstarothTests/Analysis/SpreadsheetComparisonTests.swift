@@ -14,7 +14,7 @@ struct SpreadsheetComparisonTests {
         #expect(metrics.shifted.score==1 && metrics.values.score==1)
         let finding=try #require(c.findings.first { $0.dimension=="Referencias Excel" })
         #expect(finding.sources[0].locations[0].path.contains("Datos!"))
-        #expect(finding.sources[0].value != finding.sources[1].value)
+        #expect(finding.sources[0].occurrences?.first?.value != finding.sources[1].occurrences?.first?.value)
     }
     @Test func differentFormulasAndRenamedSheetsDoNotHideSources() throws {
         let base=try spreadsheetSnapshot("base"),different=try spreadsheetSnapshot("different"),renamed=try spreadsheetSnapshot("renamed")
@@ -40,6 +40,44 @@ struct SpreadsheetComparisonTests {
         let pair=try #require(corpus.pairs.first { $0.spreadsheet != nil })
         #expect(pair.raw == nil && pair.spreadsheet?.values.score != nil)
         #expect(corpus.indexedDocumentIDs.count==3)
+    }
+    @Test func everyPatternOccurrenceKeepsItsActualFormulaAndCell() throws {
+        let a=try spreadsheetSnapshot("repeat-base"),b=try spreadsheetSnapshot("repeat-shifted")
+        let c=try ComparisonEngine.run(a,b)
+        let finding=try #require(c.findings.first { $0.dimension=="Referencias Excel" && ($0.sources.first?.occurrences?.count ?? 0)>1 })
+        for source in finding.sources {
+            let document=source.side=="A" ? a:b
+            let cells=try #require(document.parsed.workbook).sheets.flatMap(\.cells)
+            for occurrence in try #require(source.occurrences) {
+                let actual=try #require(cells.first { $0.source==occurrence.location })
+                #expect(occurrence.value==actual.formula)
+            }
+        }
+    }
+    @Test func customPropertiesRequireTheSameDeclaredName() throws {
+        let a=try spreadsheetSnapshot("custom-a"),b=try spreadsheetSnapshot("custom-b"),same=try spreadsheetSnapshot("custom-copy")
+        #expect(try ComparisonEngine.run(a,b).findings.filter { $0.dimension=="Metadatos" && $0.description.contains("custom:") }.isEmpty)
+        #expect(try ComparisonEngine.run(a,same).findings.contains { $0.description.contains("custom:Asignatura") })
+    }
+    @Test func expandedSSTBudgetIsChargedBeforeModelSerialization() throws {
+        let document=try spreadsheetSnapshot("budget")
+        #expect(document.parsed.workbook?.sheets[0].cells.count==30)
+        #expect(throws:AstarothError.limit("modelo XLSX expandido antes de serializar")) { try XLSXParser.parse(document.bytes,modelByteLimit:65536) }
+        #expect(Hashing.sha256(document.bytes)==document.sha256)
+    }
+    @Test func legacyDOCXRestoresWithItsHistoricalParser() throws {
+        let a=try snapshot("legacy-lax"),b=try snapshot("b")
+        #expect(throws:(any Error).self) { try DocumentParser.parse(a.bytes) }
+        var project=Project();project.documents=[a,b]
+        project.activePair=PairAnalysis(leftID:a.id,rightID:b.id,comparison:try ComparisonEngine.run(a,b),passages:try PassageEngine.run(a,b))
+        #expect(try ProjectStore.decoded(ProjectStore.encoded(project))==project)
+        project.schema=3;project.documents.append(try spreadsheetSnapshot("base"))
+        #expect(try ProjectStore.decoded(ProjectStore.encoded(project))==project)
+    }
+    @Test func excelHonorsTheComparisonDeadline() throws {
+        let a=try spreadsheetSnapshot("base"),b=try spreadsheetSnapshot("copy")
+        var limits=Limits();limits.seconds=0
+        #expect(throws:AstarothError.limit("tiempo de comparación Excel")) { try ComparisonEngine.run(a,b,limits:limits) }
     }
     @Test func imageInventoryAndHyperlinkHaveDimensionSpecificCoverage() throws {
         let a=try spreadsheetSnapshot("base"),external=try spreadsheetSnapshot("external"),missing=try spreadsheetSnapshot("missing-image")

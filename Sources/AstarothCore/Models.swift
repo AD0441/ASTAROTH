@@ -123,12 +123,20 @@ public struct AnalysisConfiguration: Codable, Equatable, Sendable {
     public var ngramSize = 3
     public init() {}
 }
+public struct SourceOccurrence: Codable, Equatable, Identifiable, Sendable {
+    public var value:String
+    public var location:Location
+    public var id:String { location.label }
+    public init(value:String,location:Location) {self.value=value;self.location=location}
+}
 public struct SourceEvidence: Codable, Equatable, Sendable {
+    public var occurrences:[SourceOccurrence]?
     public var side: String
     public var sha256: String
     public var value: String
     public var locations: [Location]
-    public init(_ side: String, _ sha256: String, _ value: String, _ locations: [Location]) {
+    public init(_ side: String, _ sha256: String, _ value: String, _ locations: [Location],occurrences:[SourceOccurrence]?=nil) {
+        self.occurrences=occurrences
         self.side = side; self.sha256 = sha256; self.value = value; self.locations = locations
     }
 }
@@ -146,7 +154,7 @@ public struct Finding: Codable, Equatable, Identifiable, Sendable {
     public init(dimension: String, description: String, sources: [SourceEvidence], method: String, numerator: Int, denominator: Int, coverage: String, limitations: String) {
         self.dimension = dimension; self.description = description; self.sources = sources; self.method = method
         self.numerator = numerator; self.denominator = denominator; self.coverage = coverage; self.limitations = limitations
-        let seed = dimension + "|" + description + "|" + sources.map { $0.sha256 + $0.value + $0.locations.map(\.label).joined() }.joined(separator: "|")
+        let seed = dimension + "|" + description + "|" + sources.map { $0.sha256 + $0.value + $0.locations.map(\.label).joined()+($0.occurrences?.map { $0.value+$0.location.label }.joined() ?? "") }.joined(separator: "|")
         id = Hashing.sha256(Data(seed.utf8))
     }
 }

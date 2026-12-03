@@ -30,7 +30,7 @@ struct SpreadsheetMetricsView:View {
 struct SpreadsheetComparisonView:View {
     @Bindable var workspace:Workspace
     private var findings:[Finding] { workspace.comparison?.findings.filter { ReviewDimension.spreadsheet.includes($0) } ?? [] }
-    private var selection:Binding<String?> { Binding(get:{workspace.selectedFindingID ?? findings.first?.id},set:{value in if workspace.commitReviewDraft() {workspace.selectedFindingID=value;workspace.reviewDraft=nil} }) }
+    private var selection:Binding<String?> { Binding(get:{findings.first { $0.id==workspace.selectedFindingID }?.id ?? findings.first?.id},set:{value in if workspace.commitReviewDraft() {workspace.selectedFindingID=value;workspace.reviewDraft=nil} }) }
     var body:some View {
         VStack(alignment:.leading,spacing:12) {
             if let metrics=workspace.comparison?.spreadsheet { SpreadsheetMetricsView(metrics:metrics).padding(20) }

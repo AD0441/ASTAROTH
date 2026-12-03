@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import AstarothCore
 import AstarothAnalysis
+import AstarothParsers
 struct GlobalReviewTests {
     @Test func distinguishesMixedPendingAndCalculatedPairs() throws {
         var project=Project();let a=try snapshot("a"),b=try snapshot("b"),x=try spreadsheetSnapshot("base"),y=try spreadsheetSnapshot("shifted")
@@ -24,6 +25,13 @@ struct GlobalReviewTests {
         p.documents.removeLast()
         let retired=GlobalReview.build(p)
         #expect(retired.currentAnnotations==0 && retired.historicalAnnotations==1)
+    }
+    @Test func globalDetailsRetainActiveVisualAndPassageEvidence() throws {
+        var p=Project();let a=try snapshot("visual-base"),b=try snapshot("visual-cropped");p.documents=[a,b]
+        var pair=PairAnalysis(leftID:a.id,rightID:b.id,comparison:try ComparisonEngine.run(a,b),passages:try PassageEngine.run(a,b))
+        pair.visual=try VisualComparisonEngine.run(VisualIndexBuilder.run(a),VisualIndexBuilder.run(b));p.activePair=pair
+        let row=GlobalReview.build(p).rows[0]
+        #expect(row.visualCandidates==1 && row.visualExact==0 && row.passages==pair.passages.passages.count)
     }
     @Test func reverseActivePairKeepsDisplayedDenominatorsCorrect() throws {
         var p=Project();let a=try spreadsheetSnapshot("base"),b=try spreadsheetSnapshot("reference");p.documents=[a,b]

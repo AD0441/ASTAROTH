@@ -8,15 +8,18 @@ public enum ProjectStore {
         var id: UUID; var name: String; var role: DocumentRole; var bytes: Data
         var sha256: String; var acquiredAt: Date; var fileModifiedAt: Date?
         var parsed: ParsedDocument?
+        var format:String?
         init(_ value: DocumentSnapshot, includeParsed: Bool) {
-            id=value.id; name=value.name; role=value.role; bytes=value.bytes
+            id=value.id; name=value.name; role=value.role; bytes=value.bytes;format=value.format
             sha256=value.sha256; acquiredAt=value.acquiredAt; fileModifiedAt=value.fileModifiedAt
             parsed=includeParsed ? value.parsed : nil
         }
-        func restored(requireParsed: Bool) throws -> DocumentSnapshot {
+        func restored(requireParsed: Bool,legacyDOCX:Bool) throws -> DocumentSnapshot {
             try Task.checkCancellation()
             guard sha256 == Hashing.sha256(bytes), !requireParsed || parsed != nil else { throw AstarothError.integrity }
-            let extracted = try DocumentParser.parse(bytes)
+            guard legacyDOCX || ["DOCX","XLSX"].contains(format ?? "") else {throw AstarothError.schema}
+            let extracted = try legacyDOCX || format=="DOCX" ? DOCXParser.parse(bytes):DocumentParser.parse(bytes)
+            if !legacyDOCX,format != (extracted.workbook == nil ? "DOCX":"XLSX") {throw AstarothError.integrity}
             if let parsed, parsed != extracted { throw AstarothError.integrity }
             var value=DocumentSnapshot(name:name,role:role,bytes:bytes,acquiredAt:acquiredAt,fileModifiedAt:fileModifiedAt,parsed:extracted)
             value.id=id; return value
@@ -41,7 +44,7 @@ public enum ProjectStore {
             var value=Project(name:name); value.schema=schema
             var extractedBytes=0
             for document in documents {
-                let restored=try document.restored(requireParsed:schema == 1)
+                let restored=try document.restored(requireParsed:schema == 1,legacyDOCX:schema<3)
                 if schema >= 2 && documents.count > 3 {
                     extractedBytes += try JSONEncoder().encode(restored.parsed).count
                     guard extractedBytes <= CorpusBudget.extractedBytes else { throw AstarothError.limit("128 MiB de modelos extraídos del corpus") }
@@ -55,6 +58,7 @@ public enum ProjectStore {
     }
     public static let notebookBytes = 8 * 1024 * 1024
     public static func encoded(_ project: Project) throws -> Data {
+        guard [1,2,3].contains(project.schema),project.schema==3 || project.documents.allSatisfy({$0.parsed.workbook == nil}) else {throw AstarothError.schema}
         let encoder=JSONEncoder(); encoder.outputFormatting=[.sortedKeys]
         let data=try encoder.encode(StoredProject(project))
         guard data.count <= 160*1024*1024 else { throw AstarothError.limit("proyecto de 160 MiB") }

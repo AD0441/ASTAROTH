@@ -16,5 +16,32 @@
     "unsafe encoded relation",
     "external hyperlink"
   ],
-  "limits": "Programmatic OOXML, not new Excel-authored documents; no recalculation or broad editor validation."
+  "limits": "Programmatic OOXML, not new Excel-authored documents; no recalculation or broad editor validation.",
+  "fixtures": [
+    "xlsx-base.xlsx",
+    "xlsx-budget.xlsx",
+    "xlsx-copy.xlsx",
+    "xlsx-custom-a.xlsx",
+    "xlsx-custom-b.xlsx",
+    "xlsx-custom-copy.xlsx",
+    "xlsx-different.xlsx",
+    "xlsx-dimension.xlsx",
+    "xlsx-dtd.xlsx",
+    "xlsx-duplicate.xlsx",
+    "xlsx-edge.xlsx",
+    "xlsx-escapes.xlsx",
+    "xlsx-external.xlsx",
+    "xlsx-invalid-address.xlsx",
+    "xlsx-missing-image.xlsx",
+    "xlsx-reference.xlsx",
+    "xlsx-renamed.xlsx",
+    "xlsx-repeat-base.xlsx",
+    "xlsx-repeat-shifted.xlsx",
+    "xlsx-shifted.xlsx",
+    "xlsx-surrogate.xlsx",
+    "xlsx-unicode.xlsx",
+    "xlsx-unsafe.xlsx",
+    "xlsx-uppercase.xlsx"
+  ],
+  "additionalControls": "ST_Xstring, Unicode surrogate rejection, per-occurrence formula provenance, named custom properties, bounded repeated SST and legacy lax DOCX restoration"
 }

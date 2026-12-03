@@ -86,7 +86,13 @@ public enum ReviewPDF {
                 for source in finding.sources {
                     try add("Lado "+source.side+" - SHA-256: "+source.sha256,.mono)
                     try add(String(source.value.prefix(2000))+(source.value.count>2000 ? "\n[Valor abreviado; consulta el proyecto o JSON.]":""))
-                    for location in source.locations { try add(location.label,.mono) }
+                    if let occurrences=source.occurrences {
+                        for occurrence in occurrences {
+                            try add(occurrence.location.label,.mono)
+                            try add(String(occurrence.value.prefix(2000))+(occurrence.value.count>2000 ? "\n[Ocurrencia abreviada; consulta la celda original.]":""))
+                        }
+                    }
+                    for location in source.locations where source.occurrences?.contains(where:{$0.location==location}) != true { try add(location.label,.mono) }
                 }
                 try add("ID de evidencia: "+finding.id,.mono)
             }

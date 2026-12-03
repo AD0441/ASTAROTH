@@ -20,6 +20,7 @@ public struct GlobalReviewRow: Identifiable,Sendable {
     public let issue:String?
     public let raw:TextMetric?,adjusted:TextMetric?,spreadsheet:SpreadsheetMetrics?
     public let annotations:Int,contrast:Int,bookmarks:Int
+    public let visualCandidates:Int?,visualExact:Int?,passages:Int?
     public var id:String { leftID.uuidString+rightID.uuidString }
     public var state:String {
         if !comparable { return "Formatos distintos" }
@@ -57,6 +58,7 @@ public struct GlobalReview: Sendable {
                 var raw=corpus?.raw,adjusted=corpus?.adjusted,sheet=corpus?.spreadsheet
                 if reversed { raw=raw.map(flip);adjusted=adjusted.map(flip);sheet=sheet.map(flip) }
                 var calculated=corpus != nil,issue=corpus?.issue
+                var visualCandidates:Int?,visualExact:Int?,passages:Int?
                 var partial = !a.parsed.issues.isEmpty || !b.parsed.issues.isEmpty || sheet?.partial == true
                 if let active=project.activePair,pairKey(active.leftID,active.rightID)==pairKey(a.id,b.id) {
                     let reverse=active.leftID==b.id
@@ -64,12 +66,15 @@ public struct GlobalReview: Sendable {
                     adjusted=active.comparison.adjusted;sheet=active.comparison.spreadsheet
                     if reverse { raw=raw.map(flip);adjusted=adjusted.map(flip);sheet=sheet.map(flip) }
                     calculated=true;issue=nil
+                    passages=active.comparison.spreadsheet == nil ? active.passages.passages.count:nil
+                    visualCandidates=active.visual.map { $0.matches.filter { !$0.exactBytes }.count }
+                    visualExact=active.visual.map { $0.matches.filter(\.exactBytes).count }
                     partial = partial || active.passages.partial || active.visual?.partial == true || sheet?.partial == true
                 } else if project.activePair == nil,subjects.count==2,let comparison=project.comparison {
                     raw=comparison.spreadsheet == nil ? comparison.raw:nil;adjusted=comparison.adjusted;sheet=comparison.spreadsheet;partial = partial || sheet?.partial == true;calculated=true
                 }
                 let notes=notesByPair[pairKey(a.id,b.id)] ?? []
-                rows.append(GlobalReviewRow(leftID:a.id,rightID:b.id,leftName:a.name,rightName:b.name,format:a.format==b.format ? a.format:"DOCX / XLSX",comparable:a.format==b.format,calculated:calculated,binaryEqual:a.sha256==b.sha256,partial:partial,issue:issue,raw:raw,adjusted:adjusted,spreadsheet:sheet,annotations:notes.count,contrast:notes.filter { $0.status == .contrast }.count,bookmarks:notes.filter(\.bookmarked).count))
+                rows.append(GlobalReviewRow(leftID:a.id,rightID:b.id,leftName:a.name,rightName:b.name,format:a.format==b.format ? a.format:"DOCX / XLSX",comparable:a.format==b.format,calculated:calculated,binaryEqual:a.sha256==b.sha256,partial:partial,issue:issue,raw:raw,adjusted:adjusted,spreadsheet:sheet,annotations:notes.count,contrast:notes.filter { $0.status == .contrast }.count,bookmarks:notes.filter(\.bookmarked).count,visualCandidates:visualCandidates,visualExact:visualExact,passages:passages))
             }
         }
         return Self(rows:rows,docx:subjects.filter { $0.format=="DOCX" }.count,xlsx:subjects.filter { $0.format=="XLSX" }.count,currentAnnotations:current.count,historicalAnnotations:latest.count-current.count,contrast:current.filter { $0.status == .contrast }.count,bookmarks:current.filter(\.bookmarked).count)

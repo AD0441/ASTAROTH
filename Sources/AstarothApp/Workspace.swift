@@ -354,6 +354,11 @@ struct ReviewDraft {
             message = "Exportación \(format.uppercased()) guardada."
         }
     }
+    func showActiveEvidence(_ dimension:ReviewDimension,visual:Bool=false) {
+        guard busy == nil,commitReviewDraft(),let pair=project.activePair else {return}
+        leftSelection=pair.leftID;rightSelection=pair.rightID
+        review(dimension);visualMode=visual
+    }
     func review(_ dimension: ReviewDimension, finding: Finding? = nil) {
         comparisonTab = dimension
         if let finding { selectedFindingID = finding.id }

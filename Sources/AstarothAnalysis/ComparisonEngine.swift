@@ -37,7 +37,7 @@ public enum ComparisonEngine {
     public static func run(_ left: DocumentSnapshot, _ right: DocumentSnapshot, reference: DocumentSnapshot? = nil, configuration: AnalysisConfiguration = AnalysisConfiguration(), limits: Limits = Limits()) throws -> Comparison {
         guard configuration == AnalysisConfiguration() else { throw AstarothError.schema }
         guard left.format==right.format else { throw AstarothError.invalid("par DOCX/XLSX no comparable; selecciona dos archivos del mismo formato") }
-        if left.parsed.workbook != nil { return try SpreadsheetEngine.compare(left,right,reference:reference) }
+        if left.parsed.workbook != nil { return try SpreadsheetEngine.compare(left,right,reference:reference,limits:limits) }
         let reference=reference?.parsed.workbook == nil ? reference:nil
         try Task.checkCancellation()
         let deadline = ContinuousClock.now.advanced(by: .seconds(limits.seconds))

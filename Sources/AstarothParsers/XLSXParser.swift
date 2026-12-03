@@ -14,12 +14,21 @@ public enum XLSXParser {
         let attributes=node.attributes.sorted {$0.key<$1.key}.map { $0.key+"="+$0.value }.joined(separator:"|")
         return "{"+node.uri+"}"+node.name+"["+attributes+"]"+node.text+node.children.map(canonical).joined()
     }
-    public static func parse(_ data:Data,limits:Limits=Limits()) throws -> ParsedDocument {
+    public static func parse(_ data:Data,limits:Limits=Limits(),modelByteLimit:Int=32*1024*1024) throws -> ParsedDocument {
         let package=try OPCPackage(data,limits:limits),main=try package.main()
         guard main.1=="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml" else { throw AstarothError.unsupported }
-        return try parse(package,main:main.0)
+        return try parse(package,main:main.0,modelByteLimit:modelByteLimit)
     }
-    static func parse(_ package:OPCPackage,main:String) throws -> ParsedDocument {
+    static func parse(_ package:OPCPackage,main:String,modelByteLimit:Int=32*1024*1024) throws -> ParsedDocument {
+        guard (1...32*1024*1024).contains(modelByteLimit) else {throw AstarothError.limit("presupuesto del modelo XLSX")}
+        var modelBytes=0
+        func charge(_ strings:[String?],overhead:Int=0) throws {
+            // Six bytes per UTF8 byte bounds JSON control-character escapes.
+            // Charge each logical occurrence, even when SST strings share storage.
+            for value in strings { modelBytes += (value?.utf8.count ?? 0)*6 }
+            modelBytes += overhead
+            guard modelBytes<=modelByteLimit else {throw AstarothError.limit("modelo XLSX expandido antes de serializar")}
+        }
         let root=try package.xml(main)
         guard spreadsheet(root),root.name=="workbook" else { throw AstarothError.invalid("libro SpreadsheetML") }
         let relationships=try package.relations(main)
@@ -52,6 +61,7 @@ public enum XLSXParser {
             let items=children(table,"cellXfs").flatMap { children($0,"xf") }
             guard items.count<=4096 else { throw AstarothError.limit("4096 estilos XLSX") }
             styles=items.map(canonical)
+            try charge(styles.map(Optional.some),overhead:styles.count*32)
             properties.append(Property("XLSX:estilos",String(styles.count),.available,Location(main,"styles relacionados; sin resolver herencia")))
         }
         let declared=children(root,"sheets").flatMap { children($0,"sheet") }
@@ -96,7 +106,9 @@ public enum XLSXParser {
                     let style=cell.attr("s").flatMap(Int.init)
                     if cell.attr("s") != nil && (style == nil || !styles.indices.contains(style ?? -1)) { issues.insert("Índices de estilo no resueltos; sin interpretación visual del formato.") }
                     var model=SpreadsheetCell(address:address,kind:kind,rawValue:raw,value:value,formula:formula.map(\.content),formulaKind:formulaKind,formulaAttributes:formula?.attributes ?? [:],styleIndex:style,hidden:hiddenRow || hiddenColumns[position.column],source:Location(part,name+"!"+address+" · "+cell.path))
-                    model.valueSource=valueSource;cells.append(model)
+                    model.valueSource=valueSource
+                    try charge([model.address,model.kind,model.rawValue,model.value,model.formula,model.formulaKind,model.source.part,model.source.path,model.valueSource?.part,model.valueSource?.path]+model.formulaAttributes.flatMap {[$0.key,$0.value]},overhead:512)
+                    cells.append(model)
                 }
             }
             cells.sort { let a=CellAddress($0.address)!,b=CellAddress($1.address)!;return (a.row,a.column)<(b.row,b.column) }
@@ -139,11 +151,28 @@ public enum XLSXParser {
                 if case .invalid(let reason)=error,reason.contains("DTD") || reason.contains("entidad") { throw error }
                 issues.insert("Metadatos opcionales no legibles: "+relation.kind);continue
             }
-            metadata.walk { node in
-                if node.children.isEmpty { properties.append(Property("{"+node.uri+"}"+node.name,node.content,.available,Location(path,node.path))) }
+            if relation.kind=="custom-properties" {
+                for property in metadata.children where property.name=="property" {
+                    guard let name=property.attr("name"),!name.isEmpty else {issues.insert("Propiedad personalizada sin nombre; no se compara.");continue}
+                    for value in property.children {
+                        let key="custom:"+name+"|{"+value.uri+"}"+value.name
+                        try charge([key,value.content,path,value.path],overhead:128)
+                        properties.append(Property(key,value.content,.available,Location(path,value.path)))
+                    }
+                }
+            } else {
+                try metadata.walk { node in
+                    if node.children.isEmpty {
+                        let key="{"+node.uri+"}"+node.name
+                        try charge([key,node.content,path,node.path],overhead:128)
+                        properties.append(Property(key,node.content,.available,Location(path,node.path)))
+                    }
+                }
             }
         }
         let defined=children(root,"definedNames").flatMap { children($0,"definedName") }.map { ($0.attr("name") ?? "")+" [hoja="+($0.attr("localSheetId") ?? "global")+"]="+$0.content }
+        try charge(defined.map(Optional.some),overhead:defined.count*32)
+        for sheet in sheets { try charge([sheet.name,sheet.part,sheet.state,sheet.dimension]+sheet.mergedRanges.map(Optional.some),overhead:256) }
         let coverage=[Property("XLSX:hojas/celdas","Hasta 64 hojas y 100000 celdas explícitas; sin recalcular fórmulas ni fechas; valores de caché pueden estar desactualizados.",.available,Location(main,"/workbook")),Property("XLSX:estilos","Índices y xf originales; sin cascada visual ni equivalencia de formatos.",.available,Location(main,"styles")),Property("XLSX:funciones no interpretadas","Gráficos, tablas dinámicas, objetos, comentarios y formato condicional completos",.unsupported,Location(main,"/"))]
         var parsed=ParsedDocument(mainPart:main,properties:properties,segments:[],identifiers:[],resources:resources,structure:structure,parts:package.parts.keys.sorted(),coverage:coverage,issues:issues.sorted())
         parsed.parserVersion="xlsx-1"
