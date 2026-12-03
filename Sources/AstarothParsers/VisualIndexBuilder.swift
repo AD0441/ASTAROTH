@@ -48,8 +48,14 @@ public enum VisualIndexBuilder {
             context.draw(image,in:CGRect(x:0,y:0,width:32,height:32));return true
         }
         guard rendered else { return nil }
-        let values=pixels.map(Double.init), mean=values.reduce(0,+)/1024
-        guard values.reduce(0,{$0+($1-mean)*($1-mean)})/1024 >= 25 else { return nil }
+        let values=pixels.map { Double($0) }
+        let mean=values.reduce(0.0,+)/1024.0
+        var squaredDeviation=0.0
+        for value in values {
+            let difference=value-mean
+            squaredDeviation += difference*difference
+        }
+        guard squaredDeviation/1024.0 >= 25.0 else { return nil }
         var horizontal=[Double](repeating:0,count:256)
         for y in 0..<32 { for u in 0..<8 { var sum=0.0;for x in 0..<32 { sum += values[y*32+x]*basis[u*32+x] };horizontal[y*8+u]=sum } }
         var coefficients:[Double]=[]
