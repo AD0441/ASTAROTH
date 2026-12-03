@@ -36,7 +36,7 @@ struct GlobalDashboard:View {
                         Button("Matriz CSV…") { workspace.export("csv") }
                     }.fixedSize().disabled(!workspace.hasExport || workspace.busy != nil)
                 }
-                TextField("Nombre del proyecto",text:Binding(get:{workspace.project.name},set:workspace.rename)).textFieldStyle(.roundedBorder).frame(maxWidth:490).disabled(workspace.busy != nil)
+                TextField("Nombre del proyecto",text:Binding(get:{workspace.project.name},set:{workspace.rename($0)})).textFieldStyle(.roundedBorder).frame(maxWidth:490).disabled(workspace.busy != nil)
                 Text("Coincidencias por método y atención marcada por el revisor. Abre cada par para comprobar sus fuentes.").font(.title3)
                 Grid(alignment:.leading,horizontalSpacing:24,verticalSpacing:10) {
                     GridRow { Text("Archivos");Text("\(summary.docx) DOCX · \(summary.xlsx) XLSX").monospacedDigit() }
