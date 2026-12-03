@@ -1,6 +1,6 @@
 import Foundation
 
-public struct SpreadsheetSelection: Codable, Equatable, Sendable {
+public struct SpreadsheetSelection: Codable, Equatable, Hashable, Sendable {
     public var sheetPart:String
     public var range:String
     public init(sheetPart:String,range:String) {self.sheetPart=sheetPart;self.range=range}

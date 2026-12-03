@@ -63,10 +63,17 @@ public enum SpreadsheetRangeEngine {
     private static func blank(_ cell:SpreadsheetCell?)->Bool {
         guard let cell else {return true}
         if cell.isFormula {return false}
-        return (cell.kind=="n" && cell.value==nil && cell.rawValue==nil) || (["s","inlineStr","str"].contains(cell.kind) && cell.value=="")
+        return cell.kind=="n" && cell.value==nil && cell.rawValue==nil
     }
     private static func values(_ a:SpreadsheetCell?,_ b:SpreadsheetCell?)->RangeMatch {
-        let x=a.flatMap(SpreadsheetEngine.savedValueKey),y=b.flatMap(SpreadsheetEngine.savedValueKey)
+        func key(_ cell:SpreadsheetCell)->String? {
+            if let existing=SpreadsheetEngine.savedValueKey(cell) {return existing}
+            // A present empty string is a known text value, including formula caches.
+            // Keep xlsx-compare-1 unchanged; range comparisons include this scalar.
+            if cell.value=="",["s","inlineStr","str"].contains(cell.kind) {return "s|0:"}
+            return nil
+        }
+        let x=a.flatMap(key),y=b.flatMap(key)
         if x==nil && !blank(a) || y==nil && !blank(b) {return .unavailable}
         if x==nil && y==nil {return .bothEmpty}
         return x==y ? .equal:.different

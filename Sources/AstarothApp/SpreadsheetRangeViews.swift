@@ -15,14 +15,17 @@ struct SpreadsheetRangeView:View {
     @State private var rangeA="A1:C3"
     @State private var rangeB="A1:C3"
     @State private var selectedID:String?
-    @State private var cellsA:[String:SpreadsheetCell]=[:]
-    @State private var cellsB:[String:SpreadsheetCell]=[:]
+    @State private var sourceState:RangeSourceLoadState = .idle
+    @State private var retry=UUID()
     private var report:SpreadsheetRangeReport? {workspace.rangeReport}
     private var inputsChanged:Bool {
         guard let report else {return false}
         return sheetA != report.leftSelection.sheetPart || sheetB != report.rightSelection.sheetPart || (try? CellRange(rangeA).notation) != report.leftSelection.range || (try? CellRange(rangeB).notation) != report.rightSelection.range
     }
-    private var reportKey:String {report.map {$0.leftHash+$0.rightHash+$0.leftSelection.sheetPart+$0.rightSelection.sheetPart+$0.leftSelection.range+$0.rightSelection.range} ?? "none"}
+    private var sourceKey:RangeSourceKey? {
+        guard let report,let left=workspace.leftDocument,let right=workspace.rightDocument else {return nil}
+        return RangeSourceKey(leftID:left.id,rightID:right.id,leftHash:report.leftHash,rightHash:report.rightHash,left:report.leftSelection,right:report.rightSelection)
+    }
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:12) {
@@ -37,20 +40,26 @@ struct SpreadsheetRangeView:View {
                 }
                 if inputsChanged {Label("Controles modificados: pulsa Comparar rangos para actualizar el resultado guardado.",systemImage:"info.circle").font(.callout)}
                 if let report,let left=workspace.leftDocument,let right=workspace.rightDocument {
-                    rangeResult(report,left,right)
+                    if let data=sourceState.sources(for:sourceKey) {rangeResult(report,left,right,data)}
+                    else if let error=sourceState.error(for:sourceKey) {
+                        ContentUnavailableView {Label("Fuentes del rango no disponibles",systemImage:"exclamationmark.triangle")} description:{Text(error)} actions:{Button("Reintentar") {retry=UUID()}}
+                    } else {ProgressView("Cargando fuentes del rango…").frame(maxWidth:.infinity,minHeight:200)}
                 } else {
                     ContentUnavailableView("Elige las posiciones a comparar",systemImage:"tablecells",description:Text("Por ejemplo A1:C3 y A4:C6 para alinear un bloque desplazado tres filas. Las celdas vacías no se cuentan como valores coincidentes."))
                 }
             }.padding(20)
         }.task(id:(workspace.leftDocument?.id.uuidString ?? "")+(workspace.rightDocument?.id.uuidString ?? "")) {loadInputs()}
-            .task(id:reportKey) {
-                cellsA=[:];cellsB=[:]
-                guard let report,let left=workspace.leftDocument,let right=workspace.rightDocument else {return}
+            .task(id:RangeLoadRequest(key:sourceKey,retry:retry)) {
+                guard let key=sourceKey,let report,let left=workspace.leftDocument,let right=workspace.rightDocument else {sourceState = .idle;return}
+                sourceState = .loading(key)
                 do {
                     let a=try await SpreadsheetRangeEngine.selectedCells(left,selection:report.leftSelection)
                     let b=try await SpreadsheetRangeEngine.selectedCells(right,selection:report.rightSelection)
-                    try Task.checkCancellation();cellsA=a;cellsB=b
-                } catch is CancellationError {} catch {workspace.errorMessage=error.localizedDescription}
+                    try Task.checkCancellation()
+                    if sourceKey==key {sourceState = .loaded(LoadedRangeSources(key:key,left:a,right:b))}
+                } catch is CancellationError {} catch {
+                    if sourceKey==key {sourceState = .failed(key,error.localizedDescription)}
+                }
             }
             .onAppear {if workspace.reviewMetric == .text {workspace.selectReviewMetric(.values)}}
     }
@@ -67,21 +76,21 @@ struct SpreadsheetRangeView:View {
         }.frame(minWidth:250,maxWidth:.infinity,alignment:.leading).disabled(workspace.busy != nil)
     }
     private func match(_ cell:RangeCellMatch)->RangeMatch {switch workspace.reviewMetric {case .text,.values:cell.value;case .formulas:cell.formula;case .shifted:cell.pattern}}
-    private func rangeResult(_ report:SpreadsheetRangeReport,_ left:DocumentSnapshot,_ right:DocumentSnapshot)->some View {
+    private func rangeResult(_ report:SpreadsheetRangeReport,_ left:DocumentSnapshot,_ right:DocumentSnapshot,_ data:LoadedRangeSources)->some View {
         let counts=Dictionary(grouping:report.cells,by:match)
         return VStack(alignment:.leading,spacing:12) {
             Picker("Mostrar en la cuadrícula",selection:Binding(get:{workspace.reviewMetric},set:{workspace.selectReviewMetric($0)})) {Text("Valores guardados").tag(ReviewMetric.values);Text("Fórmulas exactas").tag(ReviewMetric.formulas);Text("Patrones locales").tag(ReviewMetric.shifted)}.frame(maxWidth:360)
             Text("Iguales: \(counts[.equal]?.count ?? 0) · diferentes: \(counts[.different]?.count ?? 0) · sin valores: \(counts[.bothEmpty]?.count ?? 0) · no aplica: \(counts[.notApplicable]?.count ?? 0) · no legible: \(counts[.unavailable]?.count ?? 0)").font(.caption)
             Text("Resultado guardado: A \(report.leftSelection.range) ↔ B \(report.rightSelection.range). Alineación elegida por el revisor; sin ajuste por referencia.").font(.caption)
             ViewThatFits(in:.horizontal) {
-                HStack(alignment:.top,spacing:20) {grid("A",left,report.leftSelection,report,cellsA,true);grid("B",right,report.rightSelection,report,cellsB,false)}
-                VStack(alignment:.leading,spacing:16) {grid("A",left,report.leftSelection,report,cellsA,true);grid("B",right,report.rightSelection,report,cellsB,false)}
+                HStack(alignment:.top,spacing:20) {grid("A",left,report.leftSelection,report,data.left,true);grid("B",right,report.rightSelection,report,data.right,false)}
+                VStack(alignment:.leading,spacing:16) {grid("A",left,report.leftSelection,report,data.left,true);grid("B",right,report.rightSelection,report,data.right,false)}
             }
             if let selected=report.cells.first(where:{$0.id==selectedID}) ?? report.cells.first {
                 Divider()
                 ViewThatFits(in:.horizontal) {
-                    HStack(alignment:.top,spacing:20) {inspector("A",left,cellsA[selected.leftAddress],selected.leftAddress);inspector("B",right,cellsB[selected.rightAddress],selected.rightAddress)}
-                    VStack(alignment:.leading,spacing:16) {inspector("A",left,cellsA[selected.leftAddress],selected.leftAddress);inspector("B",right,cellsB[selected.rightAddress],selected.rightAddress)}
+                    HStack(alignment:.top,spacing:20) {inspector("A",left,data.left[selected.leftAddress],selected.leftAddress);inspector("B",right,data.right[selected.rightAddress],selected.rightAddress)}
+                    VStack(alignment:.leading,spacing:16) {inspector("A",left,data.left[selected.leftAddress],selected.leftAddress);inspector("B",right,data.right[selected.rightAddress],selected.rightAddress)}
                 }
             }
         }
@@ -109,7 +118,9 @@ struct SpreadsheetRangeView:View {
             Text(side+" · "+document.name+" · "+address).font(.headline)
             if let cell {
                 Text(SpreadsheetCellLabel.detail(cell)).font(.caption)
-                Text("Valor guardado").font(.subheadline).fontWeight(.medium);PagedEvidenceText(value:cell.value ?? "Sin valor legible guardado")
+                Text("Valor guardado").font(.subheadline).fontWeight(.medium)
+                if cell.value=="" {Text("Cadena de texto vacía guardada (0 caracteres)").font(.callout)}
+                else {PagedEvidenceText(value:cell.value ?? "Sin valor legible guardado")}
                 Text("Fórmula original").font(.subheadline).fontWeight(.medium);PagedEvidenceText(value:cell.formula ?? "Sin fórmula")
                 Button("Abrir origen "+side) {workspace.sourceSelection=SourceSelection(document:document,location:cell.source)}.buttonStyle(.link)
             } else {Text("Sin celda guardada en esta posición.").font(.callout)}
@@ -123,7 +134,11 @@ private struct RangeGridCell:View {
     let selected:Bool
     let formula:Bool
     let action:()->Void
-    private var display:String {guard let cell else {return "Sin celda"};return formula ? cell.formula ?? "Sin fórmula":cell.value ?? "Sin valor legible"}
+    private var display:String {
+        guard let cell else {return "Sin celda"}
+        if formula {return cell.formula ?? "Sin fórmula"}
+        return cell.value=="" ? "Texto vacío guardado":cell.value ?? "Sin valor legible"
+    }
     private var symbol:String {switch status {case .equal:"equal.circle";case .different:"arrow.left.arrow.right";case .unavailable:"questionmark.circle";case .notApplicable:"minus.circle";case .bothEmpty:"square.dashed"}}
     private var fill:Color {status == .equal ? Color.accentColor.opacity(0.1):Color(nsColor:.controlBackgroundColor)}
     private var border:Color {selected ? Color.accentColor:Color(nsColor:.separatorColor)}

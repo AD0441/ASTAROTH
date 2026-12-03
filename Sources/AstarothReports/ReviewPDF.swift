@@ -87,7 +87,8 @@ public enum ReviewPDF {
                     try add("A \(cell.leftAddress) / B \(cell.rightAddress) · valor: \(cell.value.rawValue); fórmula: \(cell.formula.rawValue); patrón local: \(cell.pattern.rawValue)",.heading)
                     for (side,address,value) in [("A",cell.leftAddress,a[cell.leftAddress]),("B",cell.rightAddress,b[cell.rightAddress])] {
                         guard let value else {try add(side+" "+address+": sin celda guardada.");continue}
-                        let text="Valor guardado: "+(value.value ?? "sin valor legible")+"\nFórmula original: "+(value.formula ?? "sin fórmula")
+                        let saved=value.value=="" ? "cadena de texto vacía (0 caracteres)":value.value ?? "sin valor legible"
+                        let text="Valor guardado: "+saved+"\nFórmula original: "+(value.formula ?? "sin fórmula")
                         try add(side+" "+address+" · "+String(text.prefix(2000))+(text.count>2000 ? "\n[Abreviado; original conservado en proyecto y JSON.]":""))
                         try add(value.source.label,.mono)
                     }

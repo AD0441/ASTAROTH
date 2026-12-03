@@ -20,6 +20,9 @@
   "fixtures": [
     "xlsx-base.xlsx",
     "xlsx-budget.xlsx",
+    "xlsx-cache-empty.xlsx",
+    "xlsx-cache-missing.xlsx",
+    "xlsx-cache-text.xlsx",
     "xlsx-copy.xlsx",
     "xlsx-custom-a.xlsx",
     "xlsx-custom-b.xlsx",

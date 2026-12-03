@@ -63,6 +63,30 @@ struct SpreadsheetRangeTests {
         a.parsed.workbook?.sheets[0].cells.append(empty)
         #expect(throws:AstarothError.self) {try SpreadsheetRangeEngine.run(a,a,leftSelection:selection(a,"D1"),rightSelection:selection(a,"D1"))}
     }
+    @Test func presentEmptyTextCachesAreReadableAndMissingCachesAreNot() throws {
+        let a=try spreadsheetSnapshot("cache-empty")
+        var b=try spreadsheetSnapshot("cache-empty")
+        let i=try #require(a.parsed.workbook?.sheets[0].cells.firstIndex {$0.address=="C1"})
+        #expect(a.parsed.workbook?.sheets[0].cells[i].value=="")
+        let empty=try SpreadsheetRangeEngine.run(a,b,leftSelection:selection(a,"C1"),rightSelection:selection(b,"C1"))
+        #expect(empty.cells[0].value == .equal)
+        b=try spreadsheetSnapshot("cache-text")
+        let different=try SpreadsheetRangeEngine.run(a,b,leftSelection:selection(a,"C1"),rightSelection:selection(b,"C1"))
+        #expect(different.cells[0].value == .different)
+        b=try spreadsheetSnapshot("cache-missing")
+        #expect(b.parsed.workbook?.sheets[0].cells[i].value==nil)
+        let missing=try SpreadsheetRangeEngine.run(a,b,leftSelection:selection(a,"C1"),rightSelection:selection(b,"C1"))
+        #expect(missing.cells[0].value == .unavailable)
+        let absent=try SpreadsheetRangeEngine.run(a,a,leftSelection:selection(a,"C1"),rightSelection:selection(a,"Z1"))
+        #expect(absent.cells[0].value == .different)
+    }
+    @Test func selectedSourcesKeepSheetIdentityWhenAddressesRepeat() async throws {
+        let a=try spreadsheetSnapshot("base"),sheets=try #require(a.parsed.workbook?.sheets)
+        let x=try await SpreadsheetRangeEngine.selectedCells(a,selection:SpreadsheetSelection(sheetPart:sheets[0].part,range:"A1"))
+        let y=try await SpreadsheetRangeEngine.selectedCells(a,selection:SpreadsheetSelection(sheetPart:sheets[1].part,range:"A1"))
+        #expect(x["A1"]?.value=="11" && y["A1"]?.value=="1")
+        #expect(x["A1"]?.source.part != y["A1"]?.source.part)
+    }
     @Test func rangeRoundTripAndTamperAreVerifiedAgainstOriginals() throws {
         let a=try spreadsheetSnapshot("base"),b=try spreadsheetSnapshot("shifted")
         var project=Project();project.schema=3;project.documents=[a,b]
