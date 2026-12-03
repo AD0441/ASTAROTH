@@ -171,8 +171,13 @@ public enum XLSXParser {
                 }
             }
         }
-        let defined=children(root,"definedNames").flatMap { children($0,"definedName") }.map { ($0.attr("name") ?? "")+" [hoja="+($0.attr("localSheetId") ?? "global")+"]="+$0.content }
-        try charge(defined.map(Optional.some),overhead:defined.count*32)
+        let definedNodes=children(root,"definedNames").flatMap { children($0,"definedName") }
+        let defined:[String]=definedNodes.map { node in
+            let name=node.attr("name") ?? ""
+            let scope=node.attr("localSheetId") ?? "global"
+            return "\(name) [hoja=\(scope)]=\(node.content)"
+        }
+        try charge(defined.map { Optional($0) },overhead:defined.count*32)
         for sheet in sheets { try charge([sheet.name,sheet.part,sheet.state,sheet.dimension]+sheet.mergedRanges.map(Optional.some),overhead:256) }
         let coverage=[Property("XLSX:hojas/celdas","Hasta 64 hojas y 100000 celdas explícitas; sin recalcular fórmulas ni fechas; valores de caché pueden estar desactualizados.",.available,Location(main,"/workbook")),Property("XLSX:estilos","Índices y xf originales; sin cascada visual ni equivalencia de formatos.",.available,Location(main,"styles")),Property("XLSX:funciones no interpretadas","Gráficos, tablas dinámicas, objetos, comentarios y formato condicional completos",.unsupported,Location(main,"/"))]
         var parsed=ParsedDocument(mainPart:main,properties:properties,segments:[],identifiers:[],resources:resources,structure:structure,parts:package.parts.keys.sorted(),coverage:coverage,issues:issues.sorted())

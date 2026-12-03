@@ -34,7 +34,7 @@ struct GlobalDashboard:View {
                         Button("Informe PDF…") { workspace.export("pdf") }
                         Button("Evidencias JSON…") { workspace.export("json") }
                         Button("Matriz CSV…") { workspace.export("csv") }
-                    }.disabled(!workspace.hasExport || workspace.busy != nil)
+                    }.fixedSize().disabled(!workspace.hasExport || workspace.busy != nil)
                 }
                 TextField("Nombre del proyecto",text:Binding(get:{workspace.project.name},set:workspace.rename)).textFieldStyle(.roundedBorder).frame(maxWidth:490).disabled(workspace.busy != nil)
                 Text("Coincidencias por método y atención marcada por el revisor. Abre cada par para comprobar sus fuentes.").font(.title3)
@@ -42,7 +42,7 @@ struct GlobalDashboard:View {
                     GridRow { Text("Archivos");Text("\(summary.docx) DOCX · \(summary.xlsx) XLSX").monospacedDigit() }
                     GridRow { Text("Pares compatibles");Text("\(summary.calculated) calculados de \(summary.comparable) · \(summary.pending) pendientes").monospacedDigit() }
                     GridRow { Text("Cobertura");Text("\(summary.partial) pares parciales · \(summary.rows.filter { $0.comparable && $0.issue != nil }.count) con error").monospacedDigit() }
-                    GridRow { Text("Revisión manual");Text("\(summary.currentAnnotations) anotaciones vigentes · \(summary.contrast) requieren contraste · \(summary.bookmarks) marcadores").monospacedDigit() }
+                    GridRow { Text("Revisión manual");Text("Anotaciones vigentes: \(summary.currentAnnotations) · requieren contraste: \(summary.contrast) · marcadores: \(summary.bookmarks)").monospacedDigit() }
                 }
                 HStack {
                     Button("Calcular matriz",action:workspace.analyzeCorpus).buttonStyle(.borderedProminent).disabled(workspace.subjects.count<2 || workspace.busy != nil)
@@ -118,7 +118,7 @@ struct GlobalDashboard:View {
                 Button("Incorporar DOCX o XLSX…") { workspace.chooseDocuments(role:.subject) }.disabled(workspace.busy != nil || workspace.subjects.count>=CorpusBudget.subjects)
                 ProjectIssues(documents:workspace.project.documents,errors:workspace.project.errors)
             }.padding(24).frame(maxWidth:1180,alignment:.leading).frame(maxWidth:.infinity,alignment:.leading)
-        }.foregroundStyle(.primary).onAppear { if summary.docx==0,summary.xlsx>0 { metric = .values } }
+        }.foregroundStyle(.primary).onAppear { if workspace.leftDocument?.parsed.workbook != nil { metric = .values } }
     }
     private var metricPicker:some View {
         Picker("Ordenar y mostrar",selection:$metric) { ForEach(ReviewMetric.allCases) { Text($0.rawValue).tag($0) } }.frame(maxWidth:350)
