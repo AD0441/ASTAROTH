@@ -41,7 +41,7 @@ public enum CorpusEngine {
             }
         }
         let common = frequencies.filter { $0.value > 1 }.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.prefix(200).map { CorpusFrequency(text: $0.key.replacingOccurrences(of: "\u{1f}", with: " "), documents: $0.value, inReference: refIndex?.keys.contains($0.key) == true) }
-        return CorpusResult(documentIDs: subjects.map(\.id), hashes: subjects.map(\.sha256), referenceHash: reference?.sha256, pairs: pairs, frequencies: common)
+        return CorpusResult(documentIDs: subjects.map(\.id), hashes: subjects.map(\.sha256), indexedDocumentIDs: subjects.indices.filter { indices[$0] != nil }.map { subjects[$0].id }, referenceHash: reference?.sha256, pairs: pairs, frequencies: common)
     }
     private static func metric(_ a: Set<String>, _ b: Set<String>, excludedLeft: Int = 0, excludedRight: Int = 0) -> TextMetric {
         TextMetric(shared: a.intersection(b).count, union: a.union(b).count, left: a.count, right: b.count, excludedLeft: excludedLeft, excludedRight: excludedRight)

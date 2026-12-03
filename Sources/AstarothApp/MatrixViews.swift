@@ -61,7 +61,7 @@ struct MatrixView: View {
             ForEach(workspace.project.corpus?.frequencies ?? []) { item in
                 HStack {
                     Text(item.text).textSelection(.enabled).frame(width:360,alignment:.leading)
-                    Text("\(item.documents) de \(docs.count) documentos").monospacedDigit()
+                    Text("\(item.documents) de \(workspace.project.corpus?.indexedDocumentIDs.count ?? 0) documentos indexados").monospacedDigit()
                     if item.inReference { Label("Referencia",systemImage:"doc.text").foregroundStyle(.secondary) }
                 }.font(.callout)
             }

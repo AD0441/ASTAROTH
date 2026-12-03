@@ -37,6 +37,7 @@ struct ReviewDraft {
     var rightSelection: UUID?
     var selectedPassageID: String?
     var legacyPassages: PassageReport?
+    @ObservationIgnored private var reviewCapacity=ProjectStore.notebookBytes
     var reviewDraft: ReviewDraft?
     @ObservationIgnored private var corpusRunToken: UUID?
     var busy: String?
@@ -69,13 +70,17 @@ struct ReviewDraft {
     }
     func choosePair(left: UUID?, right: UUID?) {
         guard busy == nil, commitReviewDraft() else { return }
-        leftSelection = left; rightSelection = right
-        if leftDocument?.id == rightSelection { rightSelection = subjects.first { $0.id != leftDocument?.id }?.id }
-        compare()
+        guard let a=subjects.first(where: { $0.id == left }) else { return }
+        let b=subjects.first { $0.id == right && $0.id != a.id } ?? subjects.first { $0.id != a.id }
+        if let b { compare(a,b) }
     }
     func openPair(_ left: UUID, _ right: UUID) {
         guard let i = subjects.firstIndex(where: { $0.id == left }), let j = subjects.firstIndex(where: { $0.id == right }), i != j else { return }
         choosePair(left:subjects[min(i,j)].id,right:subjects[max(i,j)].id)
+    }
+    func openReviewedPair(_ context: ReviewContext) {
+        guard context.isAvailable(in:project.documents) else { return }
+        choosePair(left:context.leftID,right:context.rightID)
     }
     func makeReviewContext(_ id: String, title: String) -> ReviewContext? {
         guard let a=leftDocument, let b=rightDocument, comparison != nil else { return nil }
@@ -88,8 +93,8 @@ struct ReviewDraft {
         let author=String((UserDefaults.standard.string(forKey:"reviewerName") ?? "Revisor local").prefix(120))
         reviewDraft=ReviewDraft(context:context,status:prior?.status ?? .pending,note:prior?.note ?? "",bookmarked:prior?.bookmarked ?? false,author:prior?.author ?? author)
     }
-    func editReview(note: String? = nil, status: ReviewStatus? = nil, bookmarked: Bool? = nil, author: String? = nil) {
-        guard reviewDraft != nil, busy == nil else { return }
+    func editReview(contextKey: String, note: String? = nil, status: ReviewStatus? = nil, bookmarked: Bool? = nil, author: String? = nil) {
+        guard reviewDraft?.context.key == contextKey, busy == nil else { return }
         if let note { reviewDraft?.note=String(note.prefix(4000)) }
         if let status { reviewDraft?.status=status }
         if let bookmarked { reviewDraft?.bookmarked=bookmarked }
@@ -103,7 +108,9 @@ struct ReviewDraft {
         if let previous, previous.note == draft.note && previous.status == draft.status && previous.bookmarked == draft.bookmarked && previous.author == (author.isEmpty ? "Revisor local" : author) { reviewDraft?.modified=false; return true }
         guard (project.reviewEvents?.count ?? 0) < CorpusBudget.reviewEvents else { errorMessage="El cuaderno alcanzó 2000 registros. Exporta o conserva este proyecto antes de continuar."; return false }
         let event=ReviewEvent(context:draft.context,previousID:previous?.id,status:draft.status,note:draft.note,bookmarked:draft.bookmarked,author:author.isEmpty ? "Revisor local" : author)
-        project.schema=2; project.reviewEvents=(project.reviewEvents ?? [])+[event]; reviewDraft?.modified=false; dirty=true
+        let events=(project.reviewEvents ?? [])+[event]
+        do { try ProjectStore.checkNotebook(events,limit:reviewCapacity) } catch { errorMessage=error.localizedDescription; return false }
+        project.schema=2; project.reviewEvents=events; reviewDraft?.modified=false; dirty=true
         return true
     }
     func analyzeCorpus() {
@@ -118,7 +125,9 @@ struct ReviewDraft {
                     self.progress=Double(done)/Double(max(1,total))
                 }
             }
-            try Task.checkCancellation(); project.schema=2; project.corpus=result; project.lastRunAt=Date(); dirty=true; section = .matrix
+            var candidate=project; candidate.schema=2; candidate.corpus=result; candidate.lastRunAt=Date()
+            try await ProjectStore.ensureFits(candidate)
+            try Task.checkCancellation(); project=candidate; dirty=true; section = .matrix
             message="Matriz calculada: \(result.pairs.count) pares. Las frecuencias no se descuentan automáticamente."
         }
     }
@@ -132,7 +141,7 @@ struct ReviewDraft {
             catch {
                 let text = error.localizedDescription
                 errorMessage = text; message = "La operación no terminó."
-                project.errors.append(text); dirty = true
+                // Failed operations leave the acquired project and its review state intact.
             }
         }
     }
@@ -167,7 +176,7 @@ struct ReviewDraft {
         }
     }
     func clearClosedProject() {
-        project = Project(); resetReviewSelection(); selectedDocument = nil; sourceSelection = nil; dirty = false; section = .project
+        project = Project(); reviewCapacity=ProjectStore.notebookBytes; resetReviewSelection(); selectedDocument = nil; sourceSelection = nil; dirty = false; section = .project
         message = "Proyecto nuevo."
     }
     private func mayReplaceProject() -> Bool {
@@ -179,7 +188,7 @@ struct ReviewDraft {
     }
     func newProject() {
         guard busy == nil, mayReplaceProject() else { return }
-        project = Project(); resetReviewSelection(); selectedDocument = nil; section = .project; dirty = false; message = "Proyecto nuevo. Incorpora dos DOCX para comenzar."
+        project = Project(); reviewCapacity=ProjectStore.notebookBytes; resetReviewSelection(); selectedDocument = nil; section = .project; dirty = false; message = "Proyecto nuevo. Incorpora dos DOCX para comenzar."
     }
     func chooseDocuments(role: DocumentRole) {
         guard busy == nil else { return }
@@ -205,7 +214,10 @@ struct ReviewDraft {
                 acquired.append(snapshot); progress = Double(index + 1) / Double(urls.count)
             }
             try Task.checkCancellation()
-            project.documents.append(contentsOf: acquired); invalidateAnalysis(); resetReviewSelection()
+            var candidate=project; candidate.schema=2; candidate.documents.append(contentsOf:acquired)
+            candidate.comparison=nil; candidate.activePair=nil; candidate.corpus=nil; candidate.lastRunAt=nil
+            try await ProjectStore.ensureFits(candidate)
+            try Task.checkCancellation(); project=candidate; resetReviewSelection()
             selectedDocument = acquired.first?.id; section = .documents; dirty = true
             message = "Adquisición terminada. Originales conservados en solo lectura."
         }
@@ -219,13 +231,20 @@ struct ReviewDraft {
     }
     func compare() {
         guard canCompare, let left=leftDocument, let right=rightDocument, commitReviewDraft() else { return }
+        compare(left,right)
+    }
+    private func compare(_ left: DocumentSnapshot, _ right: DocumentSnapshot) {
         let reference=reference, configuration=project.configuration
         perform("Comparando representaciones…") { [self] in
             let result=try await ComparisonEngine.compare(left,right,reference:reference,configuration:configuration)
             let fragments=try await PassageEngine.analyze(left,right,reference:reference)
             try Task.checkCancellation()
-            project.schema=2; project.activePair=PairAnalysis(leftID:left.id,rightID:right.id,comparison:result,passages:fragments)
-            project.comparison=nil; legacyPassages=nil; project.lastRunAt=Date(); dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = .text; section = .comparison
+            var candidate=project; candidate.schema=2
+            candidate.activePair=PairAnalysis(leftID:left.id,rightID:right.id,comparison:result,passages:fragments)
+            candidate.comparison=nil; candidate.lastRunAt=Date()
+            try await ProjectStore.ensureFits(candidate)
+            try Task.checkCancellation(); project=candidate; leftSelection=left.id; rightSelection=right.id
+            legacyPassages=nil; dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = .text; section = .comparison
             message="Comparación terminada. Pasajes y referencia disponibles para revisión."
         }
     }
@@ -256,8 +275,13 @@ struct ReviewDraft {
         guard mayReplaceProject() else { return }
         perform("Verificando proyecto…") { [self] in
             let restored = try await ProjectStore.open(url)
-            try Task.checkCancellation(); project = restored; resetReviewSelection(); dirty = false; comparisonTab = .overview
-            if restored.activePair == nil, restored.comparison != nil, let a=leftDocument, let b=rightDocument { legacyPassages=try await PassageEngine.analyze(a,b,reference:reference) }
+            let restoredCapacity=try await ProjectStore.reviewCapacity(restored)
+            var restoredPassages: PassageReport?
+            let docs=restored.documents.filter { $0.role == .subject }
+            if restored.activePair == nil, restored.comparison != nil, docs.count == 2 {
+                restoredPassages=try await PassageEngine.analyze(docs[0],docs[1],reference:restored.documents.first { $0.role == .reference })
+            }
+            try Task.checkCancellation(); project=restored; reviewCapacity=restoredCapacity; resetReviewSelection(); legacyPassages=restoredPassages; dirty=false; comparisonTab = .overview
             selectedDocument = project.documents.first?.id; section = .project; message = "Proyecto reabierto e integridad verificada."
         }
     }

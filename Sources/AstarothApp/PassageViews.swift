@@ -20,12 +20,12 @@ struct PassageComparisonView: View {
     @State private var hideReference = false
     @State private var showDifferences = false
     private var report: PassageReport? { workspace.passages }
-    private var visible: [MatchedPassage] { (report?.passages ?? []).filter { !hideReference || !$0.fullyInReference } }
+    private var visible: [MatchedPassage] { (report?.passages ?? []).filter { !hideReference || !$0.allGramsInReference } }
     private var selected: MatchedPassage? { visible.first { $0.id == workspace.selectedPassageID } ?? visible.first }
     var body: some View {
         VStack(alignment:.leading,spacing:0) {
             HStack {
-                Toggle("Ocultar pasajes totalmente presentes en referencia",isOn:$hideReference).disabled(workspace.reference == nil)
+                Toggle("Ocultar pasajes con todos sus grupos en referencia",isOn:$hideReference).disabled(workspace.reference == nil)
                 Spacer()
                 Toggle("Diferencias de párrafo",isOn:$showDifferences).toggleStyle(.button)
             }.padding(.horizontal,20).padding(.vertical,10)
@@ -39,7 +39,7 @@ struct PassageComparisonView: View {
                             VStack(alignment:.leading,spacing:5) {
                                 Text("\(passage.words) palabras consecutivas").fontWeight(.medium)
                                 Text(String(passage.left.text.prefix(100))).lineLimit(3)
-                                if passage.fullyInReference { Label("También en referencia",systemImage:"doc.text").font(.caption).foregroundStyle(.secondary) }
+                                if passage.allGramsInReference { Label("Todos sus grupos aparecen en referencia",systemImage:"doc.text").font(.caption).foregroundStyle(.secondary) }
                                 else if passage.referenceGrams > 0 { Text("Incluye tramos de referencia").font(.caption).foregroundStyle(.secondary) }
                             }.padding(.vertical,5).tag(passage.id)
                         }.frame(minWidth:180,idealWidth:220,maxWidth:270)
@@ -57,6 +57,8 @@ struct PassageDetail: View {
     let workspace: Workspace
     let passage: MatchedPassage
     let visible: [MatchedPassage]
+    @State private var textPage=0
+    private var textPages: Int { max(1,(max(passage.left.text.count,passage.right.text.count)+11999)/12000) }
     private var index: Int { visible.firstIndex { $0.id == passage.id } ?? 0 }
     var body: some View {
         GeometryReader { geometry in
@@ -70,6 +72,13 @@ struct PassageDetail: View {
                         Button("Siguiente") { workspace.selectedPassageID=visible[index+1].id }.disabled(index+1 == visible.count)
                     }
                     Text("\(passage.words) palabras consecutivas en ambos documentos. Coincidencia normalizada; puntuación original conservada.").font(.callout).foregroundStyle(.secondary)
+                    if textPages > 1 {
+                        HStack {
+                            Button("Texto anterior") { textPage -= 1 }.disabled(textPage == 0)
+                            Text("Texto: página \(textPage+1) de \(textPages)").font(.caption)
+                            Button("Más texto") { textPage += 1 }.disabled(textPage+1 == textPages)
+                        }
+                    }
                     if geometry.size.width >= 680 {
                         HStack(alignment:.top,spacing:20) { column("A",workspace.leftDocument,passage.left); Divider(); column("B",workspace.rightDocument,passage.right) }
                     } else {
@@ -77,7 +86,7 @@ struct PassageDetail: View {
                     }
                     if let reference=workspace.reference, passage.referenceGrams > 0 {
                         Divider()
-                        HStack { Label("También aparece en la referencia",systemImage:"doc.text").font(.headline); HelpButton(topic:.reference) }
+                        HStack { Label("Coincidencias de grupos con la referencia",systemImage:"doc.text").font(.headline); HelpButton(topic:.reference) }
                         Text("El texto subrayado pertenece a grupos de tres palabras presentes en la referencia: \(passage.referenceGrams) de \(passage.words-2) grupos del pasaje. No implica que todo el pasaje provenga de allí.").font(.callout).foregroundStyle(.secondary)
                         ForEach(passage.referenceLocations,id:\.self) { location in
                             Button("Revisar referencia · " + reference.name) { workspace.sourceSelection=SourceSelection(document:reference,location:location) }.buttonStyle(.link)
@@ -93,15 +102,16 @@ struct PassageDetail: View {
         VStack(alignment:.leading,spacing:10) {
             Text(side + " · " + (document?.name ?? "Documento")).font(.headline)
             Text(attributed(value.runs)).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading)
-            if value.text.count > 12000 { Text("Vista abreviada a 12 000 caracteres; proyecto y JSON conservan el pasaje completo.").font(.caption).foregroundStyle(.secondary) }
+            if value.text.count > 12000 { Text("Usa Más texto para leer el pasaje completo en páginas de 12 000 caracteres.").font(.caption).foregroundStyle(.secondary) }
             Text("Palabras \((value.location.tokenStart ?? 0)+1)…\((value.location.tokenStart ?? 0)+(value.location.tokenCount ?? 0)) · " + value.location.part).font(.caption).foregroundStyle(.secondary)
             if let document { Button("Abrir origen " + side) { workspace.sourceSelection=SourceSelection(document:document,location:value.location) }.buttonStyle(.link) }
         }.frame(maxWidth:.infinity,alignment:.leading)
     }
     private func attributed(_ runs:[PassageTextRun]) -> AttributedString {
-        var result=AttributedString(), remaining=12000
+        var result=AttributedString(), remaining=12000, skip=textPage*12000
         for run in runs where remaining > 0 {
-            let text=String(run.text.prefix(remaining)); remaining -= text.count
+            if skip >= run.text.count { skip -= run.text.count; continue }
+            let text=String(run.text.dropFirst(skip).prefix(remaining)); skip=0; remaining -= text.count
             var value=AttributedString(text)
             if run.inReference { value.foregroundColor = .secondary; value.underlineStyle = .single }
             result.append(value)

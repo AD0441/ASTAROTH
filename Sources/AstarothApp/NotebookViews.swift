@@ -10,17 +10,17 @@ struct AnnotationEditor: View {
         VStack(alignment:.leading,spacing:12) {
             HStack { Label("Anotación del revisor",systemImage:"square.and.pencil").font(.headline); HelpButton(topic:.notebook); Spacer(); Button("Abrir cuaderno") { if workspace.commitReviewDraft() { workspace.section = .notebook } } }
             Text("Tu interpretación se guarda aparte del hecho observado. No modifica los documentos ni las métricas.").font(.caption).foregroundStyle(.secondary)
-            Picker("Estado manual",selection:Binding(get:{ current?.status ?? .pending },set:{ workspace.editReview(status:$0) })) { ForEach(ReviewStatus.allCases) { Text($0.rawValue).tag($0) } }
-            TextField("Revisor declarado",text:Binding(get:{ current?.author ?? "" },set:{ workspace.editReview(author:$0) })).textFieldStyle(.roundedBorder)
-            TextEditor(text:Binding(get:{ current?.note ?? "" },set:{ workspace.editReview(note:$0) })).font(.body).frame(minHeight:90,maxHeight:150).border(Color(nsColor:.separatorColor)).accessibilityLabel("Nota del revisor")
+            Picker("Estado manual",selection:Binding(get:{ current?.status ?? .pending },set:{ workspace.editReview(contextKey:context.key,status:$0) })) { ForEach(ReviewStatus.allCases) { Text($0.rawValue).tag($0) } }
+            TextField("Revisor declarado",text:Binding(get:{ current?.author ?? "" },set:{ workspace.editReview(contextKey:context.key,author:$0) })).textFieldStyle(.roundedBorder)
+            TextEditor(text:Binding(get:{ current?.note ?? "" },set:{ workspace.editReview(contextKey:context.key,note:$0) })).font(.body).frame(minHeight:90,maxHeight:150).border(Color(nsColor:.separatorColor)).accessibilityLabel("Nota del revisor")
             HStack {
-                Toggle("Guardar como marcador",isOn:Binding(get:{ current?.bookmarked ?? false },set:{ workspace.editReview(bookmarked:$0) }))
+                Toggle("Guardar como marcador",isOn:Binding(get:{ current?.bookmarked ?? false },set:{ workspace.editReview(contextKey:context.key,bookmarked:$0) }))
                 Spacer(); Text("\(current?.note.count ?? 0) / 4000").font(.caption).foregroundStyle(.secondary)
                 Button("Guardar anotación") { workspace.commitReviewDraft() }.disabled(current?.modified != true)
             }
             if full { Text("Cuaderno completo: 2000 registros. Se conserva el historial existente.").font(.callout).foregroundStyle(.secondary) }
             if let prior=workspace.latestReview(context) { Text("Último registro: " + prior.recordedAt.formatted(date:.abbreviated,time:.shortened) + " · " + prior.author).font(.caption).foregroundStyle(.secondary) }
-        }.disabled(full || workspace.busy != nil)
+        }.disabled(full || workspace.busy != nil || current == nil)
             .task(id:context.key) { workspace.prepareReview(context) }
     }
 }
@@ -44,9 +44,9 @@ struct NotebookView: View {
                         HStack { if event.bookmarked { Image(systemName:"bookmark.fill").accessibilityLabel("Marcador") }; Text(event.context.title).font(.headline); Spacer(); Text(event.status.rawValue).font(.callout) }
                         Text(event.note.isEmpty ? "Sin comentario escrito" : event.note).textSelection(.enabled)
                         Text(event.author + " · " + event.recordedAt.formatted(date:.abbreviated,time:.shortened)).font(.caption).foregroundStyle(.secondary)
-                        if workspace.subjects.contains(where: { $0.id == event.context.leftID }) && workspace.subjects.contains(where: { $0.id == event.context.rightID }) {
-                            Button("Abrir comparación") { workspace.openPair(event.context.leftID,event.context.rightID) }.disabled(workspace.busy != nil)
-                        } else { Text("Uno de los documentos fue retirado del proyecto. Se conserva la anotación histórica.").font(.caption).foregroundStyle(.secondary) }
+                        if event.context.isAvailable(in:workspace.project.documents) {
+                            Button("Abrir comparación") { workspace.openReviewedPair(event.context) }.disabled(workspace.busy != nil)
+                        } else { Text("El documento o la referencia de esta revisión ya no coincide con el proyecto actual. Se conserva la anotación histórica.").font(.caption).foregroundStyle(.secondary) }
                         DisclosureGroup("Historial de esta anotación") {
                             ForEach((workspace.project.reviewEvents ?? []).filter { $0.context.key == event.context.key }) { revision in
                                 VStack(alignment:.leading,spacing:4) {

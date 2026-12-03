@@ -45,9 +45,14 @@ public enum ReportExporter {
             let a=subjects.first { $0.id == pair.leftID }, b=subjects.first { $0.id == pair.rightID }
             let rawScore=pair.raw?.score.map { String($0) } ?? "no disponible"
             let adjustedScore=pair.adjusted?.score.map { String($0) } ?? "no disponible"
-            let matchingNotes=(project.reviewEvents ?? []).filter { $0.context.leftID == pair.leftID && $0.context.rightID == pair.rightID && $0.context.referenceHash == project.documents.first(where:{ $0.role == .reference })?.sha256 }
+            let matchingNotes=(project.reviewEvents ?? []).filter {
+                let c=$0.context
+                return c.isAvailable(in:project.documents) && ((c.leftID == pair.leftID && c.rightID == pair.rightID) || (c.leftID == pair.rightID && c.rightID == pair.leftID))
+            }
             let notes=Set(matchingNotes.map { $0.context.key }).count
-            let row:[String]=[project.name,a?.name ?? "",b?.name ?? "",a?.sha256 ?? "",b?.sha256 ?? "",String(pair.binaryEqual),pair.raw.map { String($0.shared) } ?? "",pair.raw.map { String($0.union) } ?? "",rawScore,adjustedScore,String(pair.adjusted?.excludedLeft ?? 0),String(pair.adjusted?.excludedRight ?? 0),project.configuration.version,limitations,pair.issue ?? (pair.raw?.score == nil ? "no disponible" : "calculado"),String(notes)]
+            let excludedLeft=pair.adjusted.map { String($0.excludedLeft) } ?? (pair.raw == nil ? "" : "0")
+            let excludedRight=pair.adjusted.map { String($0.excludedRight) } ?? (pair.raw == nil ? "" : "0")
+            let row:[String]=[project.name,a?.name ?? "",b?.name ?? "",a?.sha256 ?? "",b?.sha256 ?? "",String(pair.binaryEqual),pair.raw.map { String($0.shared) } ?? "",pair.raw.map { String($0.union) } ?? "",rawScore,adjustedScore,excludedLeft,excludedRight,project.configuration.version,limitations,pair.issue ?? (pair.raw?.score == nil ? "no disponible" : "calculado"),String(notes)]
             rows.append(row)
         }
         return Data((rows.map { $0.map(csvCell).joined(separator:",") }.joined(separator:"\r\n")+"\r\n").utf8)

@@ -4,11 +4,11 @@ import AstarothCore
 public enum PassageEngine {
     struct Position { let paragraph: Int; let start: Int }
     struct Diagonal: Hashable { let paragraph: Int; let shift: Int }
-    struct Run { let a: Int; let b: Int; let from: Int; var last: Int; let shift: Int; var length: Int { last - from + 3 } }
+    struct Run { let a: Int; let b: Int; var from: Int; var last: Int; let shift: Int; var length: Int { last - from + 3 } }
     @concurrent public static func analyze(_ left: DocumentSnapshot, _ right: DocumentSnapshot, reference: DocumentSnapshot? = nil) async throws -> PassageReport { try run(left, right, reference: reference) }
     public static func run(_ left: DocumentSnapshot, _ right: DocumentSnapshot, reference: DocumentSnapshot? = nil) throws -> PassageReport {
         let a = try TextIndex(left), b = try TextIndex(right), ref = try reference.map { try TextIndex($0) }
-        var positions: [String: [Position]] = [:], partial = false, candidates = 0
+        var positions: [String: [Position]] = [:], partial = a.unalignedParagraphs + b.unalignedParagraphs + (ref?.unalignedParagraphs ?? 0) > 0, candidates = 0
         for (pi, p) in b.paragraphs.enumerated() {
             for (i, key) in p.keys.enumerated() {
                 if (positions[key]?.count ?? 0) < 64 { positions[key, default: []].append(Position(paragraph: pi, start: i)) }
@@ -38,6 +38,29 @@ public enum PassageEngine {
             runs += active.values.sorted { ($0.b, $0.from, $0.shift) < ($1.b, $1.from, $1.shift) }
             if candidates > 250_000 || runs.count >= 4000 { break outer }
         }
+        // Extend retained seeds against the complete diagonal, including positions
+        // omitted by the repeated-gram cap. Never publish a budget-truncated seed.
+        var extended: [Run] = [], seen = Set<String>(), checked = 0
+        extensionLoop: for var run in runs {
+            let x = a.paragraphs[run.a].tokens, y = b.paragraphs[run.b].tokens
+            while run.from > 0 && run.from + run.shift > 0 {
+                checked += 1
+                if checked > 2_000_000 { partial = true; break extensionLoop }
+                if x[run.from-1] != y[run.from+run.shift-1] { break }
+                run.from -= 1
+            }
+            while run.last + 3 < x.count && run.last + run.shift + 3 < y.count {
+                checked += 1
+                if checked > 2_000_000 { partial = true; break extensionLoop }
+                if x[run.last+3] != y[run.last+run.shift+3] { break }
+                run.last += 1
+            }
+            try Task.checkCancellation()
+            guard ContinuousClock.now < deadline else { throw AstarothError.limit("tiempo de pasajes") }
+            let key = "\(run.a):\(run.b):\(run.from):\(run.last):\(run.shift)"
+            if seen.insert(key).inserted { extended.append(run) }
+        }
+        runs = extended
         runs.sort { l, r in l.length != r.length ? l.length > r.length : (l.a, l.from, l.b, l.shift) < (r.a, r.from, r.b, r.shift) }
         var selected: [Run] = []
         for run in runs {

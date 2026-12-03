@@ -37,7 +37,7 @@ struct PassageCorpusTests {
         let before = try ComparisonEngine.run(a,b,reference: ref)
         let report = try PassageEngine.run(a,b,reference: ref)
         #expect(report.passages.first?.referenceGrams == 2)
-        #expect(report.passages.first?.fullyInReference == false)
+        #expect(report.passages.first?.allGramsInReference == false)
         #expect(try ComparisonEngine.run(a,b,reference: ref) == before)
     }
     @Test func completePassageIsIndependentOfTwoHundredFindingLimit() throws {

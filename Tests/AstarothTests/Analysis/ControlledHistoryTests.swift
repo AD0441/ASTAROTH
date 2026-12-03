@@ -11,11 +11,11 @@ struct ControlledHistoryTests {
         #expect(result.raw.shared > 0)
         #expect(result.adjusted?.shared == 0)
         #expect(result.findings.contains { $0.dimension == "Identificadores" })
-        #expect(try PassageEngine.run(a,b,reference:ref).passages.allSatisfy(\.fullyInReference))
+        #expect(try PassageEngine.run(a,b,reference:ref).passages.allSatisfy(\.allGramsInReference))
     }
     @Test func copiedParagraphIsLocatedAfterAnExtraParagraph() throws {
         let a=try snapshot("control-base"), b=try snapshot("control-copy"), ref=try snapshot("control-reference",role:.reference)
-        let p=try #require(PassageEngine.run(a,b,reference:ref).passages.first { !$0.fullyInReference })
+        let p=try #require(PassageEngine.run(a,b,reference:ref).passages.first { !$0.allGramsInReference })
         #expect(p.left.text == "El análisis local conserva los datos originales del documento")
         #expect(p.right.text == p.left.text)
         #expect(p.left.location.path != p.right.location.path)

@@ -2,6 +2,7 @@ import Foundation
 
 public enum CorpusBudget {
     public static let subjects = 40
+    public static let extractedBytes = 128 * 1024 * 1024
     public static let acquiredBytes = 64 * 1024 * 1024
     public static let tokens = 500_000
     public static let reviewEvents = 2000
@@ -24,7 +25,7 @@ public struct MatchedPassage: Codable, Equatable, Identifiable, Sendable {
     public var words: Int
     public var referenceGrams: Int
     public var referenceLocations: [Location]
-    public var fullyInReference: Bool { referenceGrams == words - 2 }
+    public var allGramsInReference: Bool { referenceGrams == words - 2 }
     public init(left: PassageSide, right: PassageSide, words: Int, referenceGrams: Int, referenceLocations: [Location], leftHash: String, rightHash: String, referenceHash: String?) {
         self.left = left; self.right = right; self.words = words; self.referenceGrams = referenceGrams; self.referenceLocations = referenceLocations
         let seed = "passages-1|" + leftHash + rightHash + (referenceHash ?? "none") + left.location.label + right.location.label
@@ -39,7 +40,7 @@ public struct PassageReport: Codable, Equatable, Sendable {
     public var coverage: String
     public init(passages: [MatchedPassage], partial: Bool, candidatePairs: Int) {
         self.passages = passages; self.partial = partial; self.candidatePairs = candidatePairs
-        coverage = "Cuerpo actual, dentro de párrafos. Hasta 64 posiciones por grupo en B, 250000 candidatos, 4000 rangos, 500 pasajes y 8 MiB de texto de pasajes. La limitación de pasajes no cambia Jaccard."
+        coverage = "Cuerpo actual, dentro de párrafos. Hasta 64 posiciones por grupo en B, 250000 candidatos, 4000 rangos, 2000000 comprobaciones de extensión, 500 pasajes y 8 MiB de texto de pasajes. Se omiten rangos sin alineación Unicode verificable y semillas cuya extensión no termina dentro del presupuesto. La limitación de pasajes no cambia Jaccard."
     }
 }
 public struct PairAnalysis: Codable, Equatable, Sendable {
@@ -74,11 +75,12 @@ public struct CorpusResult: Codable, Equatable, Sendable {
     public var version = "corpus-1"
     public var documentIDs: [UUID]
     public var hashes: [String]
+    public var indexedDocumentIDs: [UUID]
     public var referenceHash: String?
     public var pairs: [CorpusPair]
     public var frequencies: [CorpusFrequency]
-    public init(documentIDs: [UUID], hashes: [String], referenceHash: String?, pairs: [CorpusPair], frequencies: [CorpusFrequency]) {
-        self.documentIDs = documentIDs; self.hashes = hashes; self.referenceHash = referenceHash; self.pairs = pairs; self.frequencies = frequencies
+    public init(documentIDs: [UUID], hashes: [String], indexedDocumentIDs: [UUID], referenceHash: String?, pairs: [CorpusPair], frequencies: [CorpusFrequency]) {
+        self.documentIDs = documentIDs; self.hashes = hashes; self.indexedDocumentIDs = indexedDocumentIDs; self.referenceHash = referenceHash; self.pairs = pairs; self.frequencies = frequencies
     }
 }
 public enum ReviewStatus: String, Codable, CaseIterable, Identifiable, Sendable {
@@ -94,6 +96,11 @@ public struct ReviewContext: Codable, Equatable, Sendable {
     public var targetID: String
     public var title: String
     public var key: String { leftID.uuidString + rightID.uuidString + leftHash + rightHash + (referenceHash ?? "none") + targetID }
+    public func isAvailable(in documents: [DocumentSnapshot]) -> Bool {
+        documents.contains { $0.id == leftID && $0.role == .subject && $0.sha256 == leftHash } &&
+        documents.contains { $0.id == rightID && $0.role == .subject && $0.sha256 == rightHash } &&
+        documents.first { $0.role == .reference }?.sha256 == referenceHash
+    }
     public init(leftID: UUID, rightID: UUID, leftHash: String, rightHash: String, referenceHash: String?, targetID: String, title: String) {
         self.leftID = leftID; self.rightID = rightID; self.leftHash = leftHash; self.rightHash = rightHash; self.referenceHash = referenceHash; self.targetID = targetID; self.title = title
     }

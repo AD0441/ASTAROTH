@@ -22,7 +22,7 @@ import AstarothReports
             if let passage=passages.passages.first {
                 let context=ReviewContext(leftID:a.id,rightID:b.id,leftHash:a.sha256,rightHash:b.sha256,referenceHash:ref.sha256,targetID:passage.id,title:"Pasaje sintético de \(passage.words) palabras")
                 let first=ReviewEvent(context:context,previousID:nil,status:.pending,note:"Anotación artificial para demostrar el historial.",bookmarked:false,author:"Revisor sintético")
-                project.reviewEvents=[first,ReviewEvent(context:context,previousID:first.id,status:passage.fullyInReference ? .reference : .reviewed,note:"Ejemplo de nota manual; todos los documentos son sintéticos.",bookmarked:true,author:"Revisor sintético")]
+                project.reviewEvents=[first,ReviewEvent(context:context,previousID:first.id,status:passage.allGramsInReference ? .reference : .reviewed,note:"Ejemplo de nota manual; todos los documentos son sintéticos.",bookmarked:true,author:"Revisor sintético")]
             }
             project.lastRunAt=Date()
             try await ProjectStore.save(project,to:destination)
