@@ -2,9 +2,11 @@ import SwiftUI
 import AstarothAnalysis
 
 enum HelpTopic: String, CaseIterable {
-    case matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
+    case visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
     var title: String {
         switch self {
+        case .visual: "¿Cómo se busca parecido visual?"
+        case .report: "¿Qué incluye el informe PDF?"
         case .matrix: "¿Cómo leo la matriz?"
         case .notebook: "¿Para qué sirve el cuaderno?"
         case .overview: "¿Qué me muestra este resumen?"
@@ -23,6 +25,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var explanation: String {
         switch self {
+        case .visual: "Busca imágenes que podrían ser versiones de otra, aunque cambie el tamaño, la compresión o una parte recortada. Presenta candidatos para que compares las miniaturas y abras sus fuentes."
+        case .report: "Reúne el par revisado, sus pasajes completos, fuentes, resultados visuales, matriz y últimas anotaciones guardadas en un documento que puedes compartir."
         case .matrix: "Cada fila y columna es un documento. Una celda muestra cuánto texto comparten esos dos archivos según el método de la app. Pulsa la celda para revisar sus evidencias."
         case .notebook: "Guarda tus notas, estados y marcadores sobre un pasaje o hallazgo. Cada guardado añade un registro al historial, separado de los resultados que calcula la app."
         case .overview: "Reúne lo que la app pudo revisar en los dos documentos. Puedes elegir un análisis y abrir los fragmentos o datos que sustentan cada hallazgo."
@@ -41,6 +45,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var example: String {
         switch self {
+        case .visual: "Una fotografía guardada de nuevo como JPEG puede conservar un aspecto parecido aunque sus datos ya sean distintos."
+        case .report: "Puedes entregar los fragmentos A/B con su ubicación y tu comentario de revisión, sin depender de capturas de pantalla."
         case .matrix: "Un guion indica un par pendiente; N/D significa que no había grupos suficientes para calcular el porcentaje. Un error de lectura no se convierte en cero."
         case .notebook: "Puedes marcar un pasaje como explicado por la referencia y anotar qué parte de la guía lo explica."
         case .overview: "Empieza por Texto; después comprueba si la referencia explica parte de las coincidencias."
@@ -59,6 +65,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var limitation: String {
         switch self {
+        case .visual: "La distancia cuenta diferencias entre dos firmas de 63 bits. Un número menor indica parecido dentro de este método; no es un porcentaje ni prueba copia. Los recortes se buscan solo en regiones fijas, marcadas en la miniatura."
+        case .report: "Hasta 200 páginas y 16 MiB de texto. Si se supera el límite, no se guarda un PDF incompleto: exporta JSON. El historial completo del cuaderno queda en el proyecto y JSON."
         case .matrix: "La intensidad no mide culpabilidad. Un elemento frecuente puede venir de una plantilla o de otra fuente compartida; no se descuenta automáticamente."
         case .notebook: "El estado es tu interpretación. El nombre del revisor es declarado y el historial local no verifica una identidad ni una cadena de custodia legal."
         case .overview: "No hay una nota global de culpabilidad. Los hallazgos deben revisarse por separado."
@@ -66,7 +74,7 @@ enum HelpTopic: String, CaseIterable {
         case .structure: "Una estructura común no demuestra copia. La app no reproduce el diseño completo de Word."
         case .metadata: "Un dato declarado no verifica la identidad de una persona ni cuenta toda la historia del documento."
         case .identifiers: "Compartir una marca no demuestra quién copió a quién ni que haya existido una infracción."
-        case .resources: "Las miniaturas muestran imágenes raster compatibles. La igualdad sigue comparándose por datos exactos: no busca parecido visual entre imágenes editadas."
+        case .resources: "Las miniaturas muestran imágenes raster compatibles. El modo «Mismos bytes» compara datos exactos; «Parecido visual» requiere una búsqueda adicional y revisión humana."
         case .editing: "No recupera todas las versiones anteriores ni todos los cambios que ocurrieron."
         case .identity: "La igualdad del archivo no identifica a su autor ni explica por qué dos personas lo tienen."
         case .reference: "El ajuste descuenta solo coincidencias de texto. No elimina automáticamente coincidencias de tablas, estilos, imágenes o marcas internas."

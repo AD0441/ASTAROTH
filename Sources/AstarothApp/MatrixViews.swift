@@ -37,7 +37,7 @@ struct MatrixView: View {
             HStack {
                 Button("Gestionar documentos") { workspace.section = .project }
                 Spacer()
-                Menu("Exportar") { Button("Informe JSON…") { workspace.export("json") }; Button("Matriz CSV…") { workspace.export("csv") } }.disabled(workspace.project.corpus == nil || workspace.busy != nil)
+                Menu("Exportar") { Button("Informe PDF…") { workspace.export("pdf") }; Button("Informe JSON…") { workspace.export("json") }; Button("Matriz CSV…") { workspace.export("csv") } }.disabled(workspace.project.corpus == nil || workspace.busy != nil)
             }
         }.padding(24)
     }

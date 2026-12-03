@@ -68,7 +68,7 @@ struct IdentifierSource: View {
         }
     }
 }
-struct ResourceComparison: View {
+struct ExactResourceComparison: View {
     let workspace: Workspace
     let left: DocumentSnapshot
     let right: DocumentSnapshot
@@ -84,7 +84,7 @@ struct ResourceComparison: View {
                     TableColumn("Resultado") { Text($0.left.isEmpty == false && $0.right.isEmpty == false ? "Mismos bytes" : "Observado en un lado") }
                 }.tableStyle(.inset)
             }
-            Text("\(min(rows.count, 2000)) de \(rows.count) hashes visibles. Identidad binaria del recurso; miniaturas raster acotadas, sin comparación perceptual.").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 20).padding(.bottom, 12)
+            Text("\(min(rows.count, 2000)) de \(rows.count) hashes visibles. Identidad binaria del recurso; el modo «Parecido visual» busca posibles versiones editadas.").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 20).padding(.bottom, 12)
         }
     }
 }

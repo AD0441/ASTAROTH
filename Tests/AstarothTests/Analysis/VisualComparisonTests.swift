@@ -44,7 +44,10 @@ struct VisualComparisonTests {
     @Test func capsInputsAndRetainedMatches() throws {
         var a=try VisualIndexBuilder.run(snapshot("visual-flat"))
         let record=try #require(a.images.first)
-        a.images=Array(repeating:record,count:32)
+        a.images=(0..<32).map { index in
+            var copy=record;copy.resource.part="word/media/image\(index).png";return copy
+        }
+        a.totalResources=32
         let result=try VisualComparisonEngine.run(a,a)
         #expect(result.matches.count==256 && result.omittedMatches==768 && result.partial)
         a.images.append(record)
