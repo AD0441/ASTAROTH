@@ -64,6 +64,35 @@ public enum ReviewPDF {
                 if let adjusted=comparison.adjusted { try metric("Texto ajustado por referencia",adjusted) }
                 else { try add("Sin referencia DOCX compatible para el ajuste textual.") }
             }
+            if let coverage=pair?.textCoverage {
+                try add("Cobertura de palabras por documento",.heading)
+                func coverageSide(_ side:String,_ value:WordCoverage) throws {
+                    let percent=value.score.map {String(format:"%.2f %%",locale:Locale(identifier:"en_US_POSIX"),$0*100)} ?? "No disponible"
+                    try add("\(side): \(percent); \(value.sharedWords) palabras compartidas / \(value.words) palabras del cuerpo actual. En párrafos de menos de tres palabras: \(value.words-value.wordsInGroups).")
+                    if let excluded=value.referenceWords,let outside=value.sharedOutsideReference,let base=value.adjustedDenominator {
+                        let adjusted=value.adjustedScore.map {String(format:"%.2f %%",locale:Locale(identifier:"en_US_POSIX"),$0*100)} ?? "No disponible"
+                        try add("\(side), excluyendo referencia: \(adjusted); \(outside) / \(base) palabras. Posiciones cubiertas por referencia excluidas: \(excluded).")
+                    }
+                }
+                try coverageSide("A",coverage.left);try coverageSide("B",coverage.right)
+                try add(TextCoverageEngine.explanation)
+            }
+            if let range=pair?.rangeComparison,let pair,
+               let left=project.documents.first(where:{$0.id==pair.leftID}),let right=project.documents.first(where:{$0.id==pair.rightID}) {
+                try add("Rangos Excel alineados",.heading)
+                try add("A: "+range.leftSelection.sheetPart+"!"+range.leftSelection.range+"\nB: "+range.rightSelection.sheetPart+"!"+range.rightSelection.range)
+                try add("\(range.rows) filas × \(range.columns) columnas. "+SpreadsheetRangeEngine.explanation)
+                let a=try SpreadsheetRangeEngine.cells(left,selection:range.leftSelection),b=try SpreadsheetRangeEngine.cells(right,selection:range.rightSelection)
+                for cell in range.cells {
+                    try add("A \(cell.leftAddress) / B \(cell.rightAddress) · valor: \(cell.value.rawValue); fórmula: \(cell.formula.rawValue); patrón local: \(cell.pattern.rawValue)",.heading)
+                    for (side,address,value) in [("A",cell.leftAddress,a[cell.leftAddress]),("B",cell.rightAddress,b[cell.rightAddress])] {
+                        guard let value else {try add(side+" "+address+": sin celda guardada.");continue}
+                        let text="Valor guardado: "+(value.value ?? "sin valor legible")+"\nFórmula original: "+(value.formula ?? "sin fórmula")
+                        try add(side+" "+address+" · "+String(text.prefix(2000))+(text.count>2000 ? "\n[Abreviado; original conservado en proyecto y JSON.]":""))
+                        try add(value.source.label,.mono)
+                    }
+                }
+            }
             for limit in comparison.limitations { try add(limit) }
             if comparison.spreadsheet == nil, let report=pair?.passages {
                 try add("Pasajes consecutivos A/B",.heading)
