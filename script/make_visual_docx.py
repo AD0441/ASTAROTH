@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix='astaroth-visual-') as temporary:
             '[Content_Types].xml': '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
             '_rels/.rels': '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="main" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
             'word/document.xml': '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Imagen sintética de control visual</w:t></w:r></w:p></w:body></w:document>',
-            'word/media/image.' + ext: b'invalid image' if variant == 'invalid' else (Path(temporary) / (('base' if variant == 'missing' else variant) + '.' + ext)).read_bytes(),
+            'word/media/sample.' + ext: b'invalid image' if variant == 'invalid' else (Path(temporary) / (('base' if variant == 'missing' else variant) + '.' + ext)).read_bytes(),
         }
         if variant == 'missing':
             parts['word/_rels/document.xml.rels'] = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="missing" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/missing.png"/></Relationships>'
