@@ -24,6 +24,7 @@ struct PassageComparisonView: View {
     private var selected: MatchedPassage? { visible.first { $0.id == workspace.selectedPassageID } ?? visible.first }
     var body: some View {
         VStack(alignment:.leading,spacing:0) {
+            TextCoverageView(workspace:workspace,compact:true).padding(.horizontal,20).padding(.vertical,6)
             HStack {
                 Toggle("Ocultar pasajes con todos sus grupos en referencia",isOn:$hideReference).disabled(workspace.reference == nil)
                 Spacer()
@@ -82,7 +83,7 @@ struct PassageDetail: View {
                             Button("Más texto") { textPage += 1 }.disabled(textPage+1 == textPages)
                         }
                     }
-                    if geometry.size.width >= 680 {
+                    if geometry.size.width >= 620 {
                         HStack(alignment:.top,spacing:20) { column("A",workspace.leftDocument,passage.left); Divider(); column("B",workspace.rightDocument,passage.right) }
                     } else {
                         column("A",workspace.leftDocument,passage.left); Divider(); column("B",workspace.rightDocument,passage.right)

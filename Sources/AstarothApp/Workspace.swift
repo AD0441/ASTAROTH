@@ -27,6 +27,20 @@ struct ReviewDraft {
 }
 @Observable final class Workspace {
     var project = Project()
+    var reviewMetric:ReviewMetric = .text
+    var reviewFormat="Todos"
+    var reviewAdjusted=false
+    var rangeMode=false
+    var compatibleReviewReference:Bool {reference?.format == (reviewMetric == .text ? "DOCX":"XLSX")}
+    var effectiveReviewAdjustment:Bool {reviewAdjusted && compatibleReviewReference}
+    func selectReviewMetric(_ value:ReviewMetric) {reviewMetric=value;reviewFormat=value == .text ? "DOCX":"XLSX"}
+    func selectReviewFormat(_ value:String) {
+        reviewFormat=value
+        if value=="DOCX" {reviewMetric = .text}
+        if value=="XLSX",reviewMetric == .text {reviewMetric = .values}
+    }
+    var textCoverage:TextCoverageReport? {comparison == nil ? nil:project.activePair?.textCoverage}
+    var rangeReport:SpreadsheetRangeReport? {comparison == nil ? nil:project.activePair?.rangeComparison}
     var section: WorkspaceSection? = .project
     var selectedDocument: UUID?
     var sourceSelection: SourceSelection?
@@ -66,6 +80,10 @@ struct ReviewDraft {
     var hasExport: Bool { comparison != nil || project.corpus != nil || !(project.reviewEvents ?? []).isEmpty }
     func rename(_ name: String) { let value = String(name.prefix(200)); if project.name != value { project.name = value; dirty = true } }
     private func resetReviewSelection() {
+        rangeMode=false
+        let preferred=project.documents.first(where:{$0.id==project.activePair?.leftID}) ?? subjects.first
+        reviewMetric=preferred?.parsed.workbook == nil ? .text:.values
+        reviewFormat=reviewMetric == .text ? "DOCX":"XLSX"
         reviewDraft = nil; visualMode=false; selectedVisualID=nil; selectedFindingID = nil; selectedPassageID = nil; legacyPassages = nil; evidenceDimension = "Todas"
         leftSelection = project.activePair?.leftID ?? subjects.first?.id
         rightSelection = project.activePair?.rightID ?? subjects.dropFirst().first?.id
@@ -253,10 +271,12 @@ struct ReviewDraft {
     }
     private func compare(_ left: DocumentSnapshot, _ right: DocumentSnapshot, target: ReviewContext? = nil) {
         let reference=reference, configuration=project.configuration
+        let existingRange=project.activePair.flatMap {$0.leftID==left.id && $0.rightID==right.id ? $0.rangeComparison:nil}
         let existingVisual=project.activePair.flatMap { $0.leftID == left.id && $0.rightID == right.id ? $0.visual : nil }
         perform("Comparando representaciones…") { [self] in
             let result=try await ComparisonEngine.compare(left,right,reference:reference,configuration:configuration)
             let fragments=try await PassageEngine.analyze(left,right,reference:reference)
+            let coverage=try await TextCoverageEngine.analyze(left,right,reference:reference)
             var visual=existingVisual
             if visual == nil, target?.targetID.hasPrefix("visual:") == true {
                 let a=try await VisualIndexBuilder.build(left),b=try await VisualIndexBuilder.build(right)
@@ -266,9 +286,12 @@ struct ReviewDraft {
             var candidate=project; candidate.schema=candidate.storageSchema
             candidate.activePair=PairAnalysis(leftID:left.id,rightID:right.id,comparison:result,passages:fragments)
             candidate.activePair?.visual=visual
+            candidate.activePair?.textCoverage=coverage
+            candidate.activePair?.rangeComparison=existingRange
             candidate.comparison=nil; candidate.lastRunAt=Date()
             try await ProjectStore.ensureFits(candidate)
             try Task.checkCancellation(); project=candidate; leftSelection=left.id; rightSelection=right.id
+            rangeMode=false
             legacyPassages=nil; visualMode=false; selectedVisualID=nil; dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = left.parsed.workbook == nil ? .text:.spreadsheet; section = .comparison
             if let target {
                 if target.targetID.hasPrefix("visual:"), visual != nil {
@@ -354,6 +377,18 @@ struct ReviewDraft {
             message = "Exportación \(format.uppercased()) guardada."
         }
     }
+    func compareRanges(leftSelection:SpreadsheetSelection,rightSelection:SpreadsheetSelection) {
+        guard busy == nil,commitReviewDraft(),let left=leftDocument,let right=rightDocument,comparison != nil else {return}
+        perform("Comparando rangos elegidos…") { [self] in
+            let result=try await SpreadsheetRangeEngine.analyze(left,right,leftSelection:leftSelection,rightSelection:rightSelection)
+            var candidate=project
+            guard candidate.activePair?.leftID==left.id,candidate.activePair?.rightID==right.id else {throw AstarothError.integrity}
+            candidate.activePair?.rangeComparison=result;candidate.lastRunAt=Date()
+            try await ProjectStore.ensureFits(candidate);try Task.checkCancellation()
+            project=candidate;dirty=true;rangeMode=true;comparisonTab = .spreadsheet;section = .comparison
+            message="Rangos comparados: \(result.rows) filas × \(result.columns) columnas. Alineación elegida por el revisor."
+        }
+    }
     func showActiveEvidence(_ dimension:ReviewDimension,visual:Bool=false) {
         guard busy == nil,commitReviewDraft(),let pair=project.activePair else {return}
         leftSelection=pair.leftID;rightSelection=pair.rightID
@@ -361,6 +396,7 @@ struct ReviewDraft {
     }
     func review(_ dimension: ReviewDimension, finding: Finding? = nil) {
         comparisonTab = dimension
+        if finding != nil {rangeMode=false}
         if let finding { selectedFindingID = finding.id }
         else if comparison?.findings.contains(where: { $0.id == selectedFindingID && dimension.includes($0) }) != true {
             let candidates = comparison?.findings.filter(dimension.includes) ?? []

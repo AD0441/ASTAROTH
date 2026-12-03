@@ -48,6 +48,18 @@ public enum SpreadsheetRangeEngine {
         try check()
         return SpreadsheetRangeReport(leftHash:left.sha256,rightHash:right.sha256,leftSelection:SpreadsheetSelection(sheetPart:x.part,range:a.notation),rightSelection:SpreadsheetSelection(sheetPart:y.part,range:b.notation),rows:a.rows,columns:a.columns,cells:cells)
     }
+    @concurrent public static func selectedCells(_ document:DocumentSnapshot,selection:SpreadsheetSelection) async throws -> [String:SpreadsheetCell] {try cells(document,selection:selection)}
+    public static func cells(_ document:DocumentSnapshot,selection:SpreadsheetSelection) throws -> [String:SpreadsheetCell] {
+        let range=try CellRange(selection.range)
+        guard let sheet=document.parsed.workbook?.sheets.first(where:{$0.part==selection.sheetPart}),sheet.cells.count<=100000 else {throw AstarothError.invalid("hoja de rango no disponible")}
+        var wanted=Set<String>(),result:[String:SpreadsheetCell]=[:]
+        for row in range.start.row...range.end.row {for column in range.start.column...range.end.column {wanted.insert(CellAddress(row:row,column:column)!.notation)}}
+        for (i,cell) in sheet.cells.enumerated() {
+            if i.isMultiple(of:1024) {try Task.checkCancellation()}
+            if wanted.contains(cell.address) {guard result.updateValue(cell,forKey:cell.address)==nil else {throw AstarothError.integrity}}
+        }
+        try Task.checkCancellation();return result
+    }
     private static func blank(_ cell:SpreadsheetCell?)->Bool {
         guard let cell else {return true}
         if cell.isFormula {return false}
