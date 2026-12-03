@@ -6,11 +6,11 @@ struct EvidenceView: View {
     @Bindable var workspace: Workspace
     @State private var query = ""
     private var findings: [Finding] {
-        (workspace.project.comparison?.findings ?? []).filter { (workspace.evidenceDimension == "Todas" || $0.dimension == workspace.evidenceDimension) && (query.isEmpty || $0.description.localizedCaseInsensitiveContains(query) || $0.dimension.localizedCaseInsensitiveContains(query)) }
+        (workspace.comparison?.findings ?? []).filter { (workspace.evidenceDimension == "Todas" || $0.dimension == workspace.evidenceDimension) && (query.isEmpty || $0.description.localizedCaseInsensitiveContains(query) || $0.dimension.localizedCaseInsensitiveContains(query)) }
     }
-    private var dimensions: [String] { ["Todas"] + Set(workspace.project.comparison?.findings.map(\.dimension) ?? []).sorted() }
+    private var dimensions: [String] { ["Todas"] + Set(workspace.comparison?.findings.map(\.dimension) ?? []).sorted() }
     var body: some View {
-        if workspace.project.comparison == nil {
+        if workspace.comparison == nil {
             ContentUnavailableView("Aún no hay evidencias", systemImage: "list.bullet.rectangle", description: Text("Compara dos documentos para generar hallazgos revisables."))
         } else {
             VStack(spacing: 0) {
@@ -67,6 +67,7 @@ struct FindingDetail: View {
                 Text(finding.coverage).font(.callout).foregroundStyle(.secondary)
                 Text("Límites y alternativas").font(.headline)
                 Text(finding.limitations).font(.callout).foregroundStyle(.secondary)
+                if let context=workspace.makeReviewContext(finding.id,title:finding.description) { Divider(); AnnotationEditor(workspace:workspace,context:context) }
                 Text("Evidencia " + finding.id).font(.system(.caption2, design: .monospaced)).foregroundStyle(.secondary).textSelection(.enabled)
             }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
         }

@@ -2,9 +2,11 @@ import SwiftUI
 import AstarothAnalysis
 
 enum HelpTopic: String, CaseIterable {
-    case overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
+    case matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
     var title: String {
         switch self {
+        case .matrix: "¿Cómo leo la matriz?"
+        case .notebook: "¿Para qué sirve el cuaderno?"
         case .overview: "¿Qué me muestra este resumen?"
         case .text: "¿Qué significa la similitud textual?"
         case .structure: "¿Qué es la estructura de un documento?"
@@ -21,8 +23,10 @@ enum HelpTopic: String, CaseIterable {
     }
     var explanation: String {
         switch self {
+        case .matrix: "Cada fila y columna es un documento. Una celda muestra cuánto texto comparten esos dos archivos según el método de la app. Pulsa la celda para revisar sus evidencias."
+        case .notebook: "Guarda tus notas, estados y marcadores sobre un pasaje o hallazgo. Cada guardado añade un registro al historial, separado de los resultados que calcula la app."
         case .overview: "Reúne lo que la app pudo revisar en los dos documentos. Puedes elegir un análisis y abrir los fragmentos o datos que sustentan cada hallazgo."
-        case .text: "Busca grupos de tres palabras seguidas que aparecen en ambos documentos. El porcentaje compara los grupos compartidos con el conjunto de grupos diferentes encontrados."
+        case .text: "Busca grupos de tres palabras seguidas presentes en ambos documentos y los reúne en pasajes consecutivos. El porcentaje compara los grupos compartidos con los grupos diferentes encontrados."
         case .structure: "Es la manera en que se organiza el archivo: párrafos, tablas y algunos estilos indicados en él. Dos textos distintos pueden tener la misma organización."
         case .metadata: "Son datos que el archivo guarda sobre sí mismo, como un nombre de autor, una fecha o el programa que lo creó. Se muestran tal como quedaron registrados."
         case .identifiers: "Son pequeñas marcas que Word y otros editores guardan dentro del archivo. A veces se conservan al reutilizar una plantilla o una copia del documento."
@@ -32,11 +36,13 @@ enum HelpTopic: String, CaseIterable {
         case .reference: "Es una guía, plantilla o documento base que ambos trabajos podrían compartir. La app muestra cuánto cambia la similitud textual al quitar los grupos de palabras que también están en esa referencia."
         case .coverage: "Indica qué se pudo revisar y qué quedó sin comprobar. Disponible: se obtuvo el dato. Ausente: se buscó y no se encontró. No soportado: esta versión no lo revisa. No legible o error: no se pudo obtener con seguridad."
         case .differences: "Se encontró un párrafo que no tiene un equivalente textual exacto en el cuerpo del otro documento, después de aplicar las reglas de comparación."
-        case .evidence: "Es un registro de algo observado en los archivos. Incluye el dato o fragmento, sus documentos de origen y una forma de volver a la fuente para comprobarlo."
+        case .evidence: "Es un registro de algo observado en los archivos, con acceso a su fuente. En el cuaderno puedes añadir un estado, una nota y un marcador; son tu revisión y se guardan aparte del resultado calculado."
         }
     }
     var example: String {
         switch self {
+        case .matrix: "Un guion indica un par pendiente; N/D significa que no había grupos suficientes para calcular el porcentaje. Un error de lectura no se convierte en cero."
+        case .notebook: "Puedes marcar un pasaje como explicado por la referencia y anotar qué parte de la guía lo explica."
         case .overview: "Empieza por Texto; después comprueba si la referencia explica parte de las coincidencias."
         case .text: "«revisión de documentos» puede coincidir aunque el resto del párrafo sea diferente."
         case .structure: "Dos trabajos pueden conservar la misma tabla vacía entregada por el docente."
@@ -53,12 +59,14 @@ enum HelpTopic: String, CaseIterable {
     }
     var limitation: String {
         switch self {
+        case .matrix: "La intensidad no mide culpabilidad. Un elemento frecuente puede venir de una plantilla o de otra fuente compartida; no se descuenta automáticamente."
+        case .notebook: "El estado es tu interpretación. El nombre del revisor es declarado y el historial local no verifica una identidad ni una cadena de custodia legal."
         case .overview: "No hay una nota global de culpabilidad. Los hallazgos deben revisarse por separado."
         case .text: "No detecta por sí solo paráfrasis ni demuestra quién escribió el texto. Cero y «No disponible» son resultados diferentes."
         case .structure: "Una estructura común no demuestra copia. La app no reproduce el diseño completo de Word."
         case .metadata: "Un dato declarado no verifica la identidad de una persona ni cuenta toda la historia del documento."
         case .identifiers: "Compartir una marca no demuestra quién copió a quién ni que haya existido una infracción."
-        case .resources: "No detecta imágenes visualmente parecidas que se hayan recortado, editado o guardado de otra forma."
+        case .resources: "Las miniaturas muestran imágenes raster compatibles. La igualdad sigue comparándose por datos exactos: no busca parecido visual entre imágenes editadas."
         case .editing: "No recupera todas las versiones anteriores ni todos los cambios que ocurrieron."
         case .identity: "La igualdad del archivo no identifica a su autor ni explica por qué dos personas lo tienen."
         case .reference: "El ajuste descuenta solo coincidencias de texto. No elimina automáticamente coincidencias de tablas, estilos, imágenes o marcas internas."

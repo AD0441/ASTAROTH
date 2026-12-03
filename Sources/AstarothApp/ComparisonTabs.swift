@@ -5,7 +5,7 @@ import AstarothAnalysis
 struct ComparisonView: View {
     @Bindable var workspace: Workspace
     var body: some View {
-        if let comparison = workspace.project.comparison, let left = workspace.subjects.first, let right = workspace.subjects.dropFirst().first {
+        if let comparison = workspace.comparison, let left = workspace.leftDocument, let right = workspace.rightDocument {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
@@ -28,7 +28,7 @@ struct ComparisonView: View {
                 Group {
                     switch workspace.comparisonTab {
                     case .overview: ComparisonOverview(workspace: workspace, comparison: comparison)
-                    case .text: FragmentComparison(workspace: workspace, dimension: .text)
+                    case .text: PassageComparisonView(workspace: workspace)
                     case .structure: StructureComparison(workspace: workspace, left: left, right: right)
                     case .metadata: MetadataComparison(workspace: workspace, left: left, right: right)
                     case .identifiers: IdentifierComparison(workspace: workspace, left: left, right: right)
@@ -68,7 +68,7 @@ struct ComparisonOverview: View {
 struct FragmentComparison: View {
     @Bindable var workspace: Workspace
     let dimension: ReviewDimension
-    private var findings: [Finding] { workspace.project.comparison?.findings.filter(dimension.includes) ?? [] }
+    private var findings: [Finding] { workspace.comparison?.findings.filter(dimension.includes) ?? [] }
     private var selection: Finding? { findings.first { $0.id == workspace.selectedFindingID } ?? findings.first }
     var body: some View {
         if findings.isEmpty {
@@ -106,7 +106,7 @@ struct FragmentComparison: View {
         }
     }
     private func fragment(_ side: String, _ finding: Finding) -> some View {
-        let doc = side == "A" ? workspace.subjects.first : side == "B" ? workspace.subjects.dropFirst().first : workspace.reference
+        let doc = side == "A" ? workspace.leftDocument : side == "B" ? workspace.rightDocument : workspace.reference
         let source = finding.sources.first { $0.side == side }
         return FragmentPane(side: side, document: doc, source: source, workspace: workspace).id(finding.id + side)
     }

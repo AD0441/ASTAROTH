@@ -1,5 +1,6 @@
 import SwiftUI
 import AstarothAnalysis
+import AstarothCore
 
 @main struct AstarothApp: App {
     @State private var workspace = Workspace()
@@ -37,32 +38,35 @@ import AstarothAnalysis
                 }
             }
             CommandMenu("Análisis") {
-                Button("Incorporar documentos…") { workspace.chooseDocuments(role: .subject) }.keyboardShortcut("i").disabled(workspace.busy != nil || workspace.subjects.count == 2)
+                Button("Incorporar documentos…") { workspace.chooseDocuments(role: .subject) }.keyboardShortcut("i").disabled(workspace.busy != nil || workspace.subjects.count >= CorpusBudget.subjects)
                 Button("Incorporar referencia…") { workspace.chooseDocuments(role: .reference) }.disabled(workspace.busy != nil || workspace.reference != nil)
+                Button("Calcular matriz", action: workspace.analyzeCorpus).disabled(workspace.subjects.count < 2 || workspace.busy != nil)
                 Button("Comparar", action: workspace.compare).keyboardShortcut("r").disabled(workspace.canCompare == false)
                 Divider()
-                Button("Exportar JSON…") { workspace.export("json") }.disabled(workspace.project.comparison == nil || workspace.busy != nil)
-                Button("Exportar CSV…") { workspace.export("csv") }.disabled(workspace.project.comparison == nil || workspace.busy != nil)
+                Button("Exportar JSON…") { workspace.export("json") }.disabled(!workspace.hasExport || workspace.busy != nil)
+                Button("Exportar CSV…") { workspace.export("csv") }.disabled(!workspace.hasExport || workspace.busy != nil)
                 Divider()
                 ForEach(ReviewDimension.allCases) { dimension in
-                    Button("Ver " + dimension.title) { workspace.review(dimension) }.disabled(workspace.project.comparison == nil)
+                    Button("Ver " + dimension.title) { workspace.review(dimension) }.disabled(workspace.comparison == nil)
                 }
                 Button("Cancelar operación", action: workspace.cancel).keyboardShortcut(".").disabled(workspace.busy == nil)
             }
         }
-        Settings { PreferencesView().frame(width: 440, height: 230) }
+        Settings { PreferencesView().frame(width: 440, height: 280) }
     }
 }
 struct PreferencesView: View {
     @AppStorage("appearance") private var appearance = "system"
+    @AppStorage("reviewerName") private var reviewerName = "Revisor local"
     var body: some View {
         Form {
+            TextField("Nombre del revisor", text: $reviewerName)
             Picker("Apariencia", selection: $appearance) {
                 Text("Sistema").tag("system"); Text("Claro").tag("light"); Text("Oscuro").tag("dark")
             }
             Text("Los documentos se procesan exclusivamente en este Mac. No se utilizan servicios externos ni IA en el análisis.")
                 .font(.callout).foregroundStyle(.secondary)
-            Text("ASTAROTH 0.2.1 · build 3").font(.caption).foregroundStyle(.secondary)
+            Text("ASTAROTH 0.3.0 · build 4").font(.caption).foregroundStyle(.secondary)
         }.padding(24)
     }
 }

@@ -25,3 +25,22 @@ struct ReportTests {
         #expect(csv.contains("0.3333333333333333"))
     }
 }
+
+struct CorpusReportTests {
+    @Test func exportsEveryPairAndManualEventsWithoutEmbeddingOriginalBytes() throws {
+        var p=Project(name:"=CORPUS()")
+        p.documents=try [snapshot("a"),snapshot("b"),snapshot("independent")]
+        p.corpus=try CorpusEngine.run(p.documents)
+        let a=p.documents[0],b=p.documents[1]
+        let context=ReviewContext(leftID:a.id,rightID:b.id,leftHash:a.sha256,rightHash:b.sha256,referenceHash:nil,targetID:"control",title:"Nota manual")
+        p.reviewEvents=[ReviewEvent(context:context,previousID:nil,status:.reviewed,note:"=NOTA()",bookmarked:true,author:"Revisor sintético")]
+        let csv=String(decoding:try ReportExporter.csv(p),as:UTF8.self)
+        #expect(csv.components(separatedBy:"\r\n").filter { !$0.isEmpty }.count == 4)
+        #expect(csv.contains("\"'=CORPUS()\""))
+        let report=try #require(JSONSerialization.jsonObject(with:ReportExporter.json(p)) as? [String:Any])
+        let corpus=try #require(report["corpus"] as? [String:Any])
+        #expect((corpus["pairs"] as? [[String:Any]])?.count == 3)
+        #expect((report["reviewEvents"] as? [[String:Any]])?.count == 1)
+        #expect((report["sources"] as? [[String:Any]])?.first?["bytes"] is Int)
+    }
+}

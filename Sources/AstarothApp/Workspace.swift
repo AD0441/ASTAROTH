@@ -8,14 +8,22 @@ import AstarothStorage
 import AstarothReports
 
 enum WorkspaceSection: String, CaseIterable, Identifiable {
-    case project = "Proyecto", documents = "Documentos", comparison = "Comparación", evidence = "Evidencias"
+    case project = "Proyecto", documents = "Documentos", comparison = "Comparación", evidence = "Evidencias", notebook = "Cuaderno", matrix = "Matriz"
     var id: Self { self }
-    var icon: String { switch self { case .project: "folder"; case .documents: "doc.on.doc"; case .comparison: "rectangle.split.2x1"; case .evidence: "list.bullet.rectangle" } }
+    var icon: String { switch self { case .project: "folder"; case .documents: "doc.on.doc"; case .comparison: "rectangle.split.2x1"; case .evidence: "list.bullet.rectangle"; case .notebook: "book.closed"; case .matrix: "square.grid.3x3" } }
 }
 struct SourceSelection: Identifiable {
     let document: DocumentSnapshot
     let location: Location
     var id: String { document.id.uuidString + location.label }
+}
+struct ReviewDraft {
+    var context: ReviewContext
+    var status: ReviewStatus
+    var note: String
+    var bookmarked: Bool
+    var author: String
+    var modified = false
 }
 @Observable final class Workspace {
     var project = Project()
@@ -25,6 +33,12 @@ struct SourceSelection: Identifiable {
     var comparisonTab: ReviewDimension = .overview
     var selectedFindingID: String?
     var evidenceDimension = "Todas"
+    var leftSelection: UUID?
+    var rightSelection: UUID?
+    var selectedPassageID: String?
+    var legacyPassages: PassageReport?
+    var reviewDraft: ReviewDraft?
+    @ObservationIgnored private var corpusRunToken: UUID?
     var busy: String?
     var progress: Double?
     var closing = false
@@ -34,8 +48,80 @@ struct SourceSelection: Identifiable {
     @ObservationIgnored private var operation: Task<Void, Never>?
     var subjects: [DocumentSnapshot] { project.documents.filter { $0.role == .subject } }
     var reference: DocumentSnapshot? { project.documents.first { $0.role == .reference } }
-    var canCompare: Bool { subjects.count == 2 && busy == nil }
-    func rename(_ name: String) { project.name = String(name.prefix(200)); dirty = true }
+    var leftDocument: DocumentSnapshot? { subjects.first { $0.id == leftSelection } ?? subjects.first }
+    var rightDocument: DocumentSnapshot? { subjects.first { $0.id == rightSelection && $0.id != leftDocument?.id } ?? subjects.first { $0.id != leftDocument?.id } }
+    var comparison: Comparison? {
+        if let pair = project.activePair, pair.leftID == leftDocument?.id, pair.rightID == rightDocument?.id { return pair.comparison }
+        return subjects.count == 2 && leftDocument?.id == subjects.first?.id ? project.comparison : nil
+    }
+    var passages: PassageReport? { project.activePair?.passages ?? legacyPassages }
+    var canCompare: Bool { leftDocument != nil && rightDocument != nil && busy == nil }
+    var hasExport: Bool { comparison != nil || project.corpus != nil || !(project.reviewEvents ?? []).isEmpty }
+    func rename(_ name: String) { let value = String(name.prefix(200)); if project.name != value { project.name = value; dirty = true } }
+    private func resetReviewSelection() {
+        reviewDraft = nil; selectedFindingID = nil; selectedPassageID = nil; legacyPassages = nil; evidenceDimension = "Todas"
+        leftSelection = project.activePair?.leftID ?? subjects.first?.id
+        rightSelection = project.activePair?.rightID ?? subjects.dropFirst().first?.id
+    }
+    private func invalidateAnalysis() {
+        project.schema = 2; project.comparison = nil; project.activePair = nil; project.corpus = nil; project.lastRunAt = nil
+        legacyPassages = nil; selectedFindingID = nil; selectedPassageID = nil
+    }
+    func choosePair(left: UUID?, right: UUID?) {
+        guard busy == nil, commitReviewDraft() else { return }
+        leftSelection = left; rightSelection = right
+        if leftDocument?.id == rightSelection { rightSelection = subjects.first { $0.id != leftDocument?.id }?.id }
+        compare()
+    }
+    func openPair(_ left: UUID, _ right: UUID) {
+        guard let i = subjects.firstIndex(where: { $0.id == left }), let j = subjects.firstIndex(where: { $0.id == right }), i != j else { return }
+        choosePair(left:subjects[min(i,j)].id,right:subjects[max(i,j)].id)
+    }
+    func makeReviewContext(_ id: String, title: String) -> ReviewContext? {
+        guard let a=leftDocument, let b=rightDocument, comparison != nil else { return nil }
+        return ReviewContext(leftID:a.id,rightID:b.id,leftHash:a.sha256,rightHash:b.sha256,referenceHash:reference?.sha256,targetID:id,title:String(title.prefix(1000)))
+    }
+    func latestReview(_ context: ReviewContext) -> ReviewEvent? { project.reviewEvents?.last { $0.context.key == context.key } }
+    func prepareReview(_ context: ReviewContext) {
+        guard reviewDraft?.context.key != context.key, commitReviewDraft() else { return }
+        let prior=latestReview(context)
+        let author=String((UserDefaults.standard.string(forKey:"reviewerName") ?? "Revisor local").prefix(120))
+        reviewDraft=ReviewDraft(context:context,status:prior?.status ?? .pending,note:prior?.note ?? "",bookmarked:prior?.bookmarked ?? false,author:prior?.author ?? author)
+    }
+    func editReview(note: String? = nil, status: ReviewStatus? = nil, bookmarked: Bool? = nil, author: String? = nil) {
+        guard reviewDraft != nil, busy == nil else { return }
+        if let note { reviewDraft?.note=String(note.prefix(4000)) }
+        if let status { reviewDraft?.status=status }
+        if let bookmarked { reviewDraft?.bookmarked=bookmarked }
+        if let author { reviewDraft?.author=String(author.prefix(120)) }
+        reviewDraft?.modified=true; dirty=true
+    }
+    @discardableResult func commitReviewDraft() -> Bool {
+        guard let draft=reviewDraft, draft.modified else { return true }
+        let previous=latestReview(draft.context)
+        let author=String(draft.author.trimmingCharacters(in:.whitespacesAndNewlines).prefix(120))
+        if let previous, previous.note == draft.note && previous.status == draft.status && previous.bookmarked == draft.bookmarked && previous.author == (author.isEmpty ? "Revisor local" : author) { reviewDraft?.modified=false; return true }
+        guard (project.reviewEvents?.count ?? 0) < CorpusBudget.reviewEvents else { errorMessage="El cuaderno alcanzó 2000 registros. Exporta o conserva este proyecto antes de continuar."; return false }
+        let event=ReviewEvent(context:draft.context,previousID:previous?.id,status:draft.status,note:draft.note,bookmarked:draft.bookmarked,author:author.isEmpty ? "Revisor local" : author)
+        project.schema=2; project.reviewEvents=(project.reviewEvents ?? [])+[event]; reviewDraft?.modified=false; dirty=true
+        return true
+    }
+    func analyzeCorpus() {
+        guard busy == nil, subjects.count >= 2, commitReviewDraft() else { return }
+        let docs=subjects, ref=reference, token=UUID(); corpusRunToken=token
+        perform("Calculando matriz…") { [self] in
+            defer { corpusRunToken=nil }
+            progress=0
+            let result=try await CorpusEngine.analyze(docs,reference:ref) { [weak self] done,total in
+                Task { @MainActor in
+                    guard let self, self.corpusRunToken == token, self.busy != nil else { return }
+                    self.progress=Double(done)/Double(max(1,total))
+                }
+            }
+            try Task.checkCancellation(); project.schema=2; project.corpus=result; project.lastRunAt=Date(); dirty=true; section = .matrix
+            message="Matriz calculada: \(result.pairs.count) pares. Las frecuencias no se descuentan automáticamente."
+        }
+    }
     private func perform(_ title: String, _ body: @escaping @MainActor () async throws -> Void) {
         guard busy == nil else { return }
         busy = title; progress = nil
@@ -62,6 +148,7 @@ struct SourceSelection: Identifiable {
             guard alert.runModal() == .alertSecondButtonReturn else { return false }
             operation?.cancel(); await operation?.value
         }
+        guard commitReviewDraft() else { return false }
         guard dirty else { return true }
         let alert = NSAlert(); alert.messageText = "¿Guardar los cambios antes de cerrar?"
         alert.informativeText = "El proyecto conserva las copias adquiridas, la comparación y sus evidencias."
@@ -80,7 +167,7 @@ struct SourceSelection: Identifiable {
         }
     }
     func clearClosedProject() {
-        project = Project(); selectedDocument = nil; sourceSelection = nil; dirty = false; section = .project
+        project = Project(); resetReviewSelection(); selectedDocument = nil; sourceSelection = nil; dirty = false; section = .project
         message = "Proyecto nuevo."
     }
     private func mayReplaceProject() -> Bool {
@@ -92,52 +179,58 @@ struct SourceSelection: Identifiable {
     }
     func newProject() {
         guard busy == nil, mayReplaceProject() else { return }
-        project = Project(); selectedDocument = nil; section = .project; dirty = false; message = "Proyecto nuevo. Incorpora dos DOCX para comenzar."
+        project = Project(); resetReviewSelection(); selectedDocument = nil; section = .project; dirty = false; message = "Proyecto nuevo. Incorpora dos DOCX para comenzar."
     }
     func chooseDocuments(role: DocumentRole) {
         guard busy == nil else { return }
         let panel = NSOpenPanel(); panel.allowedContentTypes = [UTType(filenameExtension: "docx") ?? .data]
         panel.allowsMultipleSelection = role == .subject; panel.canChooseDirectories = false
-        panel.message = role == .reference ? "Selecciona una plantilla o documento base DOCX." : "Selecciona hasta dos documentos DOCX para comparar."
+        panel.message = role == .reference ? "Selecciona una plantilla o documento base DOCX." : "Selecciona hasta 40 documentos DOCX para el corpus."
         panel.prompt = "Incorporar"
         if panel.runModal() == .OK { importDocuments(panel.urls, role: role) }
     }
     func importDocuments(_ urls: [URL], role: DocumentRole) {
         guard busy == nil, urls.isEmpty == false else { return }
-        guard (role == .subject && subjects.count + urls.count <= 2) || (role == .reference && reference == nil && urls.count == 1) else {
-            errorMessage = "El MVP admite dos documentos y una referencia. Quita un documento antes de incorporar otro."; return
+        guard (role == .subject && subjects.count + urls.count <= CorpusBudget.subjects) || (role == .reference && reference == nil && urls.count == 1) else {
+            errorMessage = "El corpus admite 40 documentos y una referencia. Quita un documento antes de incorporar otro."; return
         }
+        guard commitReviewDraft() else { return }
         perform("Adquiriendo documentos…") { [self] in
             var acquired: [DocumentSnapshot] = []; progress = 0
             for (index, url) in urls.enumerated() {
                 busy = "Inspeccionando documento \(index + 1) de \(urls.count)…"
                 let snapshot = try await DocumentImporter.acquire(url, role: role)
-                try Task.checkCancellation(); acquired.append(snapshot); progress = Double(index + 1) / Double(urls.count)
+                try Task.checkCancellation()
+                guard project.documents.reduce(0, { $0+$1.bytes.count }) + acquired.reduce(0, { $0+$1.bytes.count }) + snapshot.bytes.count <= CorpusBudget.acquiredBytes else { throw AstarothError.limit("64 MiB adquiridos en el corpus") }
+                acquired.append(snapshot); progress = Double(index + 1) / Double(urls.count)
             }
             try Task.checkCancellation()
-            project.documents.append(contentsOf: acquired); project.comparison = nil; project.lastRunAt = nil; selectedFindingID = nil; evidenceDimension = "Todas"
+            project.documents.append(contentsOf: acquired); invalidateAnalysis(); resetReviewSelection()
             selectedDocument = acquired.first?.id; section = .documents; dirty = true
             message = "Adquisición terminada. Originales conservados en solo lectura."
         }
     }
     func remove(_ id: UUID) {
         guard busy == nil else { return }
-        project.documents.removeAll { $0.id == id }; project.comparison = nil; project.lastRunAt = nil; selectedFindingID = nil; evidenceDimension = "Todas"
+        guard commitReviewDraft() else { return }
+        project.documents.removeAll { $0.id == id }; invalidateAnalysis(); resetReviewSelection()
         if selectedDocument == id { selectedDocument = project.documents.first?.id }
         dirty = true; message = "Documento quitado del proyecto."
     }
     func compare() {
-        guard canCompare else { return }
-        let left = subjects[0], right = subjects[1], reference = reference, configuration = project.configuration
+        guard canCompare, let left=leftDocument, let right=rightDocument, commitReviewDraft() else { return }
+        let reference=reference, configuration=project.configuration
         perform("Comparando representaciones…") { [self] in
-            let result = try await ComparisonEngine.compare(left, right, reference: reference, configuration: configuration)
+            let result=try await ComparisonEngine.compare(left,right,reference:reference,configuration:configuration)
+            let fragments=try await PassageEngine.analyze(left,right,reference:reference)
             try Task.checkCancellation()
-            project.comparison = result; project.lastRunAt = Date(); dirty = true; selectedFindingID = nil; comparisonTab = .overview; section = .comparison
-            message = "Comparación terminada. Revisa cobertura y fuentes de cada hallazgo."
+            project.schema=2; project.activePair=PairAnalysis(leftID:left.id,rightID:right.id,comparison:result,passages:fragments)
+            project.comparison=nil; legacyPassages=nil; project.lastRunAt=Date(); dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = .text; section = .comparison
+            message="Comparación terminada. Pasajes y referencia disponibles para revisión."
         }
     }
     func save() {
-        guard busy == nil else { return }
+        guard busy == nil, commitReviewDraft() else { return }
         let panel = NSSavePanel(); panel.nameFieldStringValue = project.name + ".astaroth"
         panel.allowedContentTypes = [.init(exportedAs: "cl.sebastianpasten.astaroth.project", conformingTo: .json)]
         panel.message = "El proyecto contiene copias completas de los documentos y sus evidencias."
@@ -163,12 +256,13 @@ struct SourceSelection: Identifiable {
         guard mayReplaceProject() else { return }
         perform("Verificando proyecto…") { [self] in
             let restored = try await ProjectStore.open(url)
-            try Task.checkCancellation(); project = restored; dirty = false; selectedFindingID = nil; comparisonTab = .overview; evidenceDimension = "Todas"
+            try Task.checkCancellation(); project = restored; resetReviewSelection(); dirty = false; comparisonTab = .overview
+            if restored.activePair == nil, restored.comparison != nil, let a=leftDocument, let b=rightDocument { legacyPassages=try await PassageEngine.analyze(a,b,reference:reference) }
             selectedDocument = project.documents.first?.id; section = .project; message = "Proyecto reabierto e integridad verificada."
         }
     }
     func export(_ format: String) {
-        guard busy == nil, project.comparison != nil else { return }
+        guard busy == nil, hasExport, commitReviewDraft() else { return }
         let panel = NSSavePanel(); panel.allowedContentTypes = [format == "csv" ? .commaSeparatedText : .json]
         panel.nameFieldStringValue = project.name + "." + format
         panel.message = "La exportación puede contener nombres, texto y metadatos sensibles."
@@ -182,8 +276,8 @@ struct SourceSelection: Identifiable {
     func review(_ dimension: ReviewDimension, finding: Finding? = nil) {
         comparisonTab = dimension
         if let finding { selectedFindingID = finding.id }
-        else if project.comparison?.findings.contains(where: { $0.id == selectedFindingID && dimension.includes($0) }) != true {
-            let candidates = project.comparison?.findings.filter(dimension.includes) ?? []
+        else if comparison?.findings.contains(where: { $0.id == selectedFindingID && dimension.includes($0) }) != true {
+            let candidates = comparison?.findings.filter(dimension.includes) ?? []
             selectedFindingID = (dimension == .text ? candidates.first { $0.dimension == "Texto" } : nil)?.id ?? candidates.first?.id
         }
         section = .comparison
@@ -193,8 +287,8 @@ struct SourceSelection: Identifiable {
     }
     func showSource(_ source: SourceEvidence, at location: Location) {
         let document: DocumentSnapshot? = switch source.side {
-        case "A": subjects.first
-        case "B": subjects.dropFirst().first
+        case "A": leftDocument
+        case "B": rightDocument
         default: reference
         }
         if let document, document.sha256 == source.sha256 { sourceSelection = SourceSelection(document: document, location: location) }
