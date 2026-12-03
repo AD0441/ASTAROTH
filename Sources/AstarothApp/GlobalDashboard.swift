@@ -66,20 +66,20 @@ struct GlobalDashboard:View {
                     ContentUnavailableView("Sin pares visibles",systemImage:"doc.on.doc",description:Text(workspace.subjects.count<2 ? "Incorpora al menos dos documentos del mismo formato.":"Prueba otro filtro o incorpora archivos del mismo formato."))
                 } else {
                     Table(shown) {
-                        TableColumn("Documento A") { Text($0.leftName).lineLimit(2) }.width(min:100,ideal:150)
-                        TableColumn("Documento B") { Text($0.rightName).lineLimit(2) }.width(min:100,ideal:150)
+                        TableColumn("Documento A") { Text($0.leftName).lineLimit(2) }.width(min:90,ideal:150)
+                        TableColumn("Documento B") { Text($0.rightName).lineLimit(2) }.width(min:90,ideal:150)
                         TableColumn("Coincidencia") { row in
                             VStack(alignment:.leading,spacing:3) {
                                 Text(metric.metric(row,adjusted:adjusted)?.score.map {$0.formatted(.percent.precision(.fractionLength(1)))} ?? "N/D").monospacedDigit()
                                 if let value=metric.metric(row,adjusted:adjusted) { Text("\(value.shared) / \(value.union) grupos").font(.caption) }
                             }
-                        }.width(min:90,ideal:115)
+                        }.width(min:85,ideal:115)
                         TableColumn("Estado") { row in
                             VStack(alignment:.leading,spacing:3) {
                                 Text(row.state).help(row.issue ?? row.format)
                                 Text(row.contrast>0 ? "Contraste manual":"\(row.annotations) notas").font(.caption)
                             }
-                        }.width(min:90,ideal:110)
+                        }.width(min:85,ideal:110)
                         TableColumn("Detalles") { row in
                             VStack(alignment:.leading,spacing:3) {
                                 if row.binaryEqual { Text("Mismos bytes").fontWeight(.medium) }
@@ -92,7 +92,7 @@ struct GlobalDashboard:View {
                                 } else { Text("Visual: sin calcular") }
                                 if row.bookmarks>0 { Label("\(row.bookmarks)",systemImage:"bookmark") }
                             }.font(.caption)
-                        }.width(min:130,ideal:170)
+                        }.width(min:110,ideal:170)
                         TableColumn("") { row in Button("Revisar") { workspace.openPair(row.leftID,row.rightID) }.disabled(!row.comparable || workspace.busy != nil) }.width(65)
                     }.frame(height:320)
                 }
