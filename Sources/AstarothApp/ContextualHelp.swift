@@ -125,7 +125,7 @@ struct HelpButton: View {
                     }
                     Text(topic.explanation)
                     Text("Por ejemplo").font(.subheadline).fontWeight(.medium)
-                    Text(topic.example).foregroundStyle(.secondary)
+                    Text(topic.example).foregroundStyle(.primary)
                     Divider()
                     Text(topic.limitation).font(.callout)
                 }.padding(20).frame(width: 350).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)

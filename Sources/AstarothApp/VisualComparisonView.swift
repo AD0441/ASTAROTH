@@ -39,7 +39,7 @@ struct VisualComparisonView: View {
         if let report {
             VStack(alignment:.leading,spacing:12) {
                 VStack(alignment:.leading,spacing:6) {
-                    Text("\(report.matches.count) candidatos · A \(report.left.images.count)/\(report.left.totalResources) recursos · B \(report.right.images.count)/\(report.right.totalResources) recursos").font(.headline)
+                    Text("\(report.matches.count) \(report.matches.count == 1 ? "candidato":"candidatos") · A \(report.left.images.count)/\(report.left.totalResources) recursos · B \(report.right.images.count)/\(report.right.totalResources) recursos").font(.headline)
                     Text(report.partial ? "Cobertura parcial. Revisa los recursos no disponibles y los límites de la búsqueda.":"Búsqueda terminada dentro del presupuesto declarado. Confirma los candidatos con los originales.").font(.callout)
                     DisclosureGroup("Cobertura y límites") {
                         Text(VisualReport.limits).font(.callout).textSelection(.enabled)

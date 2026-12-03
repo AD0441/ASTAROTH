@@ -22,7 +22,7 @@ struct ComparisonView: View {
                             ForEach(ReviewDimension.allCases) { Text($0.title).tag($0) }
                         }.pickerStyle(.menu).frame(maxWidth: 300)
                     }
-                    Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(.secondary)
+                    Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(workspace.comparisonTab == .resources ? Color.primary : Color.secondary)
                 }.padding(20)
                 Divider()
                 Group {
