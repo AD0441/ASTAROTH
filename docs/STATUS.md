@@ -1,4 +1,4 @@
-# Estado · 0.3.0 build 4 · 2026-12-02
+# Estado · 0.3.0 build 4 · 2026-12-03
 
 Versión preliminar DOCX local. Implementa la ampliación autorizada: pasajes completos dentro de párrafos, referencia visible, pruebas controladas, cuaderno, matriz y miniaturas raster. No certifica autoría, copia ni infracción académica.
 
@@ -17,4 +17,4 @@ Se conserva el motor `astaroth-1` / `text-1`, las siete pestañas por dimensión
 
 Distribución, CI final y recorrido visual se registran en [VALIDATION](VALIDATION.md). Las limitaciones de accesibilidad, paneles y distribución no se convierten en aprobaciones por haber compilado. [Repositorio público](https://github.com/AD0441/ASTAROTH), autorizado expresamente por el usuario.
 
-La CI 0.3 [47004448643](https://github.com/AD0441/ASTAROTH/actions/runs/47004448643) completó pruebas Debug/Release, construcción y firma tras reextracción. La app 0.3 / build 4 está instalada en Aplicaciones, con ejecutable idéntico al ZIP local y respaldo de la anterior. La release está preparada en borrador; publicación final pendiente de la recaptura pedida por el revisor visual.
+La CI 0.3 [47004448643](https://github.com/AD0441/ASTAROTH/actions/runs/47004448643) completó pruebas Debug/Release, construcción y firma tras reextracción. La app 0.3 / build 4 está instalada en Aplicaciones, con ejecutable idéntico al ZIP local y respaldo de la anterior. El revisor visual completó la recaptura, pidió un ajuste de contraste y puntuó su corrección como resolved/ship en el alcance registrado. La CI final [47034568081](https://github.com/AD0441/ASTAROTH/actions/runs/47034568081) también pasa con la corrección de contraste. La entrega 0.3.0 incluye el ZIP Apple Silicon verificado, checksum, ejemplo sintético y documentación.

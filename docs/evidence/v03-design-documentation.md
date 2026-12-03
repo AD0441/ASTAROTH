@@ -1,6 +1,6 @@
 # Documentación del sistema visual · ampliación 0.3
 
-Fecha: 2026-12-02. Revisión estática: `1731bc1ad932a454e7e61cc60087f9b940b8dd16`, con documentación local de alcance en curso. Proyecto canónico: `/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH`.
+Fecha inicial: 2026-12-02. Actualización documental: 2026-12-03. Fuente revisada: `104da62c12d9812b04921b1f164b18f4164e998f`, con documentación local de evidencia en curso. Proyecto canónico: `/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH`.
 
 ## Alcance y autoridad
 
@@ -23,10 +23,16 @@ Se contrastaron `PRODUCT.md`, `DESIGN.md`, `docs/RELEASE_0_3.md`, `docs/STATUS.m
 
 ## Comprobación de las nuevas superficies
 
-- **Pasajes y referencia visible.** `PassageViews.swift:27–52` mantiene controles nativos, lista seleccionable y cobertura desplegable. El detalle cambia de dos columnas a apilado por debajo de 680 pt (`85–89`), conserva texto seleccionable y enlaces de origen (`112–118`), y pagina textos extensos en bloques de 12000 caracteres (`63–83,121–129`). La referencia se distingue mediante subrayado y estilo secundario; el texto explica que sus grupos no prueban procedencia del pasaje completo (`90–99,127`). En el commit final queda un enlace de referencia visible y el resto en `DisclosureGroup`; los límites también se despliegan. Es reducción de densidad, no cambio de tokens.
+- **Pasajes y referencia visible.** `PassageViews.swift:27–52` mantiene controles nativos, lista seleccionable y cobertura desplegable. El detalle cambia de dos columnas a apilado por debajo de 680 pt (`85–89`), conserva texto seleccionable y enlaces de origen (`112–118`), y pagina textos extensos en bloques de 12000 caracteres (`63–83,121–129`). La referencia se distingue mediante subrayado y conserva estilo primario de texto tras la corrección de contraste; el texto explica que sus grupos no prueban procedencia del pasaje completo (`90–99,127`). En el commit final queda un enlace de referencia visible y el resto en `DisclosureGroup`; los límites también se despliegan. Es reducción de densidad, no cambio de tokens.
 - **Cuaderno.** `NotebookViews.swift:10–24` separa explícitamente la interpretación manual del hecho observado, con campo de revisor, editor, estado, marcador y guardado. `36–63` reutiliza título sistema, búsqueda, lista, estados vacíos e historial desplegable. El marco usa inset de 24 pt. La revisión estática acredita estos componentes; no acredita aún su recorrido con teclado o lector de pantalla.
 - **Matriz.** `MatrixViews.swift:13–42` muestra búsqueda, ajuste por referencia, leyenda y desplazamiento horizontal/vertical. Sus celdas de 58 × 32 pt incluyen texto de estado, ayuda y etiqueta de accesibilidad (`45–55`); la intensidad no es el único canal de información. Pendiente, unión vacía y error se distinguen de cero. La explicación evita convertir Jaccard en probabilidad de copia. La tabla de frecuencia conserva denominadores y marca referencia (`57–69`). Su inset exterior es 24 pt.
 - **Miniaturas raster.** `ResourcePreview.swift:13–21` limita la presentación a 200 × 120 pt, con proporción conservada, dimensiones, primer fotograma, progreso y ausencia de miniatura. `DimensionViews.swift:78–103` mantiene el recurso dentro de la tabla A/B, junto al hash, enlace de fuente y resultado de identidad binaria; declara que no hay comparación perceptual. `ResourceThumbnail.swift:11,28–30` utiliza actor e ImageIO con miniatura máxima de 256 píxeles. No se añadió una galería decorativa ni se convirtió la miniatura en una métrica.
+
+## Comprobación de la corrección de contraste
+
+La revisión visual detectó texto informativo en modo claro con contraste de 3.07:1. La única corrección visual de `104da62` cambia `.secondary` por `.primary` en 24 asignaciones de texto de `PassageViews.swift`, `NotebookViews.swift`, `MatrixViews.swift` y `ResourcePreview.swift`, incluida la porción subrayada presente en referencia. Se contrastó el diff del commit: no cambia tamaños, espaciados, controles, comportamiento, paleta de acento ni familia visual. Es una selección del rol semántico existente, sin crear tokens.
+
+Tras esta corrección, el revisor independiente comunicó **disposición `ship` para la resolución del único hallazgo de contraste**, con las ocho capturas renovadas de `.impeccable/review/v03/`: pasajes claro/oscuro, mínimo claro, editor de anotación claro, cuaderno claro, matriz claro/oscuro y recursos claro. Los archivos observados son del 2026-12-03, entre 01:22 y 01:23 hora local. El pendiente anterior de recaptura queda resuelto. El revisor declaró el hallazgo resuelto, sin regresión visible del fix, y comunicó contrastes de 11.58:1 en pasaje claro, 8.18:1 en pasaje oscuro, 11.58:1 en matriz y 12.45:1 en cuaderno. Son mediciones atribuidas a su revisión de la muestra; este informe no las recalculó.
 
 ## Comprobación de necesidad de tokens
 
@@ -42,8 +48,10 @@ Es una discrepancia previa entre documentación y código. No se ha reparado, no
 
 ## Artefacto y límites de la evidencia
 
-Se comprobó por lectura la existencia de `/private/tmp/astaroth-stage.XNQWeh/Astaroth.app`: `CFBundleShortVersionString` 0.3.0, `CFBundleVersion` 4. SHA-256 del ejecutable observado: `bd3afb2e5429762c408aa940382174285a572ea108c9a3c3a5b23bce064e75f0`. Esta identificación no demuestra por sí sola correspondencia reproducible con el commit ni validación visual.
+Se comprobó por lectura la existencia del producto `/private/tmp/astaroth-stage.d0rVpo/Astaroth.app`: `CFBundleShortVersionString` 0.3.0, `CFBundleVersion` 4. SHA-256 del ejecutable observado: `1fc29382365e58a576eaf7f9d7422d74070317a5c4d89f8345d7cef7c130fd52`, coincidente con `docs/evidence/v03-package.json` y `docs/evidence/v03-qa-code-equivalence.json`.
 
-**La validación visual final permanece pendiente.** Las capturas de `.impeccable/review/v03/` estaban en renovación porque la sesión de macOS volvió a bloquearse. No se usaron como prueba del estado final de `1731bc1`, ni se afirma aprobación visual, contraste medido, ausencia de truncamiento, navegación completa por teclado o funcionamiento de VoiceOver. Este informe no ejecutó nuevos tests ni reemplaza sus registros.
+La captura se realizó sobre QA aislada en `/private/tmp/astaroth-stage-qa-v03-contrast/Astaroth.app`, con caso sintético y preferencias separadas. El registro `docs/evidence/v03-qa-code-equivalence.json` vincula la fuente `104da62c12d9812b04921b1f164b18f4164e998f` y documenta 40 secciones respaldadas por archivo iguales, `allCompiledSectionsEqual: true` y UUID compilado `a6460f024f22338193076b3b15cf1038`. El identificador temporal de QA y la firma ad hoc difieren, por lo que los hashes completos de ambos ejecutables no son iguales. La evidencia permite vincular el código de las capturas al producto dentro del alcance de esa comprobación; no constituye una afirmación general de build reproducible.
+
+**La disposición `ship` del revisor se limita a la resolución del hallazgo de contraste y a la muestra recapturada; no es aprobación exhaustiva de toda la UI.** Las capturas frescas reemplazan la evidencia anterior en renovación. El resultado no certifica paneles, cierre, navegación completa por teclado ni funcionamiento de VoiceOver. Este informe no ejecutó nuevos tests ni reemplaza sus registros, y el dictamen puntual no se convierte en certificación de accesibilidad de toda la app.
 
 SHA-256 de `DESIGN.md` leído y preservado: `2b60f31b4f99a5e080a49a247675d00951d2c61378a852a7f738510d9d2ef748`. La única escritura de esta revisión es este informe; no se realizó commit ni operación remota.

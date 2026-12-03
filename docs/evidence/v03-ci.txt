@@ -1,0 +1,13 @@
+ASTAROTH 0.3 final CI
+Run: https://github.com/AD0441/ASTAROTH/actions/runs/47034568081
+Commit: 104da62c12d9812b04921b1f164b18f4164e998f
+Event: pull_request
+Conclusion: success
+Runner: macOS 15 Intel, Xcode 26.3
+Apple Swift version 6.2.4
+Debug: 67 tests in 11 suites passed
+Release: 67 tests in 11 suites passed
+Release app package: built
+ZIP after extraction: strict signature verified
+CI Intel artifact: uploaded
+Public Apple Silicon artifact: built and verified locally; hashes in v03-package.json

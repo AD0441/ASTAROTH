@@ -1,8 +1,9 @@
 # Changelog
-## 0.3.0 · 2026-12-02 · Revisión y corpus
+## 0.3.0 · 2026-12-03 · Revisión y corpus
 - Pasajes consecutivos completos con rangos A/B, referencia visible y lectura por páginas.
 - Cuaderno con notas/estados/marcadores manuales e historial por contexto; apertura de la evidencia anotada y descarte de borradores.
 - Matriz de hasta 40 sujetos, métricas brutas/ajustadas, frecuencias y exportación de pares.
+- Texto informativo y referencia con contraste reforzado, conservando subrayado y apariencia nativa.
 - Miniaturas raster ImageIO acotadas; se conserva identidad exacta SHA-256, sin comparación perceptual.
 - Esquema 2 compacto reconstruido desde originales y lector de esquema 1, validación y límites antes de publicar cambios.
 - 67 pruebas / 11 suites Debug y Release; controles programáticos y tres documentos recién creados en Word 16.107.

@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "104da62c12d9812b04921b1f164b18f4164e998f",
+  "compiledUUID": "a6460f024f22338193076b3b15cf1038",
+  "matchingFileSections": 40,
+  "allCompiledSectionsEqual": true,
+  "productionExecutableSHA256": "1fc29382365e58a576eaf7f9d7422d74070317a5c4d89f8345d7cef7c130fd52",
+  "qaSignedExecutableSHA256": "f53b14d2317548505592ca52a243bf3114fd03a74339b10dc069847e4f9f4228",
+  "difference": "Temporary QA bundle identifier and embedded ad hoc signature differ; compiled code and file-backed sections are identical. Captures use only a synthetic case and isolated preferences."
+}

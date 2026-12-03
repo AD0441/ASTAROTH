@@ -37,9 +37,9 @@ La referencia descuenta solo grupos de tres palabras del cuerpo actual. Conserva
 
 ## Capturas de la aplicación
 
-Capturas de desarrollo de 0.3.0 con el corpus sintético: [matriz clara](docs/screenshots/v03-matrix-light.png), [matriz oscura](docs/screenshots/v03-matrix-dark.png), [cuaderno](docs/screenshots/v03-notebook-light.png) y [miniaturas](docs/screenshots/v03-resources-light.png). Preceden al último ajuste de plegado de referencias/cobertura; su confirmación visual está pendiente de desbloqueo de macOS, como indica [VALIDATION](docs/VALIDATION.md).
+Capturas finales de 0.3.0 con el corpus sintético: [pasajes y referencia](docs/screenshots/v03-passages-light.png), [ventana pequeña](docs/screenshots/v03-passages-minimum-light.png), [matriz](docs/screenshots/v03-matrix-light.png), [cuaderno](docs/screenshots/v03-notebook-light.png) y [miniaturas](docs/screenshots/v03-resources-light.png). El alcance de la comprobación está en [VALIDATION](docs/VALIDATION.md).
 
-![Matriz del corpus sintético de ASTAROTH](docs/screenshots/v03-matrix-light.png)
+![Pasajes y referencia visible en ASTAROTH](docs/screenshots/v03-passages-light.png)
 
 ## Descargar e instalar
 

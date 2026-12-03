@@ -10,6 +10,8 @@ Tres DOCX sintéticos recién creados con Microsoft Word 16.107 se adquirieron y
 
 No hay batería XCTestUI completa. Comprobaciones nativas de AX y capturas solo de ventanas ASTAROTH con datos sintéticos; alcance concreto y pendientes en VALIDATION.md. Las pruebas no calibran plagio, falsos positivos o autoría.
 
+CI final sobre 104da62: [47034568081](https://github.com/AD0441/ASTAROTH/actions/runs/47034568081), Swift 6.2.4 / macOS Intel; mismas 67 pruebas / 11 suites en ambas configuraciones y paquete verificado. La corrección de contraste no altera el motor.
+
 ## Antecedentes de 0.2.1
 
 ### Registro histórico
