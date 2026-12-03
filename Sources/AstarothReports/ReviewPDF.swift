@@ -1,0 +1,152 @@
+import Foundation
+import CoreGraphics
+import CoreText
+import AstarothCore
+
+public enum ReviewPDF {
+    struct Block { enum Style { case title,heading,body,mono };let text:String;let style:Style }
+    static func content(_ project:Project,at date:Date) throws -> [Block] {
+        var blocks:[Block]=[],bytes=0
+        func add(_ text:String,_ style:Block.Style = .body) throws {
+            try Task.checkCancellation();bytes += text.utf8.count
+            guard bytes<=16*1024*1024 else { throw AstarothError.limit("16 MiB de texto del informe PDF; usa JSON para el conjunto completo") }
+            blocks.append(Block(text:text.isEmpty ? "(vacío)":text,style:style))
+        }
+        func name(_ id:UUID)->String { project.documents.first { $0.id==id }?.name ?? "Documento retirado (\(id.uuidString))" }
+        func metric(_ title:String,_ value:TextMetric) throws {
+            let percent=value.score.map { String(format:"%.2f %%",locale:Locale(identifier:"en_US_POSIX"),$0*100) } ?? "No disponible (unión vacía)"
+            try add("\(title): \(percent). Grupos compartidos \(value.shared), unión \(value.union); A \(value.left), B \(value.right). Excluidos por referencia: A \(value.excludedLeft), B \(value.excludedRight).")
+        }
+        let comparison=project.activePair?.comparison ?? project.comparison
+        guard comparison != nil || project.corpus != nil || !(project.reviewEvents ?? []).isEmpty else { throw AstarothError.invalid("sin resultados o anotaciones para el informe") }
+        try add("ASTAROTH",.title);try add("Informe de revisión documental",.heading);try add(project.name,.heading)
+        try add("Generado (UTC): "+date.ISO8601Format()+"\nMétodo textual: "+project.configuration.version+" / "+project.configuration.normalization)
+        try add("Este informe reúne hechos observados, fuentes y anotaciones manuales. Una coincidencia no demuestra copia, autoría o intención. No es una certificación ni una conclusión automática.")
+        try add("Fuentes adquiridas",.heading)
+        for document in project.documents {
+            try add(document.name+" - "+(document.role == .reference ? "Referencia común":"Documento a revisar"))
+            try add("SHA-256: "+document.sha256,.mono)
+            try add("Adquisición UTC: "+document.acquiredAt.ISO8601Format()+". Bytes: \(document.bytes.count).")
+            for issue in document.parsed.issues { try add("Cobertura de extracción: "+issue) }
+        }
+        if let comparison {
+            try add("Par revisado",.heading)
+            if let pair=project.activePair { try add("A: "+name(pair.leftID)+"\nB: "+name(pair.rightID)) }
+            else {
+                let subjects=project.documents.filter { $0.role == .subject }
+                if subjects.count == 2 { try add("A: "+subjects[0].name+"\nB: "+subjects[1].name) }
+            }
+            try add("Identidad binaria del documento: "+(comparison.binaryEqual ? "mismos bytes":"bytes diferentes"))
+            try metric("Texto bruto",comparison.raw)
+            if let adjusted=comparison.adjusted { try metric("Texto ajustado por referencia",adjusted) }
+            else { try add("Sin referencia común para el ajuste textual.") }
+            for limit in comparison.limitations { try add(limit) }
+            if let report=project.activePair?.passages {
+                try add("Pasajes consecutivos A/B",.heading)
+                try add("\(report.passages.count) pasajes retenidos. Cobertura "+(report.partial ? "parcial. ":"dentro de los límites declarados. ")+report.coverage)
+                for (i,passage) in report.passages.enumerated() {
+                    try add("Pasaje \(i+1) - \(passage.words) palabras",.heading)
+                    try add("A - "+passage.left.location.label,.mono);try add(passage.left.text)
+                    try add("B - "+passage.right.location.label,.mono);try add(passage.right.text)
+                    try add("Grupos de tres palabras presentes en referencia: \(passage.referenceGrams) de \(passage.words-2). No implica que el pasaje completo aparezca seguido en ella.")
+                    for location in passage.referenceLocations { try add("Referencia - "+location.label,.mono) }
+                    try add("ID del pasaje: "+passage.id,.mono)
+                }
+            }
+            try add("Evidencias por dimensión",.heading)
+            try add("Se incluyen las fichas retenidas por el motor; no son todos los elementos posibles de los documentos. Valores de más de 2000 caracteres se abrevian y se señalan; los pasajes anteriores conservan su texto completo.")
+            for finding in comparison.findings {
+                try add(finding.dimension+" - "+finding.description,.heading)
+                try add("Método: "+finding.method+". Recuento: \(finding.numerator)/\(finding.denominator). "+finding.rule)
+                try add("Cobertura: "+finding.coverage+"\nLímites: "+finding.limitations)
+                for source in finding.sources {
+                    try add("Lado "+source.side+" - SHA-256: "+source.sha256,.mono)
+                    try add(String(source.value.prefix(2000))+(source.value.count>2000 ? "\n[Valor abreviado; consulta el proyecto o JSON.]":""))
+                    for location in source.locations { try add(location.label,.mono) }
+                }
+                try add("ID de evidencia: "+finding.id,.mono)
+            }
+        }
+        if let visual=project.activePair?.visual {
+            try add("Revisión visual de imágenes",.heading)
+            try add(visual.method+". "+VisualReport.limits)
+            try add("Recursos examinados: A \(visual.left.images.count)/\(visual.left.totalResources), B \(visual.right.images.count)/\(visual.right.totalResources). Cobertura "+(visual.partial ? "parcial":"dentro del presupuesto")+". Candidatos omitidos: \(visual.omittedMatches).")
+            if visual.matches.isEmpty { try add("Sin candidatos dentro del método y cobertura declarados. No equivale a ausencia de relación entre las imágenes.") }
+            for match in visual.matches {
+                try add("A: "+match.left.part+"\nB: "+match.right.part)
+                try add("SHA-256 A: "+match.left.sha256+"\nSHA-256 B: "+match.right.sha256,.mono)
+                try add(match.exactBytes ? "Identidad exacta por bytes." : "Candidato visual. Distancia: \(match.distance ?? 0) de 63 bits. Región muestreada en \(match.regionSide): "+match.region.label)
+                try add("ID visual: "+match.id,.mono)
+            }
+            for (side,index) in [("A",visual.left),("B",visual.right)] {
+                for image in index.images { if let issue=image.issue { try add(side+" - "+image.resource.part+": "+issue) } }
+            }
+        }
+        if let corpus=project.corpus {
+            try add("Matriz del corpus",.heading)
+            try add("\(corpus.documentIDs.count) documentos, \(corpus.indexedDocumentIDs.count) indexados, \(corpus.pairs.count) pares. Frecuencia no descontada automáticamente. Error o unión vacía no significan cero.")
+            for pair in corpus.pairs {
+                try add(name(pair.leftID)+" / "+name(pair.rightID))
+                if let issue=pair.issue { try add("No disponible: "+issue) }
+                else { if let raw=pair.raw { try metric("Bruto",raw) };if let adjusted=pair.adjusted { try metric("Ajustado",adjusted) } }
+            }
+        }
+        try add("Cuaderno: anotaciones manuales",.heading)
+        try add("Se muestra el último registro de cada contexto, con autor declarado y fecha. Los estados y notas no cambian las evidencias. El historial completo permanece en el proyecto y JSON.")
+        var seen=Set<String>();let latest=(project.reviewEvents ?? []).reversed().filter { seen.insert($0.context.key).inserted }
+        if latest.isEmpty { try add("Sin anotaciones guardadas.") }
+        for event in latest {
+            try add(event.context.title,.heading)
+            try add((event.context.isAvailable(in:project.documents) ? "Contexto actual":"Contexto histórico")+". A: "+name(event.context.leftID)+". B: "+name(event.context.rightID))
+            try add("Hash A: "+event.context.leftHash+"\nHash B: "+event.context.rightHash+"\nReferencia: "+(event.context.referenceHash ?? "sin referencia"),.mono)
+            try add("Estado manual: "+event.status.rawValue+". Revisor declarado: "+event.author+". Fecha UTC: "+event.recordedAt.ISO8601Format())
+            try add(event.note.isEmpty ? "Sin comentario escrito.":event.note)
+            try add("Marcador: "+(event.bookmarked ? "sí":"no")+". Objetivo: "+event.context.targetID,.mono)
+        }
+        for error in project.errors { try add("Incidencia registrada: "+error) }
+        return blocks
+    }
+    public static func data(_ project:Project,generatedAt:Date=Date(),pageLimit:Int=200) throws -> Data {
+        guard (1...200).contains(pageLimit) else { throw AstarothError.limit("PDF de 1 a 200 páginas") }
+        let blocks=try content(project,at:generatedAt)
+        let output=NSMutableData();var box=CGRect(x:0,y:0,width:595,height:842)
+        guard let consumer=CGDataConsumer(data:output as CFMutableData),let context=CGContext(consumer:consumer,mediaBox:&box,[kCGPDFContextTitle:project.name,kCGPDFContextCreator:"ASTAROTH"] as CFDictionary) else { throw AstarothError.invalid("contexto PDF") }
+        var page=0,top:CGFloat=770,open=false,closed=false
+        defer { if !closed { if open { context.endPDFPage() };context.closePDF() } }
+        func line(_ text:String,x:CGFloat,y:CGFloat,size:CGFloat) {
+            let attributes:[NSAttributedString.Key:Any]=[NSAttributedString.Key(kCTFontAttributeName as String):CTFontCreateWithName("Helvetica" as CFString,size,nil),NSAttributedString.Key(kCTForegroundColorAttributeName as String):CGColor(gray:0.2,alpha:1)]
+            context.textPosition=CGPoint(x:x,y:y);CTLineDraw(CTLineCreateWithAttributedString(NSAttributedString(string:text,attributes:attributes)),context)
+        }
+        func nextPage() throws {
+            try Task.checkCancellation()
+            guard page<pageLimit else { throw AstarothError.limit("informe de \(pageLimit) páginas; exporta JSON o reduce el corpus") }
+            if open { context.endPDFPage() };context.beginPDFPage(nil);open=true;page += 1;top=770;context.textMatrix = .identity
+            line("ASTAROTH | Informe de revisión",x:54,y:807,size:9)
+            line("Página \(page) | Coincidencia no equivale a autoría",x:54,y:26,size:9)
+        }
+        try nextPage()
+        for block in blocks {
+            try Task.checkCancellation()
+            if top<100 || ((block.style == .heading || block.style == .title) && top<150) { try nextPage() }
+            let size:CGFloat=switch block.style { case .title:26;case .heading:15;case .body:11.5;case .mono:9 }
+            let fontName=switch block.style { case .title,.heading:"Helvetica-Bold";case .body:"Helvetica";case .mono:"Menlo" }
+            let attributes:[NSAttributedString.Key:Any]=[NSAttributedString.Key(kCTFontAttributeName as String):CTFontCreateWithName(fontName as CFString,size,nil),NSAttributedString.Key(kCTForegroundColorAttributeName as String):CGColor(gray:0.08,alpha:1)]
+            let string=NSAttributedString(string:block.text,attributes:attributes),setter=CTFramesetterCreateWithAttributedString(string)
+            var offset=0
+            while offset<string.length {
+                try Task.checkCancellation()
+                let height=top-54,path=CGPath(rect:CGRect(x:54,y:54,width:487,height:height),transform:nil)
+                let frame=CTFramesetterCreateFrame(setter,CFRange(location:offset,length:0),path,nil),visible=CTFrameGetVisibleStringRange(frame)
+                guard visible.length>0,let lines=CTFrameGetLines(frame) as? [CTLine],let last=lines.last else { throw AstarothError.invalid("texto no representable en la página PDF") }
+                CTFrameDraw(frame,context)
+                var origins=[CGPoint](repeating:.zero,count:lines.count);CTFrameGetLineOrigins(frame,CFRange(location:0,length:0),&origins)
+                var descent:CGFloat=0;_ = CTLineGetTypographicBounds(last,nil,&descent,nil)
+                top -= height-(origins.last?.y ?? 0)+descent+8
+                offset += visible.length
+                if offset<string.length { try nextPage() }
+            }
+        }
+        context.endPDFPage();open=false;context.closePDF();closed=true
+        return output as Data
+    }
+}
