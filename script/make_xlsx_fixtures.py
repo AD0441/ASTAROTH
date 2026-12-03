@@ -18,7 +18,7 @@ def make(variant):
     offset=3 if variant=='shifted' else 0
     sheetname='Renombrada' if variant=='renamed' else 'Datos'
     a,b,c=1+offset,2+offset,3+offset
-    first='Cambio independiente' if variant=='different' else 'Respuesta sintética'
+    first='Cambio independiente' if variant=='different' else '_x0041__x005F_x0042_' if variant=='escapes' else '_xD83D__xDE00_' if variant=='unicode' else '_X0041_' if variant=='uppercase' else '_xD800_' if variant=='surrogate' else 'Respuesta sintética'
     formula='A1*B1' if variant=='different' else f'A{a}+B{a}'
     cells=f'<row r="{a}"><c r="A{a}"><v>11</v></c><c r="B{a}"><v>29</v></c><c r="C{a}"><f>{formula}</f><v>40</v></c></row>'
     cells+=f'<row r="{b}" hidden="1"><c r="A{b}" t="s"><v>0</v></c><c r="B{b}" t="inlineStr"><is><t>Otro texto</t></is></c><c r="C{b}" t="e"><v>#DIV/0!</v></c></row>'
@@ -41,6 +41,13 @@ def make(variant):
       'xl/worksheets/sheet2.xml':f'<worksheet xmlns="{s}"><sheetData><row r="1"><c r="A1" t="b"><v>1</v></c></row></sheetData></worksheet>',
       'docProps/core.xml':'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator>Autor sintético</dc:creator></cp:coreProperties>',
     }
+    visual=Path(__file__).resolve().parent.parent/'Tests/AstarothTests/Fixtures/visual-base.docx'
+    if visual.exists():
+        with zipfile.ZipFile(visual) as z:
+            parts['xl/media/control.png']=z.read('word/media/sample.png')
+        parts['[Content_Types].xml']=parts['[Content_Types].xml'].replace('</Types>','<Default Extension="png" ContentType="image/png"/></Types>')
+    if variant=='missing-image':
+        parts['xl/worksheets/_rels/sheet1.xml.rels']=f'<Relationships xmlns="{p}"><Relationship Id="image" Type="{r}/image" Target="../media/missing.png"/></Relationships>'
     if variant=='reference':
         parts['xl/worksheets/sheet1.xml']=f'<worksheet xmlns="{s}"><sheetData><row r="1"><c r="A1"><v>11</v></c><c r="B1"><v>29</v></c></row></sheetData></worksheet>'
     if variant=='dtd':parts['xl/worksheets/sheet1.xml']='<!DOCTYPE worksheet [<!ENTITY x "unsafe">]>'+doc
@@ -48,7 +55,7 @@ def make(variant):
     if variant=='external':
         parts['xl/worksheets/_rels/sheet1.xml.rels']=f'<Relationships xmlns="{p}"><Relationship Id="link" Type="{r}/hyperlink" Target="https://example.invalid/control" TargetMode="External"/></Relationships>'
     return parts
-for variant in ['base','copy','shifted','different','renamed','reference','edge','duplicate','invalid-address','dimension','dtd','unsafe','external']:
+for variant in ['base','copy','shifted','different','renamed','reference','edge','duplicate','invalid-address','dimension','dtd','unsafe','external','escapes','unicode','uppercase','surrogate','missing-image']:
     parts=make(variant)
     if variant=='copy':parts['docProps/core.xml']=parts['docProps/core.xml'].replace('Autor sintético','Otro autor sintético')
     write('xlsx-'+variant,parts)

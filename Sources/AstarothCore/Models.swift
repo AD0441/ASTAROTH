@@ -190,5 +190,6 @@ public struct Project: Codable, Equatable, Sendable {
     public var comparison: Comparison?
     public var errors: [String] = []
     public var lastRunAt: Date?
+    public var storageSchema:Int { max(schema,documents.contains { $0.parsed.workbook != nil } ? 3:2) }
     public init(name: String = "Proyecto sin título") { self.name = name }
 }

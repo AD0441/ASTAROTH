@@ -24,6 +24,12 @@ struct XLSXParserTests {
         #expect(book.styles.count==2 && book.definedNames.count==1 && book.sheets[0].mergedRanges==["E1:F1"])
         #expect(document.parsed.segments.isEmpty && !document.parsed.properties.isEmpty)
     }
+    @Test(arguments:[("escapes","A_x0042_ de control"),("unicode","😀 de control"),("uppercase","_X0041_ de control")])
+    func spreadsheetEscapesAreDecodedOnceAndKeepSharedStringSource(_ name:String,_ expected:String) throws {
+        let cell=try #require(spreadsheetSnapshot(name).parsed.workbook?.sheets[0].cells.first { $0.address=="A2" })
+        #expect(cell.value==expected)
+        #expect(cell.valueSource?.part=="xl/sharedStrings.xml")
+    }
     @Test func largeDimensionDoesNotMaterializeEmptyCells() throws {
         let book=try #require(spreadsheetSnapshot("dimension").parsed.workbook)
         #expect(book.cellsCount==9)
@@ -35,7 +41,7 @@ struct XLSXParserTests {
         #expect(follower.isFormula && !follower.supportsFormula && follower.formula=="")
         #expect(book.sheets[0].cells.first { $0.address=="B10" }?.value == nil)
     }
-    @Test(arguments:["duplicate","invalid-address","dtd","unsafe"])
+    @Test(arguments:["duplicate","invalid-address","dtd","unsafe","surrogate"])
     func refusesInvalidWorkbook(_ variant:String) {
         #expect(throws:(any Error).self) { try spreadsheetSnapshot(variant) }
     }

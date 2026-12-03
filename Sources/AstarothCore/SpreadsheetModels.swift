@@ -29,6 +29,7 @@ public struct SpreadsheetCell: Codable, Equatable, Identifiable, Sendable {
     public var formulaAttributes:[String:String]
     public var styleIndex:Int?
     public var hidden:Bool
+    public var valueSource:Location?
     public var source:Location
     public var id:String { address }
     public init(address:String,kind:String,rawValue:String?,value:String?,formula:String?,formulaKind:String?,formulaAttributes:[String:String]=[:],styleIndex:Int?,hidden:Bool,source:Location) {
@@ -49,6 +50,7 @@ public struct SpreadsheetSheet: Codable, Equatable, Identifiable, Sendable {
 }
 public struct SpreadsheetBook: Codable, Equatable, Sendable {
     public var version="xlsx-1"
+    public var incompleteValues=false
     public var date1904:Bool
     public var sheets:[SpreadsheetSheet]
     public var styles:[String]

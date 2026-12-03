@@ -23,23 +23,28 @@ public enum XLSXParser {
         let root=try package.xml(main)
         guard spreadsheet(root),root.name=="workbook" else { throw AstarothError.invalid("libro SpreadsheetML") }
         let relationships=try package.relations(main)
+        var incompleteValues=false
         var issues=Set<String>(),properties:[Property]=[],structure:[StructureBlock]=[]
         func check() throws {
             try Task.checkCancellation()
             guard ContinuousClock.now<package.deadline else { throw AstarothError.limit("tiempo de extracción XLSX") }
         }
+        var sharedStringsPart=""
         func related(_ kind:String) throws -> XMLNode? {
             let matches=relationships.filter { $0.kind==kind && !$0.external }
             guard matches.count<=1 else { throw AstarothError.invalid("parte XLSX ambigua: "+kind) }
             guard let rel=matches.first else { return nil }
-            return try package.xml(package.resolve(rel.target,from:main))
+            let path=try package.resolve(rel.target,from:main)
+            if kind=="sharedStrings" { sharedStringsPart=path }
+            return try package.xml(path)
         }
-        var strings:[String]=[]
+        var strings:[String]=[],stringSources:[Location]=[]
         if let table=try related("sharedStrings") {
             guard spreadsheet(table),table.name=="sst" else { throw AstarothError.invalid("tabla de cadenas XLSX") }
             let items=children(table,"si")
             guard items.count<=100000 else { throw AstarothError.limit("100000 cadenas XLSX") }
-            strings=items.map(richText)
+            strings=try items.map { try SpreadsheetString.decoded(richText($0)) }
+            stringSources=items.map { Location(sharedStringsPart,$0.path) }
         }
         var styles:[String]=[]
         if let table=try related("styles") {
@@ -78,18 +83,20 @@ public enum XLSXParser {
                     let values=children(cell,"v"),formulas=children(cell,"f")
                     guard values.count<=1,formulas.count<=1 else { throw AstarothError.invalid("valor o fórmula de celda duplicados") }
                     let kind=cell.attr("t") ?? "n",raw=values.first?.content
-                    var value=raw
+                    var value=raw,valueSource:Location?
+                    if ["str","d"].contains(kind),let raw { value=try SpreadsheetString.decoded(raw) }
                     if kind=="s" {
-                        if let raw,let index=Int(raw),strings.indices.contains(index) { value=strings[index] }
-                        else { value=nil;issues.insert("Índices de cadenas compartidas no legibles; celdas no disponibles.") }
-                    } else if kind=="inlineStr" { value=children(cell,"is").first.map(richText) }
-                    else if !["n","b","e","str","d"].contains(kind) { issues.insert("Tipos de celda no soportados; se conserva su valor original.") }
+                        if let raw,let index=Int(raw),strings.indices.contains(index) { value=strings[index];valueSource=stringSources[index] }
+                        else { value=nil;incompleteValues=true;issues.insert("Índices de cadenas compartidas no legibles; celdas no disponibles.") }
+                    } else if kind=="inlineStr" { value=try children(cell,"is").first.map { try SpreadsheetString.decoded(richText($0)) } }
+                    else if !["n","b","e","str","d"].contains(kind) { incompleteValues=true;issues.insert("Tipos de celda no soportados; se conserva su valor original.") }
                     let formula=formulas.first
                     let formulaKind=formula?.attr("t")
                     if formula != nil && !(formulaKind == nil || formulaKind=="normal") { issues.insert("Fórmulas compartidas, matriciales o de tabla conservadas sin expansión; fuera de métricas de fórmulas.") }
                     let style=cell.attr("s").flatMap(Int.init)
                     if cell.attr("s") != nil && (style == nil || !styles.indices.contains(style ?? -1)) { issues.insert("Índices de estilo no resueltos; sin interpretación visual del formato.") }
-                    cells.append(SpreadsheetCell(address:address,kind:kind,rawValue:raw,value:value,formula:formula.map(\.content),formulaKind:formulaKind,formulaAttributes:formula?.attributes ?? [:],styleIndex:style,hidden:hiddenRow || hiddenColumns[position.column],source:Location(part,name+"!"+address+" · "+cell.path)))
+                    var model=SpreadsheetCell(address:address,kind:kind,rawValue:raw,value:value,formula:formula.map(\.content),formulaKind:formulaKind,formulaAttributes:formula?.attributes ?? [:],styleIndex:style,hidden:hiddenRow || hiddenColumns[position.column],source:Location(part,name+"!"+address+" · "+cell.path))
+                    model.valueSource=valueSource;cells.append(model)
                 }
             }
             cells.sort { let a=CellAddress($0.address)!,b=CellAddress($1.address)!;return (a.row,a.column)<(b.row,b.column) }
@@ -141,6 +148,7 @@ public enum XLSXParser {
         var parsed=ParsedDocument(mainPart:main,properties:properties,segments:[],identifiers:[],resources:resources,structure:structure,parts:package.parts.keys.sorted(),coverage:coverage,issues:issues.sorted())
         parsed.parserVersion="xlsx-1"
         parsed.workbook=SpreadsheetBook(date1904:["1","true"].contains(children(root,"workbookPr").first?.attr("date1904") ?? ""),sheets:sheets,styles:styles,definedNames:defined)
+        parsed.workbook?.incompleteValues=incompleteValues
         return parsed
     }
 }
