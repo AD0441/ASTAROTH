@@ -8,6 +8,27 @@ import AstarothReports
 
 @main enum AstarothBenchmark {
     static func main() async throws {
+        if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--review-example" {
+            let folder=URL(fileURLWithPath:CommandLine.arguments[2]),destination=URL(fileURLWithPath:CommandLine.arguments[3])
+            var project=Project(name:"ASTAROTH 0.4 · Revisión sintética")
+            for name in ["visual-base","visual-cropped","visual-jpeg","visual-different"] {
+                project.documents.append(try await DocumentImporter.acquire(folder.appendingPathComponent(name+".docx"),role:.subject))
+            }
+            let a=project.documents[0],b=project.documents[1]
+            var pair=PairAnalysis(leftID:a.id,rightID:b.id,comparison:try await ComparisonEngine.compare(a,b),passages:try await PassageEngine.analyze(a,b))
+            let x=try await VisualIndexBuilder.build(a),y=try await VisualIndexBuilder.build(b)
+            pair.visual=try await VisualComparisonEngine.compare(x,y);project.activePair=pair
+            project.corpus=try await CorpusEngine.analyze(project.documents)
+            if let match=pair.visual?.matches.first {
+                let context=ReviewContext(leftID:a.id,rightID:b.id,leftHash:a.sha256,rightHash:b.sha256,referenceHash:nil,targetID:"visual:"+match.id,title:"Imágenes · recorte sintético")
+                project.reviewEvents=[ReviewEvent(context:context,previousID:nil,status:.contrast,note:"Control artificial: la imagen B se generó recortando el centro de A. La región marcada es una muestra del método, no una inferencia de autoría.",bookmarked:true,author:"Revisor sintético")]
+            }
+            project.lastRunAt=Date();try await ProjectStore.save(project,to:destination)
+            guard try await ProjectStore.open(destination) == project else { throw AstarothError.integrity }
+            for format in ["pdf","json","csv"] { try await ReportExporter.write(project,to:destination.deletingPathExtension().appendingPathExtension(format),format:format) }
+            print("Revisión sintética: 4 documentos, 6 pares, candidato visual; proyecto reabierto y PDF/JSON/CSV exportados.")
+            return
+        }
         if CommandLine.arguments.count == 4, CommandLine.arguments[1] == "--corpus-example" {
             let folder=URL(fileURLWithPath:CommandLine.arguments[2]), destination=URL(fileURLWithPath:CommandLine.arguments[3])
             var project=Project(name:"ASTAROTH 0.3 · Corpus sintético")

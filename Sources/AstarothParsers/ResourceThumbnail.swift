@@ -19,15 +19,8 @@ public actor ThumbnailService {
         if let hit = cache[key] { return hit }
         let parts = try SafeZIP.read(document.bytes, limits: Limits(), deadline: ContinuousClock.now.advanced(by: .seconds(60)))
         guard let bytes = parts[resource.part], Hashing.sha256(bytes) == resource.sha256 else { throw AstarothError.integrity }
-        guard let source = CGImageSourceCreateWithData(bytes as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-              let type = CGImageSourceGetType(source),
-              [UTType.png.identifier,UTType.jpeg.identifier,UTType.gif.identifier,UTType.tiff.identifier,UTType.heic.identifier].contains(type as String),
-              let properties = CGImageSourceCopyPropertiesAtIndex(source,0,nil) as? [CFString: Any],
-              let width = properties[kCGImagePropertyPixelWidth] as? Int, let height = properties[kCGImagePropertyPixelHeight] as? Int,
-              width > 0, height > 0, width <= 40000, height <= 40000, width <= 40_000_000 / height else { throw AstarothError.invalid("miniatura raster no compatible o dimensiones fuera del límite") }
-        let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways:true,kCGImageSourceCreateThumbnailWithTransform:true,kCGImageSourceThumbnailMaxPixelSize:256,kCGImageSourceShouldCacheImmediately:true]
-        try Task.checkCancellation()
-        guard let image = CGImageSourceCreateThumbnailAtIndex(source,0,options as CFDictionary) else { throw AstarothError.invalid("imagen no decodificable") }
+        let raster=try RasterDecoder.decode(bytes)
+        let image=raster.image, width=raster.width, height=raster.height
         let output = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(output,UTType.png.identifier as CFString,1,nil) else { throw AstarothError.invalid("miniatura no disponible") }
         CGImageDestinationAddImage(destination,image,nil)

@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "dce0168195b4f0a192b884b16ad8cec853deea76",
+  "origin": "Native screencapture of isolated ASTAROTH QA windows, own synthetic fixtures; no desktop or student documents. PNGs are captures, not generated promotional imagery.",
+  "captures": {
+    "notebook-light.png": {
+      "sha256": "782c84ba36bb1b33098ddb697069e62c0aa137565bf15be7f39298822eee0b14",
+      "publicCopy": "docs/screenshots/v04-notebook-light.png"
+    },
+    "visual-help-light.png": {
+      "sha256": "67488bd14e89923ff80eb35c2ca571263abc1ae0b40bfccc792900900491e52b",
+      "publicCopy": "docs/screenshots/v04-visual-help-light.png"
+    },
+    "visual-minimum-light.png": {
+      "sha256": "1e7306e8fcfb6a3ca2606a18c6340a834918b68b7cdb70fc691f0afe5138a90e",
+      "publicCopy": "docs/screenshots/v04-visual-minimum-light.png"
+    },
+    "visual-wide-dark.png": {
+      "sha256": "00d95b750f5e8aa872b60f90896e4f910c290f80692c4d75c457fc0ba82b8fbd",
+      "publicCopy": "docs/screenshots/v04-visual-wide-dark.png"
+    },
+    "visual-wide-light.png": {
+      "sha256": "55012e2b6454fb15134a455fcccd06d4e918ce76b501e7422f3f94ed2cfb4f74",
+      "publicCopy": "docs/screenshots/v04-visual-wide-light.png"
+    }
+  },
+  "limits": "Only pictured states. Native minimum requested940x640 content, frame height692 incl chrome. No full keyboard/VoiceOver/save-panel acceptance. Initial invalid captures replaced, not review evidence."
+}

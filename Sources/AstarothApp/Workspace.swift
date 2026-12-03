@@ -36,6 +36,8 @@ struct ReviewDraft {
     var leftSelection: UUID?
     var rightSelection: UUID?
     var selectedPassageID: String?
+    var visualMode = false
+    var selectedVisualID: String?
     var legacyPassages: PassageReport?
     @ObservationIgnored private var reviewCapacity=ProjectStore.notebookBytes
     var reviewDraft: ReviewDraft?
@@ -56,11 +58,15 @@ struct ReviewDraft {
         return subjects.count == 2 && leftDocument?.id == subjects.first?.id ? project.comparison : nil
     }
     var passages: PassageReport? { project.activePair?.passages ?? legacyPassages }
+    var visualReport: VisualReport? {
+        guard comparison != nil, let pair=project.activePair, pair.leftID == leftDocument?.id, pair.rightID == rightDocument?.id else { return nil }
+        return pair.visual
+    }
     var canCompare: Bool { leftDocument != nil && rightDocument != nil && busy == nil }
     var hasExport: Bool { comparison != nil || project.corpus != nil || !(project.reviewEvents ?? []).isEmpty }
     func rename(_ name: String) { let value = String(name.prefix(200)); if project.name != value { project.name = value; dirty = true } }
     private func resetReviewSelection() {
-        reviewDraft = nil; selectedFindingID = nil; selectedPassageID = nil; legacyPassages = nil; evidenceDimension = "Todas"
+        reviewDraft = nil; visualMode=false; selectedVisualID=nil; selectedFindingID = nil; selectedPassageID = nil; legacyPassages = nil; evidenceDimension = "Todas"
         leftSelection = project.activePair?.leftID ?? subjects.first?.id
         rightSelection = project.activePair?.rightID ?? subjects.dropFirst().first?.id
     }
@@ -247,23 +253,56 @@ struct ReviewDraft {
     }
     private func compare(_ left: DocumentSnapshot, _ right: DocumentSnapshot, target: ReviewContext? = nil) {
         let reference=reference, configuration=project.configuration
+        let existingVisual=project.activePair.flatMap { $0.leftID == left.id && $0.rightID == right.id ? $0.visual : nil }
         perform("Comparando representaciones…") { [self] in
             let result=try await ComparisonEngine.compare(left,right,reference:reference,configuration:configuration)
             let fragments=try await PassageEngine.analyze(left,right,reference:reference)
+            var visual=existingVisual
+            if visual == nil, target?.targetID.hasPrefix("visual:") == true {
+                let a=try await VisualIndexBuilder.build(left),b=try await VisualIndexBuilder.build(right)
+                visual=try await VisualComparisonEngine.compare(a,b)
+            }
             try Task.checkCancellation()
             var candidate=project; candidate.schema=2
             candidate.activePair=PairAnalysis(leftID:left.id,rightID:right.id,comparison:result,passages:fragments)
+            candidate.activePair?.visual=visual
             candidate.comparison=nil; candidate.lastRunAt=Date()
             try await ProjectStore.ensureFits(candidate)
             try Task.checkCancellation(); project=candidate; leftSelection=left.id; rightSelection=right.id
-            legacyPassages=nil; dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = .text; section = .comparison
+            legacyPassages=nil; visualMode=false; selectedVisualID=nil; dirty=true; selectedFindingID=nil; selectedPassageID=nil; reviewDraft=nil; comparisonTab = .text; section = .comparison
             if let target {
-                if fragments.passages.contains(where: { $0.id == target.targetID }) { selectedPassageID=target.targetID }
+                if target.targetID.hasPrefix("visual:"), visual != nil {
+                    visualMode=true;comparisonTab = .resources
+                    let id=String(target.targetID.dropFirst(7))
+                    selectedVisualID=id
+                }
+                else if fragments.passages.contains(where: { $0.id == target.targetID }) { selectedPassageID=target.targetID }
                 else if let finding=result.findings.first(where: { $0.id == target.targetID }) {
                     selectedFindingID=finding.id; evidenceDimension=finding.dimension; section = .evidence
                 }
             }
             message="Comparación terminada. Pasajes y referencia disponibles para revisión."
+        }
+    }
+    func analyzeVisual() {
+        guard canCompare, let left=leftDocument,let right=rightDocument,commitReviewDraft() else { return }
+        let reference=reference,configuration=project.configuration
+        let existing=project.activePair.flatMap { $0.leftID == left.id && $0.rightID == right.id ? $0 : nil }
+        perform("Buscando versiones de imágenes…") { [self] in
+            var pair:PairAnalysis
+            if let existing { pair=existing }
+            else {
+                let comparison=try await ComparisonEngine.compare(left,right,reference:reference,configuration:configuration)
+                let passages=try await PassageEngine.analyze(left,right,reference:reference)
+                pair=PairAnalysis(leftID:left.id,rightID:right.id,comparison:comparison,passages:passages)
+            }
+            let a=try await VisualIndexBuilder.build(left),b=try await VisualIndexBuilder.build(right)
+            pair.visual=try await VisualComparisonEngine.compare(a,b)
+            var candidate=project;candidate.schema=2;candidate.activePair=pair;candidate.comparison=nil;candidate.lastRunAt=Date()
+            try await ProjectStore.ensureFits(candidate)
+            try Task.checkCancellation();project=candidate;dirty=true;leftSelection=left.id;rightSelection=right.id
+            visualMode=true;selectedVisualID=pair.visual?.matches.first?.id;reviewDraft=nil;comparisonTab = .resources;section = .comparison
+            message="Revisión visual terminada. Confirma cada candidato con sus fuentes."
         }
     }
     func save() {
@@ -305,7 +344,7 @@ struct ReviewDraft {
     }
     func export(_ format: String) {
         guard busy == nil, hasExport, commitReviewDraft() else { return }
-        let panel = NSSavePanel(); panel.allowedContentTypes = [format == "csv" ? .commaSeparatedText : .json]
+        let panel = NSSavePanel(); panel.allowedContentTypes = [format == "pdf" ? .pdf : (format == "csv" ? .commaSeparatedText : .json)]
         panel.nameFieldStringValue = project.name + "." + format
         panel.message = "La exportación puede contener nombres, texto y metadatos sensibles."
         guard panel.runModal() == .OK, let url = panel.url else { return }

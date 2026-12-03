@@ -25,10 +25,10 @@ jobs:
       - name: Verify archive after extraction
         run: |
           VERIFY_DIR="$(mktemp -d)"
-          ditto -x -k dist/Astaroth-0.3.0.zip "$VERIFY_DIR"
+          ditto -x -k dist/Astaroth-0.4.0.zip "$VERIFY_DIR"
           codesign --verify --deep --strict "$VERIFY_DIR/Astaroth.app"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: astaroth-ci-macos-intel
-          path: dist/Astaroth-0.3.0.zip
+          path: dist/Astaroth-0.4.0.zip
           retention-days: 7

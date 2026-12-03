@@ -1,0 +1,12 @@
+◇ Test run started.
+◇ Suite VisualComparisonTests started.
+◇ Test findsControlledTransformations(_:) started.
+◇ Test case passing 1 argument variant → "jpeg" to findsControlledTransformations(_:) started.
+◇ Test case passing 1 argument variant → "scaled" to findsControlledTransformations(_:) started.
+◇ Test case passing 1 argument variant → "cropped" to findsControlledTransformations(_:) started.
+✘ Test findsControlledTransformations(_:) recorded an issue with 1 argument variant → "jpeg" at VisualComparisonTests.swift:13:23: Expectation failed: report.matches.first
+✘ Test findsControlledTransformations(_:) recorded an issue with 1 argument variant → "cropped" at VisualComparisonTests.swift:13:23: Expectation failed: report.matches.first
+✘ Test findsControlledTransformations(_:) recorded an issue with 1 argument variant → "scaled" at VisualComparisonTests.swift:13:23: Expectation failed: report.matches.first
+✘ Test findsControlledTransformations(_:) with 3 test cases failed after 0.215 seconds with 3 issues.
+✘ Suite VisualComparisonTests failed after 0.215 seconds with 3 issues.
+✘ Test run with 1 test in 1 suite failed after 0.215 seconds with 3 issues.

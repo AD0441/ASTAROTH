@@ -9,7 +9,7 @@ let package = Package(
         .target(name: "AstarothParsers", dependencies: ["AstarothCore", .product(name: "ZIPFoundation", package: "ZIPFoundation")]),
         .target(name: "AstarothAnalysis", dependencies: ["AstarothCore"]),
         .target(name: "AstarothStorage", dependencies: ["AstarothCore", "AstarothParsers", "AstarothAnalysis"]),
-        .target(name: "AstarothReports", dependencies: ["AstarothCore"]),
+        .target(name: "AstarothReports", dependencies: ["AstarothCore", "AstarothAnalysis"]),
         .executableTarget(name: "AstarothApp", dependencies: ["AstarothCore", "AstarothParsers", "AstarothAnalysis", "AstarothStorage", "AstarothReports"], resources: [.process("Resources")], swiftSettings: [.defaultIsolation(MainActor.self), .enableUpcomingFeature("NonisolatedNonsendingByDefault")]),
         .executableTarget(name: "AstarothBench", dependencies: ["AstarothCore", "AstarothParsers", "AstarothAnalysis", "AstarothStorage", "AstarothReports"]),
         .testTarget(name: "AstarothTests", dependencies: ["AstarothCore", "AstarothParsers", "AstarothAnalysis", "AstarothStorage", "AstarothReports", .product(name: "ZIPFoundation", package: "ZIPFoundation")], resources: [.copy("Fixtures")])

@@ -48,6 +48,7 @@ public struct PairAnalysis: Codable, Equatable, Sendable {
     public var rightID: UUID
     public var comparison: Comparison
     public var passages: PassageReport
+    public var visual: VisualReport?
     public init(leftID: UUID, rightID: UUID, comparison: Comparison, passages: PassageReport) {
         self.leftID = leftID; self.rightID = rightID; self.comparison = comparison; self.passages = passages
     }

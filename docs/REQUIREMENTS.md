@@ -18,3 +18,6 @@ Límites iniciales: 32 MiB por original; 2048 entradas; 16 MiB por entrada, 8 Mi
 
 ## Ampliación autorizada 0.3
 Ver contrato en RELEASE_0_3.md. Hasta 40 sujetos y una referencia, 64 MiB adquiridos, 128 MiB de modelos extraídos cuando hay más de tres archivos, 500000 tokens indexados, 2000 eventos manuales y 8 MiB serializados de cuaderno. Proyectos de dos sujetos y referencia del esquema 1 conservan el presupuesto histórico de fuentes; la conversión no elimina evidencias. Guardado máximo 160 MiB, con reserva antes de publicar resultados. Los límites por DOCX/XML originales siguen vigentes.
+
+## Ampliación autorizada 0.4
+Comparación visual raster e informe PDF, contrato en [RELEASE_0_4](RELEASE_0_4.md). Originales intactos, identidad binaria separada, cobertura parcial explícita, notas manuales y fuentes trazables. La entrada permanece DOCX.

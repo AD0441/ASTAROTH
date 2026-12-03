@@ -40,7 +40,7 @@ struct ProjectDashboard: View {
                     HStack {
                         Text("Simplicidad con impacto. Concéntrate en lo que vale la pena.").font(.caption).foregroundStyle(.secondary)
                         Spacer()
-                        Menu("Exportar") { Button("Evidencias JSON…") { workspace.export("json") }; Button("Resumen CSV…") { workspace.export("csv") } }.disabled(workspace.busy != nil)
+                        Menu("Exportar") { Button("Informe PDF…") { workspace.export("pdf") }; Button("Evidencias JSON…") { workspace.export("json") }; Button("Resumen CSV…") { workspace.export("csv") } }.disabled(workspace.busy != nil)
                     }
                 }.padding(28).frame(maxWidth: 1040, alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
             }

@@ -29,6 +29,9 @@ public struct Limits: Codable, Equatable, Sendable {
 public enum Hashing {
     public static func sha256(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }
 }
+public enum ExtractionIssue {
+    public static let missingResource = "Un recurso relacionado no está presente."
+}
 public enum FieldState: String, Codable, Sendable { case available, absent, unsupported, unreadable, error }
 public struct Location: Codable, Equatable, Hashable, Sendable {
     public var part: String

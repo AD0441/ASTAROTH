@@ -34,7 +34,7 @@ struct NotebookView: View {
     }
     var body: some View {
         VStack(alignment:.leading,spacing:14) {
-            HStack { Text("Cuaderno de revisión").font(.largeTitle).fontWeight(.semibold); HelpButton(topic:.notebook); Spacer(); Button("Guardar proyecto…",action:workspace.save).disabled(workspace.busy != nil) }
+            HStack { Text("Cuaderno de revisión").font(.largeTitle).fontWeight(.semibold); HelpButton(topic:.notebook); Spacer(); HelpButton(topic:.report); Button("Informe PDF…") { workspace.export("pdf") }.disabled(!workspace.hasExport || workspace.busy != nil); Button("Guardar proyecto…",action:workspace.save).disabled(workspace.busy != nil) }
             Text("Estados y notas manuales, separados de las evidencias. El historial registra cada guardado; los nombres de revisor son declarados.").foregroundStyle(.primary)
             HStack { TextField("Buscar anotaciones",text:$query).textFieldStyle(.roundedBorder); Toggle("Solo marcadores",isOn:$onlyBookmarks) }
             if latest.isEmpty { ContentUnavailableView("Sin anotaciones visibles",systemImage:"book.closed",description:Text("Abre un pasaje o una ficha de evidencia y añade tu revisión.")) }

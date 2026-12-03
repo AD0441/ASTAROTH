@@ -43,6 +43,7 @@ import AstarothCore
                 Button("Calcular matriz", action: workspace.analyzeCorpus).disabled(workspace.subjects.count < 2 || workspace.busy != nil)
                 Button("Comparar", action: workspace.compare).keyboardShortcut("r").disabled(workspace.canCompare == false)
                 Divider()
+                Button("Informe PDF…") { workspace.export("pdf") }.disabled(!workspace.hasExport || workspace.busy != nil)
                 Button("Exportar JSON…") { workspace.export("json") }.disabled(!workspace.hasExport || workspace.busy != nil)
                 Button("Exportar CSV…") { workspace.export("csv") }.disabled(!workspace.hasExport || workspace.busy != nil)
                 Divider()
@@ -66,7 +67,7 @@ struct PreferencesView: View {
             }
             Text("Los documentos se procesan exclusivamente en este Mac. No se utilizan servicios externos ni IA en el análisis.")
                 .font(.callout).foregroundStyle(.secondary)
-            Text("ASTAROTH 0.3.0 · build 4").font(.caption).foregroundStyle(.secondary)
+            Text("ASTAROTH 0.4.0 · build 5").font(.caption).foregroundStyle(.secondary)
         }.padding(24)
     }
 }

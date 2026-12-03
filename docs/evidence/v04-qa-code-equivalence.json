@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "dce0168195b4f0a192b884b16ad8cec853deea76",
+  "compiledUUID": "aeaa78baa31c3d59a6f5b38ec2b18033",
+  "matchingFileSections": 40,
+  "allCompiledSectionsEqual": true,
+  "productionExecutableSHA256": "ae1949a4a91ba6a0b4d6ebaee1ce3c47dcf0d9586e6c6fd075c06cd4f795bd58",
+  "qaSignedExecutableSHA256": "4e98dfb8999de7d941a93507a15a6ba8783434588f3f6aacf863431b9cf18e2e",
+  "difference": "Isolated QA identifier/preferences and ad hoc signature only; compiled file-backed sections identical. Synthetic project only."
+}

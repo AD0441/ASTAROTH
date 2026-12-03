@@ -1,0 +1,5 @@
+Source dce0168195b4f0a192b884b16ad8cec853deea76
+Run https://github.com/AD0441/ASTAROTH/actions/runs/47041842723
+Swift6.2.4, macOS15 Intel CI. Debug82/13 and Release82/13 passed; package, re-extracted strict signature and artifact succeeded.
+First run failed Swift6.2 expression type-checking; variance expression split equivalently, subsequent full CI passed.
+Artifact Intel is separate from local arm64 release.

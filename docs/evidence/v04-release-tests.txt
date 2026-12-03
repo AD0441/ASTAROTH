@@ -1,0 +1,220 @@
+◇ Test run started.
+◇ Suite ReviewRegressionTests started.
+◇ Suite ReviewIntegrityTests started.
+◇ Suite ReviewPDFTests started.
+◇ Suite ComparisonTests started.
+◇ Suite ControlledHistoryTests started.
+◇ Suite VisualComparisonTests started.
+◇ Suite ProjectStoreTests started.
+◇ Suite SourceContextTests started.
+◇ Suite ReportTests started.
+◇ Suite DOCXParserTests started.
+◇ Suite CorpusReportTests started.
+◇ Test retainsCompleteMultipagePassagesHashesAndLatestManualNote() started.
+◇ Suite PassageCorpusTests started.
+◇ Suite ReviewProjectionTests started.
+◇ Test invalidRasterProducesFailure() started.
+◇ Test annotatingRetiredDocumentsStillExportsHistoricalContext() started.
+◇ Test sharedTemplateIsExplainedWithoutErasingIdentifiers() started.
+◇ Test refusesPageAndTextBudgetsInsteadOfReturningPartialPDF() started.
+◇ Test failedOrCancelledExportPreservesDestination() started.
+◇ Test legacyVersionOneExportsReconstructedPassages() started.
+◇ Test acceptedViewDoesNotImplyNoEditing() started.
+◇ Test duplicateFilenamesRemainDistinguishableInMatrixPDF() started.
+◇ Test rasterPreviewIsBoundedAndDoesNotAlterBytes() started.
+◇ Test textDifferencesAreLocatable() started.
+◇ Test copiedParagraphIsLocatedAfterAnExtraParagraph() started.
+◇ Test exactResourcesAndIdentifiersHaveSources() started.
+◇ Test removingWholeReferenceCannotBecomePerfectMatch() started.
+◇ Test independentDocumentsHaveZeroSharedTrigrams() started.
+◇ Test transformationsPreserveCurrentTextNotBinaryIdentity(_:) started.
+◇ Test binaryAndTextIdentityAreDifferent() started.
+◇ Test knownJaccardAndReferenceExclusion() started.
+◇ Test capsInputsAndRetainedMatches() started.
+◇ Test deterministicResultsExcludeAcquisitionIdentifiers() started.
+◇ Test unicodeNormalizationIsCanonical() started.
+◇ Test hyperlinkDoesNotReduceEmbeddedImageCoverage() started.
+◇ Test differentImageDoesNotMatchTheseControls() started.
+◇ Test findsControlledTransformations(_:) started.
+◇ Test emptyUnionIsUnavailable(_:) started.
+◇ Test cancelledIndexDoesNotReturnPartialResult() started.
+◇ Test sameBytesKeepExactIdentityEvenWithoutVisualDetail() started.
+◇ Test roundTripVerifiesBytesAndResults() started.
+◇ Test flatAndInvalidAreUnavailableNotZeroSimilarity() started.
+◇ Test missingRelatedImageKeepsValidResourcesAndPartialCoverage() started.
+◇ Test rejectsTamperedBytes() started.
+◇ Test rejectsAlteredPassageEvenIfJaccardIsIntact() started.
+◇ Test cancelledSaveKeepsPreviousFile() started.
+◇ Test opensActualVersionOneProjectWithoutNewFields() started.
+◇ Test visualResultRoundTripsAndRejectsTampering() started.
+◇ Test corpusErrorIsNotZero() started.
+◇ Test rejectsFutureSchema() started.
+◇ Test cannotAttachHistoryToAnotherEvidence() started.
+◇ Test corpusCancellationIsPropagated() started.
+◇ Test rejectsTamperedResults() started.
+◇ Test opensSelectedRangeBeyondInitialPreview() started.
+◇ Test exportsEveryPairAndManualEventsWithoutEmbeddingOriginalBytes() started.
+◇ Test exportsExactlyTheDisplayedMetricsAndFindings() started.
+◇ Test escapesCSV() started.
+◇ Test originalPunctuationAndDecomposedUnicodeArePreserved() started.
+◇ Test neutralizesCSVFormulas(_:) started.
+◇ Test currentTextAndOriginalHash() started.
+◇ Test revisionsAndHiddenTextAreSeparate() started.
+◇ Test originalRemainsIntact() started.
+◇ Test resolvesMainPartByRelationship() started.
+◇ Test rejectsLimits(_:) started.
+◇ Test case passing 1 argument name → "control-clean" to transformationsPreserveCurrentTextNotBinaryIdentity(_:) started.
+◇ Test case passing 1 argument name → "control-format" to transformationsPreserveCurrentTextNotBinaryIdentity(_:) started.
+◇ Test case passing 1 argument name → "control-repacked" to transformationsPreserveCurrentTextNotBinaryIdentity(_:) started.
+◇ Test oversizedNamespaceCannotAmplifyProvenanceMemory() started.
+◇ Test optionalMissingAndDamagedHaveDistinctStates() started.
+◇ Test case passing 1 argument variant → "scaled" to findsControlledTransformations(_:) started.
+◇ Test case passing 1 argument variant → "jpeg" to findsControlledTransformations(_:) started.
+◇ Test case passing 1 argument variant → "cropped" to findsControlledTransformations(_:) started.
+◇ Test namespacePrefixDoesNotChangeMeaning() started.
+◇ Test cancellationStopsBeforeParsing() started.
+◇ Test case passing 1 argument name → "empty" to emptyUnionIsUnavailable(_:) started.
+◇ Test case passing 1 argument name → "short" to emptyUnionIsUnavailable(_:) started.
+◇ Test detectsMutationDuringAcquisition() started.
+◇ Test customLimitsAreEnforced() started.
+◇ Test rejectsUnsafeOrDamaged(_:) started.
+◇ Test nativeReaderDataRetainsLongPassage() started.
+◇ Test normalizationBeforeSplittingMatchesHistoricalMetric() started.
+◇ Test compactSchemaReconstructsParsedSourceRatherThanPersistingIt() started.
+◇ Test verifiesNewPairCorpusAndManualHistory() started.
+◇ Test refusesOversizedRetainedModelsBeforePublishingCorpus() started.
+◇ Test cappedRepeatedPositionsStillExtendRetainedSeedCompletely() started.
+◇ Test completePassageIsIndependentOfTwoHundredFindingLimit() started.
+◇ Test historyRejectsSecondRootAndFork() started.
+◇ Test joinsOverlappingGramsWithPunctuationAndReference() started.
+◇ Test failedIndexHasExplicitDenominatorAndUnknownExclusions() started.
+◇ Test repeatedPositionsAreBoundedAndDeterministic() started.
+◇ Test reverseNotesCountInPairAndChangedReferenceIsHistorical() started.
+◇ Test referenceGroupsMayBeInSeparateParagraphs() started.
+◇ Test referenceMarkingDoesNotChangeJaccardAndAllMarkedIsNotFullExclusion() started.
+◇ Test corpusMetricsMatchPairEngineWithUnicodeAndReference() started.
+◇ Test cannotJoinAcrossParagraphsOrNonAdjacentCounterparts() started.
+◇ Test metadataUnionRetainsMissingAndOriginalValues() started.
+◇ Test frequencyCountsDocumentsRatherThanOccurrences() started.
+◇ Test unreadableIsNotMisreportedAsAbsent() started.
+◇ Test dimensionsUseExistingEvidenceWithoutChangingMetrics() started.
+◇ Test segmentLookupPrefersExactParagraphOverNestedInsertion() started.
+◇ Test identifierOccurrencesAreGroupedByKindAndOriginalValue() started.
+◇ Test resourcesUseExactHashWithoutInferringVisualEquivalence() started.
+◇ Test opensLegacySchemaOneExample() started.
+◇ Test case passing 1 argument value → "=1+1" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "+SUM(A1)" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "-2+3" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "@formula" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "  =1" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "	text" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "
+◇ Test case passing 1 argument value → "
+✔ Test acceptedViewDoesNotImplyNoEditing() passed after 0.428 seconds.
+✔ Test sharedTemplateIsExplainedWithoutErasingIdentifiers() passed after 0.428 seconds.
+✔ Test textDifferencesAreLocatable() passed after 0.428 seconds.
+✔ Test copiedParagraphIsLocatedAfterAnExtraParagraph() passed after 0.428 seconds.
+✔ Test exactResourcesAndIdentifiersHaveSources() passed after 0.428 seconds.
+✔ Test removingWholeReferenceCannotBecomePerfectMatch() passed after 0.435 seconds.
+✔ Test independentDocumentsHaveZeroSharedTrigrams() passed after 0.442 seconds.
+◇ Test case passing 1 argument name → "deep" to rejectsLimits(_:) started.
+◇ Test case passing 1 argument name → "bomb" to rejectsLimits(_:) started.
+✔ Test transformationsPreserveCurrentTextNotBinaryIdentity(_:) with 3 test cases passed after 0.452 seconds.
+✔ Test invalidRasterProducesFailure() passed after 0.459 seconds.
+✔ Test knownJaccardAndReferenceExclusion() passed after 0.464 seconds.
+✔ Test binaryAndTextIdentityAreDifferent() passed after 0.464 seconds.
+✔ Test capsInputsAndRetainedMatches() passed after 0.464 seconds.
+✔ Test unicodeNormalizationIsCanonical() passed after 0.464 seconds.
+✔ Test hyperlinkDoesNotReduceEmbeddedImageCoverage() passed after 0.473 seconds.
+✔ Test differentImageDoesNotMatchTheseControls() passed after 0.473 seconds.
+✔ Test deterministicResultsExcludeAcquisitionIdentifiers() passed after 0.473 seconds.
+✔ Test findsControlledTransformations(_:) with 3 test cases passed after 0.473 seconds.
+✔ Test sameBytesKeepExactIdentityEvenWithoutVisualDetail() passed after 0.475 seconds.
+✔ Test emptyUnionIsUnavailable(_:) with 2 test cases passed after 0.475 seconds.
+✔ Test roundTripVerifiesBytesAndResults() passed after 0.475 seconds.
+✔ Test rejectsTamperedBytes() passed after 0.476 seconds.
+✔ Test missingRelatedImageKeepsValidResourcesAndPartialCoverage() passed after 0.476 seconds.
+✔ Test flatAndInvalidAreUnavailableNotZeroSimilarity() passed after 0.478 seconds.
+✔ Test rejectsAlteredPassageEvenIfJaccardIsIntact() passed after 0.478 seconds.
+◇ Test case passing 1 argument name → "traversal" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "absolute" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "symlink" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "duplicate" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "encrypted" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "xxe" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "xxe-utf16" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "malformed" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "crc" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "truncated" to rejectsUnsafeOrDamaged(_:) started.
+✔ Test rejectsFutureSchema() passed after 0.484 seconds.
+✔ Test cannotAttachHistoryToAnotherEvidence() passed after 0.484 seconds.
+✔ Test opensActualVersionOneProjectWithoutNewFields() passed after 0.484 seconds.
+✔ Test rejectsTamperedResults() passed after 0.584 seconds.
+✔ Test opensSelectedRangeBeyondInitialPreview() passed after 0.587 seconds.
+✔ Test exportsEveryPairAndManualEventsWithoutEmbeddingOriginalBytes() passed after 0.601 seconds.
+✔ Test exportsExactlyTheDisplayedMetricsAndFindings() passed after 0.603 seconds.
+✔ Test escapesCSV() passed after 0.602 seconds.
+✔ Test originalPunctuationAndDecomposedUnicodeArePreserved() passed after 0.603 seconds.
+✔ Test neutralizesCSVFormulas(_:) with 8 test cases passed after 0.601 seconds.
+✔ Test currentTextAndOriginalHash() passed after 0.506 seconds.
+✔ Test revisionsAndHiddenTextAreSeparate() passed after 0.506 seconds.
+✔ Test originalRemainsIntact() passed after 0.501 seconds.
+✔ Test resolvesMainPartByRelationship() passed after 0.494 seconds.
+✔ Test rejectsLimits(_:) with 2 test cases passed after 0.494 seconds.
+✔ Test rasterPreviewIsBoundedAndDoesNotAlterBytes() passed after 0.603 seconds.
+✔ Test oversizedNamespaceCannotAmplifyProvenanceMemory() passed after 0.476 seconds.
+✔ Test optionalMissingAndDamagedHaveDistinctStates() passed after 0.362 seconds.
+✔ Test namespacePrefixDoesNotChangeMeaning() passed after 0.323 seconds.
+✔ Test detectsMutationDuringAcquisition() passed after 0.289 seconds.
+✔ Test customLimitsAreEnforced() passed after 0.272 seconds.
+✔ Test rejectsUnsafeOrDamaged(_:) with 10 test cases passed after 0.265 seconds.
+✔ Test visualResultRoundTripsAndRejectsTampering() passed after 0.604 seconds.
+✔ Test normalizationBeforeSplittingMatchesHistoricalMetric() passed after 0.230 seconds.
+✔ Test compactSchemaReconstructsParsedSourceRatherThanPersistingIt() passed after 0.229 seconds.
+✔ Test nativeReaderDataRetainsLongPassage() passed after 0.230 seconds.
+✔ Test verifiesNewPairCorpusAndManualHistory() passed after 0.230 seconds.
+✔ Test cappedRepeatedPositionsStillExtendRetainedSeedCompletely() passed after 0.230 seconds.
+✔ Test completePassageIsIndependentOfTwoHundredFindingLimit() passed after 0.229 seconds.
+✔ Test historyRejectsSecondRootAndFork() passed after 0.229 seconds.
+✔ Test annotatingRetiredDocumentsStillExportsHistoricalContext() passed after 0.605 seconds.
+✔ Test duplicateFilenamesRemainDistinguishableInMatrixPDF() passed after 0.605 seconds.
+✔ Test repeatedPositionsAreBoundedAndDeterministic() passed after 0.230 seconds.
+✔ Test joinsOverlappingGramsWithPunctuationAndReference() passed after 0.230 seconds.
+✔ Test reverseNotesCountInPairAndChangedReferenceIsHistorical() passed after 0.230 seconds.
+✔ Test referenceGroupsMayBeInSeparateParagraphs() passed after 0.206 seconds.
+✔ Test referenceMarkingDoesNotChangeJaccardAndAllMarkedIsNotFullExclusion() passed after 0.193 seconds.
+✔ Test corpusErrorIsNotZero() passed after 0.605 seconds.
+✔ Test cannotJoinAcrossParagraphsOrNonAdjacentCounterparts() passed after 0.193 seconds.
+✔ Test metadataUnionRetainsMissingAndOriginalValues() passed after 0.193 seconds.
+✔ Test unreadableIsNotMisreportedAsAbsent() passed after 0.193 seconds.
+✔ Test dimensionsUseExistingEvidenceWithoutChangingMetrics() passed after 0.193 seconds.
+✔ Test frequencyCountsDocumentsRatherThanOccurrences() passed after 0.193 seconds.
+✔ Test segmentLookupPrefersExactParagraphOverNestedInsertion() passed after 0.193 seconds.
+✔ Test identifierOccurrencesAreGroupedByKindAndOriginalValue() passed after 0.193 seconds.
+✔ Test resourcesUseExactHashWithoutInferringVisualEquivalence() passed after 0.193 seconds.
+✔ Suite ComparisonTests passed after 0.606 seconds.
+✔ Test failedOrCancelledExportPreservesDestination() passed after 0.606 seconds.
+✔ Test cancelledIndexDoesNotReturnPartialResult() passed after 0.605 seconds.
+✔ Test cancelledSaveKeepsPreviousFile() passed after 0.605 seconds.
+✔ Test corpusCancellationIsPropagated() passed after 0.605 seconds.
+✔ Suite SourceContextTests passed after 0.606 seconds.
+✔ Suite CorpusReportTests passed after 0.606 seconds.
+✔ Suite ReportTests passed after 0.606 seconds.
+✔ Suite ControlledHistoryTests passed after 0.606 seconds.
+✔ Test cancellationStopsBeforeParsing() passed after 0.325 seconds.
+✔ Suite VisualComparisonTests passed after 0.606 seconds.
+✔ Suite ReviewIntegrityTests passed after 0.606 seconds.
+✔ Suite ReviewProjectionTests passed after 0.606 seconds.
+✔ Suite ProjectStoreTests passed after 0.606 seconds.
+✔ Suite DOCXParserTests passed after 0.606 seconds.
+✔ Test opensLegacySchemaOneExample() passed after 0.188 seconds.
+✔ Test corpusMetricsMatchPairEngineWithUnicodeAndReference() passed after 0.202 seconds.
+✔ Suite PassageCorpusTests passed after 0.614 seconds.
+✔ Test retainsCompleteMultipagePassagesHashesAndLatestManualNote() passed after 0.656 seconds.
+✔ Test failedIndexHasExplicitDenominatorAndUnknownExclusions() passed after 0.345 seconds.
+✔ Test refusesPageAndTextBudgetsInsteadOfReturningPartialPDF() passed after 0.765 seconds.
+✔ Test legacyVersionOneExportsReconstructedPassages() passed after 0.918 seconds.
+✔ Suite ReviewPDFTests passed after 0.919 seconds.
+✔ Test refusesOversizedRetainedModelsBeforePublishingCorpus() passed after 2.901 seconds.
+✔ Suite ReviewRegressionTests passed after 3.277 seconds.
+✔ Test run with 82 tests in 13 suites passed after 3.277 seconds.

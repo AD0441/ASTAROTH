@@ -58,7 +58,13 @@ public enum ReportExporter {
         return Data((rows.map { $0.map(csvCell).joined(separator:",") }.joined(separator:"\r\n")+"\r\n").utf8)
     }
     @concurrent public static func write(_ project:Project,to url:URL,format:String) async throws {
-        let data=try format == "csv" ? csv(project) : json(project)
+        let data:Data
+        switch format {
+        case "csv":data=try csv(project)
+        case "json":data=try json(project)
+        case "pdf":data=try ReviewPDF.data(project)
+        default:throw AstarothError.invalid("formato de informe no compatible")
+        }
         try Task.checkCancellation()
         let scope=url.startAccessingSecurityScopedResource();defer { if scope { url.stopAccessingSecurityScopedResource() } }
         try data.write(to:url,options:.atomic)

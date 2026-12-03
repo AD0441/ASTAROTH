@@ -28,7 +28,7 @@ public enum ReviewDimension: String, CaseIterable, Identifiable, Sendable {
         case .structure: "Bloques en orden y estilos explícitos. No compara el diseño visual de Word."
         case .metadata: "Propiedades declaradas, valores originales y procedencia; sin autoría verificada."
         case .identifiers: "RSID, paraId y textId observados; no reconstruye sesiones ni atribuye rareza."
-        case .resources: "Identidad exacta por SHA-256. No compara apariencia ni abre contenido incorporado."
+        case .resources: "Identidad exacta por SHA-256 y candidatos de parecido visual. No se abren enlaces externos."
         case .editing: "Inserciones, eliminaciones, oculto explícito y autores declarados. No es historial completo."
         }
     }
