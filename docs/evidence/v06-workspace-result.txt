@@ -1,0 +1,1 @@
+PASS: preferencias compartidas; rangos/visual preservados al repetir; cancelación atómica; cambio a Word con cobertura; notas y reapertura; estado de fuentes impide datos de otra hoja y ausencias falsas durante carga/error.

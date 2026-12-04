@@ -1,0 +1,83 @@
+{
+  "run": 47183801554,
+  "source": "a5109a8b68ebd4f4a989e1687c69944155c735db",
+  "url": "https://github.com/AD0441/ASTAROTH/actions/runs/47183801554",
+  "jobs": [
+    {
+      "id": 144530051152,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47183801554,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Debug tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Release tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build local archive",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify archive after extraction",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ],
+  "logEvidence": [
+    "2026-12-03T19:20:33.4788000Z Apple Swift version 6.2.4 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)",
+    "2026-12-03T19:24:07.3817120Z ✔ Test run with 130 tests in 20 suites passed after 18.770 seconds.",
+    "2026-12-03T19:28:05.5517910Z ✔ Test run with 130 tests in 20 suites passed after 9.837 seconds.",
+    "2026-12-03T19:31:10.5086470Z \u001b[36;1mcodesign --verify --deep --strict \"$VERIFY_DIR/Astaroth.app\"\u001b[0m"
+  ]
+}

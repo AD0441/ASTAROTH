@@ -1,4 +1,14 @@
-# Estado · 0.5.0 build 6 · 2026-12-03
+# Estado · 0.6.0 build 7 · 2026-12-04
+
+Implementados: dashboard compacto con preferencias compartidas con matriz; fuentes A/B; cobertura de palabras por documento, con base propia y exclusión de referencia; rangos Excel de igual tamaño, hasta 20 × 20 posiciones. Los rangos muestran valores guardados, fórmulas exactas y patrones locales por separado. Se conservan y verifican contra originales al reabrir. Los proyectos históricos sin estos campos siguen siendo legibles; no se inventan resultados pendientes.
+
+130 pruebas / 20 suites Debug y Release locales y en [CI Swift 6.2.4](https://github.com/AD0441/ASTAROTH/actions/runs/47183801554). Revisión independiente de corrección aprobada tras distinguir caché vacía de caché ausente y carga de fuentes de ausencia de celda. Mutación significativa detectada y arnés Workspace aprobado. Dos ejemplos sintéticos con PDF/JSON/CSV. [Contrato y límites](RELEASE_0_6.md).
+
+App instalada en `/Applications/Astaroth.app`, con respaldo anterior. Firma estricta válida y ejecutable idéntico al ZIP reextraído. Firma ad hoc, sin notarización. La entrada PDF/OCR, calibración académica y aceptación integral de teclado/VoiceOver siguen pendientes. El resultado orienta revisión humana, sin certificar plagio. Revisión visual y cierre de publicación en [VALIDATION](VALIDATION.md).
+
+## Estado histórico 0.5
+
+### 0.5.0 build 6 · 2026-12-03
 
 Excel/XLSX y Resumen global implementados dentro de la ampliación autorizada. Se conservan originales y hashes; hojas/celdas, valores guardados, fórmulas y sus fuentes. Tres métricas independientes: valores tipados exactos, fórmulas normales exactas y patrones locales A1 acotados. Sin ejecutar fórmulas ni vínculos. Una caché puede estar desactualizada. La referencia del mismo formato ajusta cada método; un par DOCX/XLSX se declara no comparable.
 

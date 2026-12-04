@@ -1,0 +1,6 @@
+Mutación temporal: retirar && !template[i] del numerador ajustado. Restaurada antes de las suites completas.
+✘ Test referenceExcludesPositionsFromBothNumeratorAndDenominator() recorded an issue at TextCoverageTests.swift:27:9: Expectation failed: result.left.sharedOutsideReference==2 && result.left.adjustedDenominator==2
+✘ Test referenceExcludesPositionsFromBothNumeratorAndDenominator() recorded an issue at TextCoverageTests.swift:28:9: Expectation failed: result.left.adjustedScore == 1
+✘ Test referenceExcludesPositionsFromBothNumeratorAndDenominator() failed after 0.039 seconds with 2 issues.
+✘ Suite TextCoverageTests failed after 0.040 seconds with 2 issues.
+✘ Test run with 1 test in 1 suite failed after 0.040 seconds with 2 issues.

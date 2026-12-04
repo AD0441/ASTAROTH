@@ -1,0 +1,14 @@
+{
+  "source": "a5109a8b68ebd4f4a989e1687c69944155c735db",
+  "version": "0.6.0",
+  "build": "7",
+  "architecture": "arm64",
+  "zipSHA256": "98e671c5cdc661e997e02e5061e2557995fe5c1e71e41e0d4013d82ece3753c0",
+  "executableSHA256": "e63b2fe45260690564a83b6d6c47c50d4a7fe3a194c6eb88d3f5c4294854117e",
+  "installedExecutableSHA256": "e63b2fe45260690564a83b6d6c47c50d4a7fe3a194c6eb88d3f5c4294854117e",
+  "strictSignatureAfterExtraction": true,
+  "strictInstalledSignature": true,
+  "installedPath": "/Applications/Astaroth.app",
+  "signature": "ad hoc; no Developer ID/notarization",
+  "verifiedAt": "2026-12-04 America/Santiago"
+}

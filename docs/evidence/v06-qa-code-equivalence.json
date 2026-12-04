@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "a5109a8b68ebd4f4a989e1687c69944155c735db",
+  "compiledUUID": "ca48170a328f311095ed2d071763e10d",
+  "matchingFileSections": 40,
+  "allCompiledSectionsEqual": true,
+  "productionExecutableSHA256": "e63b2fe45260690564a83b6d6c47c50d4a7fe3a194c6eb88d3f5c4294854117e",
+  "difference": "QA identifier/ad hoc signature differ; compiled file-backed sections match. Own synthetic cases and isolated preferences."
+}
