@@ -4,12 +4,13 @@ import AstarothAnalysis
 
 struct SpreadsheetMetricsView:View {
     let metrics:SpreadsheetMetrics
-    @State private var adjusted=false
+    let workspace:Workspace
+    private var adjusted:Bool {workspace.reviewAdjusted && metrics.adjustedValues != nil}
     var body:some View {
         VStack(alignment:.leading,spacing:12) {
-            HStack { Text("Coincidencias Excel").font(.title2).fontWeight(.semibold);HelpButton(topic:.spreadsheet);Spacer();Toggle("Ajustado por referencia",isOn:$adjusted).disabled(metrics.adjustedValues == nil) }
+            HStack { Text("Coincidencias Excel").font(.title2).fontWeight(.semibold);HelpButton(topic:.spreadsheet);Spacer();Toggle("Ajustar por referencia",isOn:Binding(get:{adjusted},set:{workspace.reviewAdjusted=$0})).disabled(metrics.adjustedValues == nil) }
             Grid(alignment:.leading,horizontalSpacing:20,verticalSpacing:8) {
-                GridRow { Text("Método");Text("Jaccard");Text("Compartidos / unión");Text("Excluidos A / B") }.font(.caption)
+                GridRow { Text("Método");Text("Coincidencia de grupos");Text("Compartidos / unión");Text("Excluidos A / B") }.font(.caption)
                 row("Valores guardados",adjusted ? metrics.adjustedValues:metrics.values)
                 row("Fórmulas exactas",adjusted ? metrics.adjustedFormulas:metrics.formulas)
                 row("Patrones de referencias locales",adjusted ? metrics.adjustedShifted:metrics.shifted)
@@ -32,15 +33,24 @@ struct SpreadsheetComparisonView:View {
     private var findings:[Finding] { workspace.comparison?.findings.filter { ReviewDimension.spreadsheet.includes($0) } ?? [] }
     private var selection:Binding<String?> { Binding(get:{findings.first { $0.id==workspace.selectedFindingID }?.id ?? findings.first?.id},set:{value in if workspace.commitReviewDraft() {workspace.selectedFindingID=value;workspace.reviewDraft=nil} }) }
     var body:some View {
-        VStack(alignment:.leading,spacing:12) {
-            if let metrics=workspace.comparison?.spreadsheet { SpreadsheetMetricsView(metrics:metrics).padding(20) }
+        VStack(alignment:.leading,spacing:0) {
+            Picker("Revisión Excel",selection:$workspace.rangeMode) {Text("Evidencias").tag(false);Text("Comparar rangos").tag(true)}.pickerStyle(.segmented).fixedSize().padding(.vertical,8)
+            if workspace.rangeMode {SpreadsheetRangeView(workspace:workspace)}
+            else {evidence}
+        }
+    }
+    private var evidence:some View {
+        VStack(alignment:.leading,spacing:8) {
+            if let metrics=workspace.comparison?.spreadsheet {
+                DisclosureGroup("Coincidencias de valores, fórmulas y patrones") {SpreadsheetMetricsView(metrics:metrics,workspace:workspace)}.padding(.horizontal,20).padding(.vertical,6)
+            }
             if findings.isEmpty { ContentUnavailableView("Sin coincidencias Excel retenidas",systemImage:"tablecells",description:Text("Revisa los valores y fórmulas originales en Documentos. N/D y cero tienen significados distintos.")) }
             else {
                 HSplitView {
                     List(findings,selection:selection) { finding in
                         VStack(alignment:.leading,spacing:5) {
                             Text(finding.dimension).font(.caption)
-                            Text(finding.sources.first?.value ?? finding.description).lineLimit(3)
+                            Text(finding.sources.first?.occurrences?.first?.value ?? finding.sources.first?.value ?? finding.description).lineLimit(3)
                         }.tag(finding.id).padding(.vertical,5)
                     }.frame(minWidth:170,idealWidth:215,maxWidth:280)
                     if let finding=findings.first(where:{$0.id==workspace.selectedFindingID}) ?? findings.first { FindingDetail(finding:finding,workspace:workspace).frame(minWidth:350) }
@@ -70,7 +80,7 @@ struct SpreadsheetCellsView:View {
                 TableColumn("Celda",value:\.address).width(min:60,ideal:75)
                 TableColumn("Valor guardado") { Text(String(($0.value ?? "Sin valor legible").prefix(2000))).lineLimit(3).textSelection(.enabled) }
                 TableColumn("Fórmula original") { Text(String(($0.formula ?? "Sin fórmula").prefix(2000))).lineLimit(3).textSelection(.enabled) }
-                TableColumn("Detalle") { cell in Text("Tipo \(cell.kind) · estilo \(cell.styleIndex.map(String.init) ?? "base")"+(cell.hidden ? " · oculta":"")+(cell.formulaKind.map {" · "+$0} ?? "")).font(.caption) }
+                TableColumn("Detalle") { cell in Text(SpreadsheetCellLabel.detail(cell)).font(.caption).help(SpreadsheetCellLabel.detail(cell)) }
                 TableColumn("") { cell in Button("Origen") { showSource(cell.source) } }.width(65)
             }.frame(height:380)
             Text("\(shown.count) de \(total) celdas coincidentes visibles; hasta 1000 filas y 2000 caracteres por campo. El proyecto conserva lo extraído y el origen permite leer el XML.").font(.caption)

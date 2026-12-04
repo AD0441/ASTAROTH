@@ -25,3 +25,17 @@ Abre `Corpus-Excel-sintetico.astaroth`: cuatro XLSX, dos DOCX y una referencia X
 [PDF del ejemplo](Corpus-Excel-sintetico.pdf), JSON y CSV contiguos incluyen resumen global, métodos, denominadores, hojas/celdas y últimas notas. Son controles OOXML programáticos propios, sin atribuir autoría Microsoft Excel ni compatibilidad amplia con todos los editores. Los resultados guardados de fórmulas son cachés artificiales; ASTAROTH no los recalcula. El recurso de control se inventaría en `xl/media` sin afirmar su colocación visual en una hoja.
 
 Regenerar: `python3 script/make_xlsx_fixtures.py` (requiere los controles DOCX/visuales existentes), después `swift run AstarothBench --xlsx-example Tests/AstarothTests/Fixtures docs/examples/Corpus-Excel-sintetico.astaroth`. Los ejemplos históricos se conservan.
+
+## Revisión localizada 0.6
+
+[Revision-06-Word.astaroth](Revision-06-Word.astaroth): tres sujetos y una referencia. El par activo comparte 18/18 palabras en A (100 %) y 18/20 en B (90 %). Excluir nueve palabras de referencia por lado deja 9/9 (100 %) y 9/11 (81,82 %). Jaccard tiene otra base. Las dos palabras de párrafos cortos en B cuentan en su denominador, sin generar grupos comparables.
+
+[Revision-06-Excel.astaroth](Revision-06-Excel.astaroth): cuatro XLSX, dos DOCX y referencia XLSX. El par activo compara A1:C3 con A4:C6: ocho valores guardados iguales y una posición sin valores por lado, con fórmulas desplazadas y nota artificial. No se recalculan fórmulas ni se demuestra equivalencia matemática. Controles OOXML programáticos propios, sin atribuir autoría Excel.
+
+PDF, JSON y CSV contiguos. Todos sus textos, personas, fechas, documentos y notas son sintéticos; no contienen trabajos académicos privados ni validan detección de plagio. Regenerar desde los controles del repositorio:
+
+```sh
+swift run AstarothBench --review-workspace-examples Tests/AstarothTests/Fixtures /private/tmp/astaroth-v06-examples
+```
+
+Los ejemplos anteriores se conservan para compatibilidad histórica.

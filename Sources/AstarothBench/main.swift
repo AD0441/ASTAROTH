@@ -8,6 +8,41 @@ import AstarothReports
 
 @main enum AstarothBenchmark {
     static func main() async throws {
+        if CommandLine.arguments.count==4,CommandLine.arguments[1]=="--review-workspace-examples" {
+            let folder=URL(fileURLWithPath:CommandLine.arguments[2]),output=URL(fileURLWithPath:CommandLine.arguments[3])
+            try FileManager.default.createDirectory(at:output,withIntermediateDirectories:true)
+            for kind in ["Word","Excel"] {
+                let excel=kind=="Excel"
+                var project=Project(name:"Revisión sintética 0.6 · "+kind)
+                project.schema=excel ? 3:2
+                let names=excel ? ["xlsx-base.xlsx","xlsx-shifted.xlsx","xlsx-different.xlsx","xlsx-copy.xlsx","a.docx","b.docx"]:["control-base.docx","control-copy.docx","control-independent.docx"]
+                for name in names {project.documents.append(try await DocumentImporter.acquire(folder.appendingPathComponent(name),role:.subject))}
+                let referenceName=excel ? "xlsx-reference.xlsx":"control-reference.docx"
+                project.documents.append(try await DocumentImporter.acquire(folder.appendingPathComponent(referenceName),role:.reference))
+                let a=project.documents[0],b=project.documents[1],reference=project.documents.last!
+                var pair=PairAnalysis(leftID:a.id,rightID:b.id,comparison:try await ComparisonEngine.compare(a,b,reference:reference),passages:try await PassageEngine.analyze(a,b,reference:reference))
+                pair.textCoverage=try await TextCoverageEngine.analyze(a,b,reference:reference)
+                if excel {
+                    let sa=SpreadsheetSelection(sheetPart:a.parsed.workbook!.sheets[0].part,range:"A1:C3"),sb=SpreadsheetSelection(sheetPart:b.parsed.workbook!.sheets[0].part,range:"A4:C6")
+                    pair.rangeComparison=try await SpreadsheetRangeEngine.analyze(a,b,leftSelection:sa,rightSelection:sb)
+                    let x=try await VisualIndexBuilder.build(a),y=try await VisualIndexBuilder.build(b)
+                    pair.visual=try await VisualComparisonEngine.compare(x,y)
+                }
+                project.activePair=pair;project.corpus=try await CorpusEngine.analyze(Array(project.documents.dropLast()),reference:reference)
+                let target=excel ? pair.comparison.findings.first(where:{$0.dimension=="Referencias Excel"})?.id:pair.passages.passages.first?.id
+                if let target {
+                    let context=ReviewContext(leftID:a.id,rightID:b.id,leftHash:a.sha256,rightHash:b.sha256,referenceHash:reference.sha256,targetID:target,title:"Control artificial · revisión 0.6")
+                    project.reviewEvents=[ReviewEvent(context:context,previousID:nil,status:.contrast,note:"Corpus artificial para comprobar fuentes A/B y métodos separados. No representa trabajos académicos reales.",bookmarked:true,author:"Revisor sintético")]
+                }
+                project.lastRunAt=Date()
+                let file=output.appendingPathComponent("Revision-06-"+kind+".astaroth")
+                try await ProjectStore.save(project,to:file)
+                guard try await ProjectStore.open(file)==project else {throw AstarothError.integrity}
+                for format in ["pdf","json","csv"] {try await ReportExporter.write(project,to:file.deletingPathExtension().appendingPathExtension(format),format:format)}
+                print("PASS: "+kind+" · guardado/reapertura, fuentes y PDF/JSON/CSV verificados.")
+            }
+            return
+        }
         if CommandLine.arguments.count == 4,CommandLine.arguments[1]=="--xlsx-example" {
             let folder=URL(fileURLWithPath:CommandLine.arguments[2]),destination=URL(fileURLWithPath:CommandLine.arguments[3])
             var project=Project(name:"ASTAROTH 0.5 · Corpus sintético Excel");project.schema=3

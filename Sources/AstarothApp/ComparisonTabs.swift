@@ -55,8 +55,8 @@ struct ComparisonOverview: View {
                 DocumentPairSummary(workspace: workspace)
                 HStack { LabeledContent("Identidad binaria", value: comparison.binaryEqual ? "Mismos bytes adquiridos" : "Archivos binariamente distintos"); HelpButton(topic: .identity) }
                 Divider()
-                if let metrics=comparison.spreadsheet { SpreadsheetMetricsView(metrics:metrics) }
-                else { Text("Similitud textual").font(.title2).fontWeight(.semibold);TextMetricChart(comparison:comparison) }
+                if let metrics=comparison.spreadsheet { SpreadsheetMetricsView(metrics:metrics,workspace:workspace) }
+                else { TextCoverageView(workspace:workspace,compact:false);Text("Similitud textual").font(.title2).fontWeight(.semibold);TextMetricChart(comparison:comparison) }
                 Divider()
                 DimensionCoverageTable(workspace: workspace)
                 ProjectIssues(documents: workspace.project.documents, errors: workspace.project.errors)

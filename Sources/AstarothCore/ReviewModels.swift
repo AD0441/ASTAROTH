@@ -44,6 +44,8 @@ public struct PassageReport: Codable, Equatable, Sendable {
     }
 }
 public struct PairAnalysis: Codable, Equatable, Sendable {
+    public var textCoverage:TextCoverageReport?
+    public var rangeComparison:SpreadsheetRangeReport?
     public var leftID: UUID
     public var rightID: UUID
     public var comparison: Comparison

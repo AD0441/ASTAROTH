@@ -41,7 +41,7 @@ public enum ReportExporter {
             row.spreadsheet=c.spreadsheet;pairs=[row]
         }
         guard !pairs.isEmpty else { throw AstarothError.invalid("no hay pares calculados para CSV; exporta el cuaderno mediante JSON") }
-        let header=["proyecto","documento_A","documento_B","hash_A","hash_B","identidad_binaria","3gramas_comunes","3gramas_union","jaccard_bruto","jaccard_ajustado","excluidos_A","excluidos_B","metodo","limites","estado_par","anotaciones_manuales","formato_A","formato_B","excel_valores","excel_valores_ajustados","excel_formulas","excel_formulas_ajustadas","excel_patrones_a1","excel_patrones_ajustados","excel_cobertura_parcial"]
+        let header=["proyecto","documento_A","documento_B","hash_A","hash_B","identidad_binaria","3gramas_comunes","3gramas_union","jaccard_bruto","jaccard_ajustado","excluidos_A","excluidos_B","metodo","limites","estado_par","anotaciones_manuales","formato_A","formato_B","excel_valores","excel_valores_ajustados","excel_formulas","excel_formulas_ajustadas","excel_patrones_a1","excel_patrones_ajustados","excel_cobertura_parcial","cobertura_palabras_metodo","palabras_compartidas_A","palabras_base_A","palabras_compartidas_B","palabras_base_B","cobertura_palabras_A","cobertura_palabras_B","palabras_referencia_A","palabras_referencia_B","cobertura_palabras_ajustada_A","cobertura_palabras_ajustada_B","rango_metodo","rango_A","rango_B","rango_posiciones","rango_valores_iguales","rango_formulas_iguales","rango_patrones_iguales"]
         let limitations="Grupos únicos de tres palabras; no autoría ni infracción. Frecuencia no descontada. Anotaciones manuales separadas de evidencias."
         var rows=[header]
         for pair in pairs {
@@ -59,6 +59,20 @@ public enum ReportExporter {
             let sheet=pair.spreadsheet
             func score(_ value:TextMetric?)->String { value?.score.map { String($0) } ?? "no disponible" }
             row += [a?.format ?? "",b?.format ?? "",score(sheet?.values),score(sheet?.adjustedValues),score(sheet?.formulas),score(sheet?.adjustedFormulas),score(sheet?.shifted),score(sheet?.adjustedShifted),sheet.map { String($0.partial) } ?? "no aplicable"]
+            let active=project.activePair
+            let direct=active?.leftID==pair.leftID && active?.rightID==pair.rightID
+            let reverse=active?.leftID==pair.rightID && active?.rightID==pair.leftID
+            let coverage=(direct || reverse) ? active?.textCoverage:nil
+            let leftCoverage=reverse ? coverage?.right:coverage?.left,rightCoverage=reverse ? coverage?.left:coverage?.right
+            func number(_ value:Int?)->String {value.map {String($0)} ?? ""}
+            func fraction(_ value:Double?)->String {value.map {String($0)} ?? "no disponible"}
+            row += [coverage?.method ?? "",number(leftCoverage?.sharedWords),number(leftCoverage?.words),number(rightCoverage?.sharedWords),number(rightCoverage?.words)]
+            row += [coverage == nil ? "":fraction(leftCoverage?.score),coverage == nil ? "":fraction(rightCoverage?.score),number(leftCoverage?.referenceWords),number(rightCoverage?.referenceWords)]
+            row += [coverage == nil ? "":fraction(leftCoverage?.adjustedScore),coverage == nil ? "":fraction(rightCoverage?.adjustedScore)]
+            let range=(direct || reverse) ? active?.rangeComparison:nil
+            let rangeA=reverse ? range?.rightSelection:range?.leftSelection,rangeB=reverse ? range?.leftSelection:range?.rightSelection
+            row += [range?.method ?? "",rangeA.map {$0.sheetPart+"!"+$0.range} ?? "",rangeB.map {$0.sheetPart+"!"+$0.range} ?? "",number(range?.cells.count)]
+            row += [number(range?.cells.filter {$0.value == .equal}.count),number(range?.cells.filter {$0.formula == .equal}.count),number(range?.cells.filter {$0.pattern == .equal}.count)]
             rows.append(row)
         }
         return Data((rows.map { $0.map(csvCell).joined(separator:",") }.joined(separator:"\r\n")+"\r\n").utf8)

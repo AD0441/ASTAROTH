@@ -4,123 +4,127 @@ import AstarothAnalysis
 
 struct GlobalDashboard:View {
     @Bindable var workspace:Workspace
-    @State private var metric:ReviewMetric = .text
-    @State private var adjusted=false
     @State private var query=""
-    @State private var format="Todos"
     @State private var attentionFirst=true
     @State private var onlyBookmarks=false
-    private var summary:GlobalReview { GlobalReview.build(workspace.project) }
     private func rows(_ summary:GlobalReview)->[GlobalReviewRow] {
         summary.rows.filter { row in
-            (format=="Todos" || row.format==format) && (!onlyBookmarks || row.bookmarks>0) && (query.isEmpty || (row.leftName+" "+row.rightName).localizedCaseInsensitiveContains(query))
+            (workspace.reviewFormat=="Todos" || row.format==workspace.reviewFormat) && (!onlyBookmarks || row.bookmarks>0) && (query.isEmpty || (row.leftName+" "+row.rightName).localizedCaseInsensitiveContains(query))
         }.sorted { a,b in
-            if attentionFirst,a.contrast != b.contrast { return a.contrast>b.contrast }
-            let x=metric.metric(a,adjusted:adjusted)?.score,y=metric.metric(b,adjusted:adjusted)?.score
-            if x != y { return (x ?? -1)>(y ?? -1) }
+            if attentionFirst,a.contrast != b.contrast {return a.contrast>b.contrast}
+            let x=workspace.reviewMetric.metric(a,adjusted:workspace.effectiveReviewAdjustment)?.score
+            let y=workspace.reviewMetric.metric(b,adjusted:workspace.effectiveReviewAdjustment)?.score
+            if x != y {return (x ?? -1)>(y ?? -1)}
             return (a.leftName,a.rightName,a.id)<(b.leftName,b.rightName,b.id)
         }
     }
     var body:some View {
-        let summary=self.summary
-        ScrollView {
-            VStack(alignment:.leading,spacing:20) {
-                HStack(alignment:.top) {
-                    Text("Resumen global").font(.largeTitle).fontWeight(.semibold)
-                    HelpButton(topic:.global)
-                    Spacer()
-                    Button("Guardar…",action:workspace.save).disabled(workspace.busy != nil)
-                    Menu("Exportar") {
-                        Button("Informe PDF…") { workspace.export("pdf") }
-                        Button("Evidencias JSON…") { workspace.export("json") }
-                        Button("Matriz CSV…") { workspace.export("csv") }
-                    }.fixedSize().disabled(!workspace.hasExport || workspace.busy != nil)
-                }
-                TextField("Nombre del proyecto",text:Binding(get:{workspace.project.name},set:{workspace.rename($0)})).textFieldStyle(.roundedBorder).frame(maxWidth:490).disabled(workspace.busy != nil)
-                Text("Coincidencias por método y atención marcada por el revisor. Abre cada par para comprobar sus fuentes.").font(.title3)
-                Grid(alignment:.leading,horizontalSpacing:24,verticalSpacing:10) {
-                    GridRow { Text("Archivos");Text("\(summary.docx) DOCX · \(summary.xlsx) XLSX").monospacedDigit() }
-                    GridRow { Text("Pares compatibles");Text("\(summary.calculated) calculados de \(summary.comparable) · \(summary.pending) pendientes").monospacedDigit() }
-                    GridRow { Text("Cobertura");Text("\(summary.partial) pares parciales · \(summary.rows.filter { $0.comparable && $0.issue != nil }.count) con error").monospacedDigit() }
-                    GridRow { Text("Revisión manual");Text("Anotaciones vigentes: \(summary.currentAnnotations) · requieren contraste: \(summary.contrast) · marcadores: \(summary.bookmarks)").monospacedDigit() }
-                }
-                HStack {
-                    Button("Calcular matriz",action:workspace.analyzeCorpus).buttonStyle(.borderedProminent).disabled(workspace.subjects.count<2 || workspace.busy != nil)
-                    Button("Abrir matriz") { workspace.section = .matrix }
-                    Button("Cuaderno") { workspace.section = .notebook }
-                }
-                Divider()
-                HStack { Text("Pares para revisar").font(.title2).fontWeight(.semibold);HelpButton(topic:.global);Spacer() }
-                ViewThatFits(in:.horizontal) {
-                    HStack { metricPicker;Toggle("Ajustado por referencia",isOn:$adjusted).disabled(workspace.reference == nil) }
-                    VStack(alignment:.leading) { metricPicker;Toggle("Ajustado por referencia",isOn:$adjusted).disabled(workspace.reference == nil) }
-                }
-                HStack {
-                    TextField("Filtrar archivos",text:$query).textFieldStyle(.roundedBorder)
-                    Picker("Formato",selection:$format) { ForEach(["Todos","DOCX","XLSX"],id:\.self) { Text($0) } }.frame(maxWidth:170)
-                    Toggle("Marcadores",isOn:$onlyBookmarks)
-                }
-                Toggle("Atención manual primero",isOn:$attentionFirst)
-                let shown=rows(summary)
-                if shown.isEmpty {
-                    ContentUnavailableView("Sin pares visibles",systemImage:"doc.on.doc",description:Text(workspace.subjects.count<2 ? "Incorpora al menos dos documentos del mismo formato.":"Prueba otro filtro o incorpora archivos del mismo formato."))
-                } else {
-                    Table(shown) {
-                        TableColumn("Documento A") { Text($0.leftName).lineLimit(2) }.width(min:90,ideal:150)
-                        TableColumn("Documento B") { Text($0.rightName).lineLimit(2) }.width(min:90,ideal:150)
-                        TableColumn("Coincidencia") { row in
-                            VStack(alignment:.leading,spacing:3) {
-                                Text(metric.metric(row,adjusted:adjusted)?.score.map {$0.formatted(.percent.precision(.fractionLength(1)))} ?? "N/D").monospacedDigit()
-                                if let value=metric.metric(row,adjusted:adjusted) { Text("\(value.shared) / \(value.union) grupos").font(.caption) }
-                            }
-                        }.width(min:85,ideal:115)
-                        TableColumn("Estado") { row in
-                            VStack(alignment:.leading,spacing:3) {
-                                Text(row.state).help(row.issue ?? row.format)
-                                Text(row.contrast>0 ? "Contraste manual":"\(row.annotations) notas").font(.caption)
-                            }
-                        }.width(min:85,ideal:110)
-                        TableColumn("Detalles") { row in
-                            VStack(alignment:.leading,spacing:3) {
-                                if row.binaryEqual { Text("Mismos bytes").fontWeight(.medium) }
-                                if let count=row.passages {
-                                    Button("\(count) pasajes retenidos") { workspace.showActiveEvidence(.text) }.buttonStyle(.link)
-                                } else if let sheet=row.spreadsheet { Text("\(sheet.formulas.shared) fórmulas · \(sheet.shifted.shared) patrones") }
-                                else if let text=row.raw { Text("\(text.shared) grupos de texto") }
-                                if let count=row.visualCandidates,let exact=row.visualExact {
-                                    Button("Visual: \(count) candidatos · \(exact) pares idénticos") {workspace.showActiveEvidence(.resources,visual:true)}.buttonStyle(.link)
-                                } else { Text("Visual: sin calcular") }
-                                if row.bookmarks>0 { Label("\(row.bookmarks)",systemImage:"bookmark") }
-                            }.font(.caption)
-                        }.width(min:110,ideal:170)
-                        TableColumn("") { row in Button("Revisar") { workspace.openPair(row.leftID,row.rightID) }.disabled(!row.comparable || workspace.busy != nil) }.width(65)
-                    }.frame(height:320)
-                }
-                Text("N/D = método no aplicable o unión vacía. Cada porcentaje conserva su denominador; no se suman texto, fórmulas e imágenes. Los recuentos de pasajes e imágenes son los retenidos del par activo; visual sin calcular no significa ausencia. La prioridad manual proviene de las anotaciones, no de una probabilidad de plagio.").font(.caption)
-                if summary.historicalAnnotations>0 { Text("\(summary.historicalAnnotations) contextos históricos fuera del corpus o referencia actuales; conservados en el cuaderno.").font(.caption) }
-                Divider()
-                HStack {
-                    Text("Referencia común").font(.headline);HelpButton(topic:.reference)
-                    Spacer()
-                    if workspace.reference == nil { Button("Añadir referencia…") { workspace.chooseDocuments(role:.reference) }.disabled(workspace.busy != nil) }
-                }
-                Text(workspace.reference.map { $0.name+" · "+$0.format } ?? "Sin referencia. Cada formato aplica su propio ajuste.")
-                DisclosureGroup("Documentos y referencia") {
-                    ForEach(workspace.project.documents) { document in
-                        HStack {
-                            Text(document.name+" · "+document.format).lineLimit(2)
-                            Spacer()
-                            Button("Inspeccionar") { workspace.selectedDocument=document.id;workspace.section = .documents }
-                            Button("Quitar") { workspace.remove(document.id) }.disabled(workspace.busy != nil)
-                        }.padding(.vertical,5)
+        let summary=GlobalReview.build(workspace.project),shown=rows(summary)
+        GeometryReader { geometry in
+            ScrollView {
+                VStack(alignment:.leading,spacing:12) {
+                    header
+                    Text("\(summary.docx) DOCX · \(summary.xlsx) XLSX · pares compatibles: \(summary.calculated)/\(summary.comparable) calculados · \(summary.pending) pendientes · \(summary.partial) parciales").font(.callout).monospacedDigit()
+                    ReviewControls(workspace:workspace)
+                    filters
+                    if shown.isEmpty {
+                        ContentUnavailableView("Sin pares visibles",systemImage:"doc.on.doc",description:Text("Prueba otro formato o filtro; incorpora dos documentos del mismo formato para comparar."))
+                            .frame(height:max(200,geometry.size.height-260))
+                    } else {
+                        GlobalPairTable(workspace:workspace,rows:shown).frame(height:max(200,geometry.size.height-260))
                     }
-                }
-                Button("Incorporar DOCX o XLSX…") { workspace.chooseDocuments(role:.subject) }.disabled(workspace.busy != nil || workspace.subjects.count>=CorpusBudget.subjects)
-                ProjectIssues(documents:workspace.project.documents,errors:workspace.project.errors)
-            }.padding(24).frame(maxWidth:1180,alignment:.leading).frame(maxWidth:.infinity,alignment:.leading)
-        }.foregroundStyle(.primary).onAppear { if workspace.leftDocument?.parsed.workbook != nil { metric = .values } }
+                    HStack {
+                        Text("\(shown.count) pares visibles · contraste manual: \(summary.contrast) · marcadores: \(summary.bookmarks)").font(.caption)
+                        Spacer();Button("Abrir matriz") {workspace.section = .matrix};Button("Cuaderno") {workspace.section = .notebook}
+                    }
+                    DisclosureGroup("Proyecto, referencia y cobertura") {projectDetails(summary)}
+                    DisclosureGroup("Cómo interpretar los resultados") {
+                        Text("N/D = método no aplicable o unión vacía. Cada porcentaje conserva su denominador. Los pasajes, cobertura por palabras e imágenes mostrados aquí pertenecen al par activo y son independientes de la matriz. Visual sin calcular no significa ausencia. Las notas son revisión manual, no probabilidad de plagio.").font(.callout)
+                    }
+                    ProjectIssues(documents:workspace.project.documents,errors:workspace.project.errors)
+                }.padding(24).frame(maxWidth:1180,alignment:.leading).frame(maxWidth:.infinity,alignment:.leading)
+            }
+        }.foregroundStyle(.primary)
     }
-    private var metricPicker:some View {
-        Picker("Ordenar y mostrar",selection:$metric) { ForEach(ReviewMetric.allCases) { Text($0.rawValue).tag($0) } }.frame(maxWidth:350)
+    private var header:some View {
+        HStack {
+            Text("Resumen global").font(.title2).fontWeight(.semibold);HelpButton(topic:.global);Spacer()
+            Button("Incorporar…") {workspace.chooseDocuments(role:.subject)}.disabled(workspace.busy != nil || workspace.subjects.count>=CorpusBudget.subjects)
+            Button("Guardar…") {workspace.save()}.disabled(workspace.busy != nil)
+            Menu("Exportar") {
+                Button("Informe PDF…") {workspace.export("pdf")};Button("Evidencias JSON…") {workspace.export("json")};Button("Matriz CSV…") {workspace.export("csv")}
+            }.fixedSize().disabled(!workspace.hasExport || workspace.busy != nil)
+        }
+    }
+    private var filters:some View {
+        ViewThatFits(in:.horizontal) {
+            HStack {search;Toggle("Marcadores",isOn:$onlyBookmarks);Toggle("Contraste primero",isOn:$attentionFirst);calculate}
+            VStack(alignment:.leading,spacing:8) {search;HStack {Toggle("Marcadores",isOn:$onlyBookmarks);Toggle("Contraste primero",isOn:$attentionFirst);Spacer();calculate}}
+        }
+    }
+    private var search:some View {TextField("Filtrar archivos",text:$query).textFieldStyle(.roundedBorder).frame(minWidth:130)}
+    private var calculate:some View {Button("Calcular matriz") {workspace.analyzeCorpus()}.disabled(workspace.subjects.count<2 || workspace.busy != nil)}
+    private func projectDetails(_ summary:GlobalReview)->some View {
+        VStack(alignment:.leading,spacing:10) {
+            TextField("Nombre del proyecto",text:Binding(get:{workspace.project.name},set:{workspace.rename($0)})).textFieldStyle(.roundedBorder).disabled(workspace.busy != nil)
+            Text("Cobertura: \(summary.partial) pares parciales · \(summary.rows.filter {$0.comparable && $0.issue != nil}.count) con error. Anotaciones vigentes: \(summary.currentAnnotations); históricas: \(summary.historicalAnnotations).").font(.caption)
+            HStack {
+                Text("Referencia: "+(workspace.reference.map {$0.name+" · "+$0.format} ?? "Sin referencia"));HelpButton(topic:.reference)
+                if workspace.reference==nil {Button("Añadir…") {workspace.chooseDocuments(role:.reference)}.disabled(workspace.busy != nil)}
+            }
+            DisclosureGroup("Archivos adquiridos") {
+                ForEach(workspace.project.documents) {document in
+                    HStack {
+                        Text(document.name+" · "+document.format).lineLimit(2).help(document.name)
+                        Spacer();Button("Inspeccionar") {workspace.selectedDocument=document.id;workspace.section = .documents}
+                        Button("Quitar") {workspace.remove(document.id)}.disabled(workspace.busy != nil)
+                    }.padding(.vertical,4)
+                }
+            }
+        }.padding(.vertical,8)
+    }
+}
+private struct GlobalPairTable:View {
+    let workspace:Workspace
+    let rows:[GlobalReviewRow]
+    var body:some View {
+        Table(rows) {
+            TableColumn("Documento A") {Text($0.leftName).lineLimit(2).help($0.leftName)}.width(min:90,ideal:150)
+            TableColumn("Documento B") {Text($0.rightName).lineLimit(2).help($0.rightName)}.width(min:90,ideal:150)
+            TableColumn("Coincidencia") {row in
+                let metric=workspace.reviewMetric.metric(row,adjusted:workspace.effectiveReviewAdjustment)
+                VStack(alignment:.leading,spacing:3) {
+                    Text(metric?.score.map {$0.formatted(.percent.precision(.fractionLength(1)))} ?? "N/D").monospacedDigit()
+                    if let metric {Text("\(metric.shared) / \(metric.union) grupos").font(.caption)}
+                }
+            }.width(min:85,ideal:115)
+            TableColumn("Estado") {row in
+                VStack(alignment:.leading,spacing:3) {
+                    Text(row.state).help(row.issue ?? row.format)
+                    if row.active {Text("Par activo").fontWeight(.medium)}
+                    if row.contrast>0 {Text("Contraste manual")}
+                }.font(.caption)
+            }.width(min:85,ideal:110)
+            TableColumn("Detalles") {row in GlobalPairDetails(workspace:workspace,row:row)}.width(min:110,ideal:180)
+            TableColumn("") {row in Button("Revisar") {workspace.openPair(row.leftID,row.rightID)}.disabled(!row.comparable || workspace.busy != nil)}.width(65)
+        }
+    }
+}
+private struct GlobalPairDetails:View {
+    let workspace:Workspace
+    let row:GlobalReviewRow
+    private func percent(_ value:Double?)->String {value.map {$0.formatted(.percent.precision(.fractionLength(0)))} ?? "N/D"}
+    var body:some View {
+        VStack(alignment:.leading,spacing:3) {
+            if row.binaryEqual {Text("Mismos bytes").fontWeight(.medium)}
+            if let count=row.passages {Button("\(count) pasajes") {workspace.showActiveEvidence(.text)}.buttonStyle(.link)}
+            else if let sheet=row.spreadsheet {Text("Fórmulas: \(sheet.formulas.shared) · patrones: \(sheet.shifted.shared)").help("Grupos únicos compartidos: \(sheet.formulas.shared) fórmulas exactas y \(sheet.shifted.shared) patrones locales.")}
+            else if let text=row.raw {Text("\(text.shared) grupos de texto")}
+            if let coverage=row.textCoverage {Text("Palabras A \(percent(coverage.left.score)) · B \(percent(coverage.right.score))").help("Cobertura bruta del par activo; abre Texto para ver las bases y el ajuste.")}
+            if let count=row.visualCandidates,let exact=row.visualExact {
+                Button("Visual: \(count) candidatos · \(exact) idénticos") {workspace.showActiveEvidence(.resources,visual:true)}.buttonStyle(.link)
+            } else {Text("Visual sin calcular")}
+            if row.bookmarks>0 {Label("\(row.bookmarks)",systemImage:"bookmark")}
+        }.font(.caption)
     }
 }

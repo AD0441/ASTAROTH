@@ -13,9 +13,7 @@ struct SpreadsheetIndex: Sendable {
             for cell in sheet.cells {
                 try Task.checkCancellation()
                 if let deadline,ContinuousClock.now>=deadline {throw AstarothError.limit("tiempo de comparación Excel")}
-                if let value=cell.value,!value.isEmpty,["n","s","inlineStr","str","b","e","d"].contains(cell.kind) {
-                    let kind=["s","inlineStr","str"].contains(cell.kind) ? "s":cell.kind
-                    let key=kind+"|"+String(value.utf8.count)+":"+value
+                if let key=SpreadsheetEngine.savedValueKey(cell) {
                     if values[key,default:[]].count<8 { values[key,default:[]].append(cell) }
                 }
                 if cell.supportsFormula,let formula=cell.formula {
@@ -29,6 +27,11 @@ struct SpreadsheetIndex: Sendable {
     }
 }
 public enum SpreadsheetEngine {
+    static func savedValueKey(_ cell:SpreadsheetCell)->String? {
+        guard let value=cell.value,!value.isEmpty,["n","s","inlineStr","str","b","e","d"].contains(cell.kind) else {return nil}
+        let kind=["s","inlineStr","str"].contains(cell.kind) ? "s":cell.kind
+        return kind+"|"+String(value.utf8.count)+":"+value
+    }
     public static let limits="xlsx-compare-1. Jaccard de conjuntos únicos, independiente de la posición. Valores: tipo y texto guardado exactos, incluida caché de fórmulas; puede estar desactualizada. Fórmulas: texto original exacto solo de fórmulas normales. Referencias locales: firma léxica de A1, anclajes absolutos y desplazamientos; admite operadores y funciones sin interpretarlas, excluye cadenas, nombres definidos, hojas externas, tablas y sintaxis no soportada. No demuestra equivalencia matemática. Hasta 100 grupos por método y 8 ubicaciones por lado. La referencia XLSX descuenta claves del mismo método; no atribuye copia o autoría."
     static func metric(_ a:Set<String>,_ b:Set<String>,reference:Set<String>?=nil)->TextMetric {
         let x=reference.map { a.subtracting($0) } ?? a,y=reference.map { b.subtracting($0) } ?? b

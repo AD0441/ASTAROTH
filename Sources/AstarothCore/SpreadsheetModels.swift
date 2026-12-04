@@ -3,6 +3,15 @@ import Foundation
 public struct CellAddress: Codable, Equatable, Hashable, Sendable {
     public let row:Int
     public let column:Int
+    public init?(row:Int,column:Int) {
+        guard (1...1048576).contains(row),(1...16384).contains(column) else {return nil}
+        self.row=row;self.column=column
+    }
+    public var notation:String {
+        var value=column,letters=""
+        while value>0 {let remainder=(value-1)%26;letters=String(UnicodeScalar(65+remainder)!)+letters;value=(value-1)/26}
+        return letters+String(row)
+    }
     public init?(_ address:String) {
         let bytes=Array(address.utf8)
         var column=0,index=0

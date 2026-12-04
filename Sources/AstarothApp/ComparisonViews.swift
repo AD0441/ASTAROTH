@@ -37,56 +37,26 @@ struct EvidenceView: View {
         }
     }
 }
-struct FindingDetail: View {
-    let finding: Finding
-    let workspace: Workspace
-    private func document(for source:SourceEvidence)->DocumentSnapshot? {
-        let doc=source.side=="A" ? workspace.leftDocument:source.side=="B" ? workspace.rightDocument:workspace.reference
-        return doc?.sha256==source.sha256 ? doc:nil
-    }
-    private func locationCaption(_ location:Location)->String {
-        if location.path.contains("!"),let range=location.path.range(of:" · /{",options:.backwards) { return String(location.path[..<range.lowerBound])+" · "+location.part }
-        return location.part+(location.tokenStart.map {" · token \($0+1)"} ?? "")
-    }
-    var body: some View {
+struct FindingDetail:View {
+    let finding:Finding
+    let workspace:Workspace
+    private var title:String {finding.dimension=="Referencias Excel" ? "Mismo patrón de fórmula":finding.description}
+    var body:some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                Text(finding.description).font(.title2).fontWeight(.semibold).textSelection(.enabled)
-                HStack { Text(finding.dimension).foregroundStyle(.secondary); HelpButton(topic: .finding(finding.dimension)) }
-                Text("Hecho observado").font(.headline)
-                Text(finding.rule).font(.callout)
-                Divider()
-                ForEach(finding.sources, id: \.side) { source in
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(source.side+(document(for:source).map {" · "+$0.name} ?? "")).font(.headline)
-                        Text(source.value).textSelection(.enabled)
-                        Text("SHA-256 " + source.sha256).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
-                        if let occurrences=source.occurrences {
-                            ForEach(occurrences) { occurrence in
-                                VStack(alignment:.leading,spacing:5) {
-                                    Text(locationCaption(occurrence.location)).font(.caption).fontWeight(.medium)
-                                    Text(occurrence.value).textSelection(.enabled)
-                                    Button("Abrir esta celda") { workspace.showSource(source,at:occurrence.location) }.buttonStyle(.link)
-                                }.foregroundStyle(.primary)
-                            }
-                        }
-                        ForEach(source.locations.filter { location in source.occurrences?.contains { $0.location==location } != true }, id: \.self) { location in
-                            Button { workspace.showSource(source, at: location) } label: {
-                                Label(locationCaption(location), systemImage: "doc.text.magnifyingglass")
-                            }.buttonStyle(.link).help(location.label)
-                        }
-                    }
+            VStack(alignment:.leading,spacing:16) {
+                HStack(alignment:.top) {Text(title).font(.title2).fontWeight(.semibold).textSelection(.enabled);HelpButton(topic:.finding(finding.dimension))}
+                Text(finding.rule).font(.caption)
+                EvidenceSourcePanels(sources:finding.sources,workspace:workspace)
+                if let context=workspace.makeReviewContext(finding.id,title:finding.description) {Divider();AnnotationEditor(workspace:workspace,context:context)}
+                DisclosureGroup("Método, cobertura y límites") {
+                    VStack(alignment:.leading,spacing:8) {
+                        Text(finding.method).textSelection(.enabled)
+                        Text("Resultado / denominador: \(finding.numerator) / \(finding.denominator)")
+                        Text(finding.coverage);Text(finding.limitations)
+                        Text("Evidencia "+finding.id).font(.system(.caption,design:.monospaced)).textSelection(.enabled)
+                    }.font(.callout).padding(.vertical,8)
                 }
-                Divider()
-                HStack { Text("Método y cobertura").font(.headline); HelpButton(topic: .coverage) }
-                Text(finding.method).textSelection(.enabled)
-                LabeledContent("Resultado / denominador", value: "\(finding.numerator) / \(finding.denominator)")
-                Text(finding.coverage).font(.callout).foregroundStyle(.secondary)
-                Text("Límites y alternativas").font(.headline)
-                Text(finding.limitations).font(.callout).foregroundStyle(.secondary)
-                if let context=workspace.makeReviewContext(finding.id,title:finding.description) { Divider(); AnnotationEditor(workspace:workspace,context:context) }
-                Text("Evidencia " + finding.id).font(.system(.caption2, design: .monospaced)).foregroundStyle(.secondary).textSelection(.enabled)
-            }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
+            }.padding(20).frame(maxWidth:.infinity,alignment:.leading)
         }
     }
 }

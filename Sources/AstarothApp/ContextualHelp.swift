@@ -2,9 +2,11 @@ import SwiftUI
 import AstarothAnalysis
 
 enum HelpTopic: String, CaseIterable {
-    case global, spreadsheet, visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
+    case wordCoverage, ranges, global, spreadsheet, visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
     var title: String {
         switch self {
+        case .wordCoverage: "¿Cuánto texto comparte cada documento?"
+        case .ranges: "¿Cómo comparo dos rangos Excel?"
         case .global: "¿Cómo leo el resumen global?"
         case .spreadsheet: "¿Qué compara Excel?"
         case .visual: "¿Cómo se busca parecido visual?"
@@ -27,6 +29,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var explanation: String {
         switch self {
+        case .wordCoverage: "Cuenta las palabras que forman parte de grupos de tres presentes en ambos documentos. Cada posición cuenta una vez, aunque los grupos se solapen. A y B tienen su propio total de palabras."
+        case .ranges: "Elige una hoja y un rango en cada libro. Se comparan la primera celda de A con la primera de B, y así sucesivamente. Puedes desplazar un rango si los datos están en otra posición."
         case .global: "Reúne los documentos, pares calculados y pendientes, cobertura y anotaciones. Elige una métrica para ordenar los pares y abre sus fuentes. La atención manual viene de tus notas marcadas como requiere contraste."
         case .spreadsheet: "Compara valores guardados, fórmulas exactas y patrones de referencias locales. Conserva la hoja y celda de cada coincidencia. Un resultado guardado puede venir de un cálculo anterior."
         case .visual: "Busca imágenes que podrían ser versiones de otra, aunque cambie el tamaño, la compresión o una parte recortada. Presenta candidatos para que compares las miniaturas y abras sus fuentes."
@@ -49,6 +53,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var example: String {
         switch self {
+        case .wordCoverage: "Si A tiene 100 palabras y B tiene 200, un tramo común de 30 palabras ocupa el 30 % de A y el 15 % de B. Es un ejemplo ilustrativo."
+        case .ranges: "A1:C3 y A4:C6 tienen el mismo tamaño. A1 se compara con A4, B1 con B4 y C1 con C4. La app muestra por separado valores, fórmulas y patrones locales."
         case .global: "Puedes ordenar por fórmulas Excel y abrir el par que deseas revisar. Un porcentaje textual de DOCX no se mezcla con el parecido de imágenes."
         case .spreadsheet: "A1+B1 en C1 y A4+B4 en C4 comparten el mismo patrón de desplazamiento. A1*B1 utiliza otro operador. Las fórmulas se leen, no se ejecutan."
         case .visual: "Una fotografía guardada de nuevo como JPEG puede conservar un aspecto parecido aunque sus datos ya sean distintos."
@@ -71,6 +77,8 @@ enum HelpTopic: String, CaseIterable {
     }
     var limitation: String {
         switch self {
+        case .wordCoverage: "La base incluye todo el cuerpo actual; párrafos de menos de tres palabras no generan grupos. Al excluir referencia se retiran sus posiciones de palabras tanto de la coincidencia como de la base. No mide plagio, no usa pasajes recortados ni equivale al Jaccard."
+        case .ranges: "Hasta 20 filas y 20 columnas. La alineación la eliges tú; no prueba que las hojas correspondan. No ejecuta fórmulas, no ajusta por referencia y distingue vacíos de valores no legibles."
         case .global: "Las métricas no son una probabilidad de plagio. Pendiente, parcial, error y N/D son estados distintos. Una anotación revisada no da por terminado todo el par."
         case .spreadsheet: "La firma local soporta una sintaxis acotada; excluye cadenas, nombres definidos, referencias a otras hojas, tablas y fórmulas compartidas o matriciales. No prueba equivalencia matemática ni autoría."
         case .visual: "La distancia cuenta diferencias entre dos firmas de 63 bits. Un número menor indica parecido dentro de este método; no es un porcentaje ni prueba copia. Los recortes se buscan solo en regiones fijas, marcadas en la miniatura."

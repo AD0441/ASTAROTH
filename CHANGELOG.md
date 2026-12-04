@@ -1,4 +1,13 @@
 # Changelog
+
+## 0.6.0 · 2026-12-04 · Revisión localizada
+- Resumen global compacto, filtros compartidos con matriz y par activo identificado.
+- Valores y fórmulas originales A/B con procedencia técnica plegable.
+- Cobertura de palabras por documento: unión de posiciones, base por lado y exclusión explícita de referencia.
+- Rangos Excel elegidos de igual tamaño, hasta 20 × 20 posiciones; valores, fórmulas y patrones separados.
+- Persistencia verificada y PDF/JSON/CSV; dos proyectos sintéticos reproducibles.
+- 130 pruebas / 20 suites Debug y Release locales y CI; regresiones para cachés vacías, carga de fuentes, cancelación y compatibilidad histórica.
+
 ## 0.3.0 · 2026-12-03 · Revisión y corpus
 - Pasajes consecutivos completos con rangos A/B, referencia visible y lectura por páginas.
 - Cuaderno con notas/estados/marcadores manuales e historial por contexto; apertura de la evidencia anotada y descarte de borradores.

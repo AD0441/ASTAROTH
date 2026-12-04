@@ -1,4 +1,4 @@
-# Validación · 0.4.0 build 5 · 2026-12-03
+# Validación · evidencia histórica y cierre 0.6 · 2026-12-04
 
 ## Evidencia actual 0.4
 
@@ -130,3 +130,21 @@ La CI [47169257499](https://github.com/AD0441/ASTAROTH/actions/runs/47169257499)
 CI final [47171026929](https://github.com/AD0441/ASTAROTH/actions/runs/47171026929), fuente `bd2178a2741ec01938c39b156d2a8c9055b14448`: **success**. 108 pruebas / 17 suites en Debug y Release, construcción y firma estricta tras extraer ZIP, artefacto Intel subido. Registro `evidence/v05-ci.json`. Los commits posteriores son exclusivamente documentación/evidencia y no cambian Sources, Tests, script, Package ni CI.
 
 Entrega 0.5: [release](https://github.com/AD0441/ASTAROTH/releases/tag/v0.5.0), ZIP Apple Silicon/checksum y proyecto/PDF completamente sintéticos. Se conservan las limitaciones de firma ad hoc, controles programáticos, sintaxis acotada de fórmulas y aceptación de accesibilidad/paneles.
+
+## Validación 0.6 · revisión localizada
+
+Fuente funcional final `a5109a8b68ebd4f4a989e1687c69944155c735db`. 130 pruebas / 20 suites Debug y Release locales (M1, 8 GiB, macOS 27.3, Xcode 27.2, Swift 6.4.2). [CI 47183801554](https://github.com/AD0441/ASTAROTH/actions/runs/47183801554): success con Swift 6.2.4/macOS Intel; 130 pruebas Debug y Release, paquete, firma estricta tras extracción y artefacto. La distribución Apple Silicon se construyó localmente. Evidencia en `evidence/v06-{debug-tests,release-tests}.txt` y `v06-ci.json`.
+
+Cobertura de posiciones: solapamientos/repeticiones, referencia que afecta numerador y base, párrafos cortos, Unicode, independencia del límite de 500 pasajes, cancelación, tiempo y tokens. Quitar temporalmente la exclusión de referencia del numerador hizo fallar dos expectativas; se restauró antes de las suites completas. Rangos: límites, hojas, formas, tipos, fórmulas no soportadas, duplicados, ausencia/caché vacía y persistencia alterada. No se amplía el lenguaje de fórmulas ni se recalculan resultados.
+
+La revisión independiente aprobó las correcciones de caché de texto vacía y carga tipada de fuentes (`v06-review-correctness.md`). El arnés de Workspace real comprobó preferencias compartidas, referencias compatibles, conservación del rango/visual al repetir, cancelación atómica, cambio a Word, notas, guardado/reapertura y rechazo de fuentes antiguas durante carga/error (`v06-workspace-*`). No sustituye aceptación completa por UI.
+
+Los ejemplos `Revision-06-Word` y `Revision-06-Excel` son íntegramente sintéticos. Word: cobertura bruta A18/18 y B18/20; ajustada A9/9 y B9/11. Excel: A1:C3 frente a A4:C6; ocho valores iguales y una posición sin valores en ambos lados. Se reabrieron con verificación de integridad. JSON/CSV/PDF conservan métodos y bases separados. Se rasterizaron las 14 páginas Word y 17 Excel; la inspección visual es por muestra, no todas las páginas. El agente principal inspeccionó Word02 y Excel02/03/04/17, incluidas fuentes de fórmula y nota manual final. Los límites PDF de 200 páginas/16 MiB y truncado declarado de campos permanecen vigentes.
+
+Capturas finales en `screenshots/v06-*`, solo ventanas de QA con documentos sintéticos, por PID/CGWindowID. Se inspeccionaron dashboard amplio/mínimo/claro/oscuro, fuentes A/B, rangos amplio/mínimo/claro/oscuro, cobertura Word y ayuda de rangos. Se descartaron capturas auxiliares negras o mal identificadas. QA aislada: UUID y 40 secciones Mach-O respaldadas por archivo idénticas a distribución, identificador/firma distintos (`v06-qa-code-equivalence.json`). CUA/Node no arrancan por un enlace simbólico de la raíz configurada; se empleó AppKit/AX. No certifica VoiceOver, teclado integral, paneles de archivo, todos los editores ni otros sistemas.
+
+Instalación 0.6.0/build 7 completada con respaldo de la app anterior en Aplicaciones. Firma estricta válida en ZIP reextraído e instalación; ejecutables SHA-256 idénticos. `evidence/v06-package.json` registra hashes y alcance. Firma ad hoc, sin Developer ID/notarización ni cambios a Gatekeeper.
+
+Cierre visual independiente: `disposition: ship`, sin hallazgos materiales. Inspeccionó las nueve capturas requeridas y cuatro páginas PDF (Word02/14, Excel02/05); informe en `.impeccable/review/v06/finish-review.md`. Documentador confirmó continuidad del sistema y no cambió DESIGN.md; dejó explícita la deriva preexistente de navegación, sidecar y acento en `documentation-review.md`. No constituye una auditoría integral de accesibilidad.
+
+Entrega 0.6: [release](https://github.com/AD0441/ASTAROTH/releases/tag/v0.6.0), ZIP Apple Silicon/checksum y dos proyectos/PDF sintéticos. Los commits posteriores a a5109a8 solo incorporan documentación, capturas, ejemplos y evidencia; no alteran Sources, Tests, script, Package ni CI ya validados.

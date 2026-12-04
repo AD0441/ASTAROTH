@@ -21,6 +21,9 @@ def make(variant):
     first='Cambio independiente' if variant=='different' else '_x0041__x005F_x0042_' if variant=='escapes' else '_xD83D__xDE00_' if variant=='unicode' else '_X0041_' if variant=='uppercase' else '_xD800_' if variant=='surrogate' else 'Respuesta sintética'
     formula='A1*B1' if variant=='different' else f'A{a}+B{a}'
     cells=f'<row r="{a}"><c r="A{a}"><v>11</v></c><c r="B{a}"><v>29</v></c><c r="C{a}"><f>{formula}</f><v>40</v></c></row>'
+    if variant in ['cache-empty','cache-text','cache-missing']:
+        cached='<v/>' if variant=='cache-empty' else '<v>texto</v>' if variant=='cache-text' else ''
+        cells=cells.replace('<c r="C1"><f>A1+B1</f><v>40</v></c>','<c r="C1" t="str"><f>IF(A1=11,"","texto")</f>'+cached+'</c>')
     cells+=f'<row r="{b}" hidden="1"><c r="A{b}" t="s"><v>0</v></c><c r="B{b}" t="inlineStr"><is><t>Otro texto</t></is></c><c r="C{b}" t="e"><v>#DIV/0!</v></c></row>'
     cells+=f'<row r="{c}"><c r="A{c}" s="1"><v>45000</v></c><c r="B{c}"><f>SUM(A{a}:B{a})</f><v>40</v></c></row>'
     if variant in ['repeat-base','repeat-shifted']:
@@ -51,11 +54,11 @@ def make(variant):
         parts['[Content_Types].xml']=parts['[Content_Types].xml'].replace('</Types>','<Default Extension="png" ContentType="image/png"/></Types>')
     if variant=='missing-image':
         parts['xl/worksheets/_rels/sheet1.xml.rels']=f'<Relationships xmlns="{p}"><Relationship Id="image" Type="{r}/image" Target="../media/missing.png"/></Relationships>'
-    if variant in ['custom-a','custom-b','custom-copy','vector-a','vector-b']:
+    if variant in ['custom-a','custom-b','custom-copy','vector-a','vector-b','cache-empty','cache-text','cache-missing']:
         name='Sección' if variant=='custom-b' else 'Asignatura'
         parts['_rels/.rels']=parts['_rels/.rels'].replace('</Relationships>',f'<Relationship Id="custom" Type="{r}/custom-properties" Target="docProps/custom.xml"/></Relationships>')
         parts['docProps/custom.xml']=f'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><property fmtid="{{D5CDD505-2E9C-101B-9397-08002B2CF9AE}}" pid="2" name="{name}"><vt:lpwstr>A</vt:lpwstr></property></Properties>'
-    if variant in ['vector-a','vector-b']:
+    if variant in ['vector-a','vector-b','cache-empty','cache-text','cache-missing']:
         values=['AB','C'] if variant=='vector-a' else ['A','BC']
         value='<vt:vector baseType="lpwstr" size="2">'+''.join('<vt:lpwstr>'+text+'</vt:lpwstr>' for text in values)+'</vt:vector>'
         parts['docProps/custom.xml']=parts['docProps/custom.xml'].replace('<vt:lpwstr>A</vt:lpwstr>',value)
@@ -70,7 +73,7 @@ def make(variant):
     if variant=='external':
         parts['xl/worksheets/_rels/sheet1.xml.rels']=f'<Relationships xmlns="{p}"><Relationship Id="link" Type="{r}/hyperlink" Target="https://example.invalid/control" TargetMode="External"/></Relationships>'
     return parts
-for variant in ['base','copy','shifted','different','renamed','reference','edge','duplicate','invalid-address','dimension','dtd','unsafe','external','escapes','unicode','uppercase','surrogate','missing-image','repeat-base','repeat-shifted','custom-a','custom-b','custom-copy','budget','vector-a','vector-b']:
+for variant in ['base','copy','shifted','different','renamed','reference','edge','duplicate','invalid-address','dimension','dtd','unsafe','external','escapes','unicode','uppercase','surrogate','missing-image','repeat-base','repeat-shifted','custom-a','custom-b','custom-copy','budget','vector-a','vector-b','cache-empty','cache-text','cache-missing']:
     parts=make(variant)
     if variant=='copy':parts['docProps/core.xml']=parts['docProps/core.xml'].replace('Autor sintético','Otro autor sintético')
     write('xlsx-'+variant,parts)
