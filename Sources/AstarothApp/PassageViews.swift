@@ -28,7 +28,7 @@ struct PassageComparisonView: View {
             HStack {
                 Toggle("Ocultar pasajes con todos sus grupos en referencia",isOn:$hideReference).disabled(workspace.reference == nil)
                 Spacer()
-                Toggle("Diferencias de párrafo",isOn:$showDifferences).toggleStyle(.button)
+                Toggle(workspace.leftDocument?.parsed.pdf != nil || workspace.rightDocument?.parsed.pdf != nil ? "Fichas de texto":"Diferencias de párrafo",isOn:$showDifferences).toggleStyle(.button)
             }.padding(.horizontal,20).padding(.vertical,10)
             if showDifferences { FragmentComparison(workspace:workspace,dimension:.text) }
             else if let report {
