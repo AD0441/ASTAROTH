@@ -32,6 +32,10 @@ struct NativePDFPage:NSViewRepresentable {
     func updateNSView(_ view:PDFPageHost,context:Context) {view.show(document,source:source,expected:expected,zoom:zoom)}
     static func dismantleNSView(_ view:PDFPageHost,coordinator:()) {view.clear()}
 }
+final class PassivePDFDelegate:NSObject,PDFViewDelegate {
+    @objc(PDFViewWillClickOnLink:withURL:) func pdfViewWillClick(onLink sender:PDFView,with url:URL) {}
+    func pdfViewPerformPrint(_ sender:PDFView) {}
+}
 final class PassivePDFView:PDFView {
     override func perform(_ action:PDFAction) { /* Acquired documents never launch actions or URLs. */ }
     override func menu(for event:NSEvent)->NSMenu? {nil}
@@ -43,6 +47,7 @@ final class PassivePDFView:PDFView {
 }
 final class PDFPageHost:NSView {
     private let pdf=PassivePDFView()
+    private let passiveDelegate=PassivePDFDelegate()
     private let problem=NSTextField(wrappingLabelWithString:"")
     private var original:PDFDocument?
     private var sourceHash:String?
@@ -50,6 +55,7 @@ final class PDFPageHost:NSView {
     private var expected:String?
     init() {
         super.init(frame:.zero)
+        pdf.delegate=passiveDelegate
         pdf.displayMode = .singlePage;pdf.autoScales=true;pdf.displaysPageBreaks=false
         pdf.backgroundColor = .textBackgroundColor
         for child in [pdf,problem] {child.translatesAutoresizingMaskIntoConstraints=false;addSubview(child)}
@@ -75,7 +81,8 @@ final class PDFPageHost:NSView {
         let range=NSRange(location:source.start,length:source.count)
         if let expected,text.substring(with:range) != expected {fail("El resaltado no coincide con el pasaje. Consulta el texto extraído y vuelve a comparar.");return}
         let single=PDFDocument();single.insert(copied,at:0);pdf.document=single
-        if source.count>0,let selection=copied.selection(for:range) {
+        if source.count>0 {
+            guard let selection=copied.selection(for:range),selection.string==text.substring(with:range) else {fail("PDFKit no pudo representar el resaltado exacto. Consulta el texto extraído.");return}
             selection.color=NSColor.systemYellow.withAlphaComponent(0.45)
             pdf.highlightedSelections=[selection];pdf.go(to:selection)
         }

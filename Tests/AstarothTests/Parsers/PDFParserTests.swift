@@ -168,4 +168,19 @@ func pdfSnapshot(_ text:[String], role:DocumentRole = .subject) throws -> Docume
         #expect(throws:AstarothError.self) {try PDFParser.validateTextBudget(page:PDFParser.pageCharacters+1,total:0)}
         #expect(throws:AstarothError.self) {try PDFParser.validateTextBudget(page:1,total:PDFParser.totalCharacters+1)}
     }
+
+    @Test func pageInspectionIndependentOfIndexAndReferenceCSV() throws {
+        var large=try pdfSnapshot(["Página pequeña de control", "texto"])
+        large.parsed.segments[1].text=String(repeating:"palabra ",count:100_001)
+        let page=large.parsed.segments[0].source
+        #expect(try PDFTextLocator.run(large,at:page)==page.pdf)
+        var word=try snapshot("control-base"),other=try snapshot("control-copy")
+        word.parsed.segments=[Segment("uno dos tres cuatro cinco",.current,Location("word/document.xml","p"))]
+        other.parsed.segments=word.parsed.segments
+        let reference=try pdfSnapshot(["uno dos tres", ""],role:.reference)
+        var project=Project();project.documents=[word,other,reference];project.corpus=try CorpusEngine.run([word,other],reference:reference)
+        let csv=String(decoding:try ReportExporter.csv(project),as:UTF8.self)
+        #expect(csv.contains("referencia_pdf_sin_texto") && csv.contains(reference.sha256))
+        #expect(csv.contains("parcial") && csv.contains("Referencia PDF: 1 páginas"))
+    }
 }

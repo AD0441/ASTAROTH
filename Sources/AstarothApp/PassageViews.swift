@@ -32,7 +32,7 @@ struct PassageComparisonView: View {
             }.padding(.horizontal,20).padding(.vertical,10)
             if showDifferences { FragmentComparison(workspace:workspace,dimension:.text) }
             else if let report {
-                if report.partial { Label("Vista de pasajes parcial por límites de seguridad. Jaccard conserva sus conjuntos completos.",systemImage:"info.circle").font(.callout).padding(.horizontal,20).padding(.bottom,8) }
+                if report.partial { Label("Vista de pasajes parcial: consulta la cobertura de documentos, referencia y los límites de búsqueda.",systemImage:"info.circle").font(.callout).padding(.horizontal,20).padding(.bottom,8) }
                 if visible.isEmpty { ContentUnavailableView("Sin pasajes visibles",systemImage:"text.alignleft",description:Text(hideReference ? "Desactiva el filtro para revisar los pasajes de referencia." : "No se localizaron grupos consecutivos de al menos tres palabras. Consulta cobertura y diferencias.")) }
                 else {
                     HSplitView {

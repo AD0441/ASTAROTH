@@ -41,7 +41,7 @@ public enum ReportExporter {
             row.spreadsheet=c.spreadsheet;pairs=[row]
         }
         guard !pairs.isEmpty else { throw AstarothError.invalid("no hay pares calculados para CSV; exporta el cuaderno mediante JSON") }
-        let header=["proyecto","documento_A","documento_B","hash_A","hash_B","identidad_binaria","3gramas_comunes","3gramas_union","jaccard_bruto","jaccard_ajustado","excluidos_A","excluidos_B","metodo","limites","estado_par","anotaciones_manuales","formato_A","formato_B","excel_valores","excel_valores_ajustados","excel_formulas","excel_formulas_ajustadas","excel_patrones_a1","excel_patrones_ajustados","excel_cobertura_parcial","cobertura_palabras_metodo","palabras_compartidas_A","palabras_base_A","palabras_compartidas_B","palabras_base_B","cobertura_palabras_A","cobertura_palabras_B","palabras_referencia_A","palabras_referencia_B","cobertura_palabras_ajustada_A","cobertura_palabras_ajustada_B","rango_metodo","rango_A","rango_B","rango_posiciones","rango_valores_iguales","rango_formulas_iguales","rango_patrones_iguales","pdf_paginas_A","pdf_paginas_B","pdf_paginas_sin_texto_A","pdf_paginas_sin_texto_B"]
+        let header=["proyecto","documento_A","documento_B","hash_A","hash_B","identidad_binaria","3gramas_comunes","3gramas_union","jaccard_bruto","jaccard_ajustado","excluidos_A","excluidos_B","metodo","limites","estado_par","anotaciones_manuales","formato_A","formato_B","excel_valores","excel_valores_ajustados","excel_formulas","excel_formulas_ajustadas","excel_patrones_a1","excel_patrones_ajustados","excel_cobertura_parcial","cobertura_palabras_metodo","palabras_compartidas_A","palabras_base_A","palabras_compartidas_B","palabras_base_B","cobertura_palabras_A","cobertura_palabras_B","palabras_referencia_A","palabras_referencia_B","cobertura_palabras_ajustada_A","cobertura_palabras_ajustada_B","rango_metodo","rango_A","rango_B","rango_posiciones","rango_valores_iguales","rango_formulas_iguales","rango_patrones_iguales","pdf_paginas_A","pdf_paginas_B","pdf_paginas_sin_texto_A","pdf_paginas_sin_texto_B","referencia_nombre","referencia_sha256","referencia_formato","referencia_pdf_paginas","referencia_pdf_sin_texto","texto_cobertura_parcial","ajuste_cobertura_parcial"]
         let limitations="Grupos únicos de tres palabras; no autoría ni infracción. Frecuencia no descontada. Anotaciones manuales separadas de evidencias."
         var rows=[header]
         for pair in pairs {
@@ -75,6 +75,13 @@ public enum ReportExporter {
             row += [number(range?.cells.filter {$0.value == .equal}.count),number(range?.cells.filter {$0.formula == .equal}.count),number(range?.cells.filter {$0.pattern == .equal}.count)]
             row += [number(a?.parsed.pdf?.pages.count),number(b?.parsed.pdf?.pages.count),number(a?.parsed.pdf?.pages.filter {$0.state != .available}.count),number(b?.parsed.pdf?.pages.filter {$0.state != .available}.count)]
             if a?.parsed.pdf != nil || b?.parsed.pdf != nil || project.documents.contains(where:{$0.role == .reference && $0.parsed.pdf != nil}) {row[13] += " PDF: grupos dentro de páginas; orden PDFKit, sin OCR ni recomposición de columnas. " + [pair.raw?.unavailableReason,pair.adjusted?.unavailableReason].compactMap {$0}.joined(separator:" ")}
+            let reference=project.documents.first {$0.role == .reference}
+            let missingReference=reference?.parsed.pdf?.pages.filter {$0.state != .available}.count
+            let partialText=(a?.parsed.pdf?.pages.contains {$0.state != .available} == true) || (b?.parsed.pdf?.pages.contains {$0.state != .available} == true)
+            let partialAdjustment=pair.adjusted != nil && (missingReference ?? 0)>0
+            row += [reference?.name ?? "",reference?.sha256 ?? "",reference?.format ?? "",number(reference?.parsed.pdf?.pages.count),number(missingReference),String(partialText),String(partialAdjustment)]
+            if pair.raw != nil && (partialText || partialAdjustment) {row[14]="parcial"}
+            if partialAdjustment {row[13] += " Referencia PDF: \(missingReference ?? 0) páginas sin texto extraíble; ajuste parcial."}
             rows.append(row)
         }
         return Data((rows.map { $0.map(csvCell).joined(separator:",") }.joined(separator:"\r\n")+"\r\n").utf8)

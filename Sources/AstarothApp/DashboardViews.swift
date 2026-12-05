@@ -78,8 +78,8 @@ struct TextMetricChart: View {
                 }
             }
             Group {
-                let a = comparison.raw.left == 0 ? nil : Double(comparison.raw.shared)/Double(comparison.raw.left)
-                let b = comparison.raw.right == 0 ? nil : Double(comparison.raw.shared)/Double(comparison.raw.right)
+                let a = comparison.raw.left == 0 || comparison.raw.unavailableReason != nil ? nil : Double(comparison.raw.shared)/Double(comparison.raw.left)
+                let b = comparison.raw.right == 0 || comparison.raw.unavailableReason != nil ? nil : Double(comparison.raw.shared)/Double(comparison.raw.right)
                 Text("Grupos de A presentes en B: " + (a.map { $0.formatted(.percent.precision(.fractionLength(1))) } ?? "No disponible"))
                 Text("Grupos de B presentes en A: " + (b.map { $0.formatted(.percent.precision(.fractionLength(1))) } ?? "No disponible"))
                 Text("Proporciones de grupos únicos de tres palabras; no porcentaje de palabras ni de autoría.").font(.caption).foregroundStyle(.secondary)
