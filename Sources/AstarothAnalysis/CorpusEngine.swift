@@ -43,7 +43,7 @@ public enum CorpusEngine {
                     var pair=CorpusPair(leftID:subjects[i].id,rightID:subjects[j].id,raw:nil,adjusted:nil,binaryEqual:subjects[i].sha256==subjects[j].sha256)
                     pair.spreadsheet=SpreadsheetEngine.metrics(a,b,reference:sheetRef);pairs.append(pair);continue
                 }
-                if subjects[i].format != subjects[j].format {
+                if !subjects[i].canCompare(to:subjects[j]) {
                     pairs.append(CorpusPair(leftID:subjects[i].id,rightID:subjects[j].id,raw:nil,adjusted:nil,binaryEqual:false,issue:"Formatos DOCX/XLSX no comparables en estas métricas."));continue
                 }
                 guard let a = indices[i], let b = indices[j] else {

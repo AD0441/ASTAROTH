@@ -17,9 +17,9 @@ public enum ProjectStore {
         func restored(requireParsed: Bool,legacyDOCX:Bool) throws -> DocumentSnapshot {
             try Task.checkCancellation()
             guard sha256 == Hashing.sha256(bytes), !requireParsed || parsed != nil else { throw AstarothError.integrity }
-            guard legacyDOCX || ["DOCX","XLSX"].contains(format ?? "") else {throw AstarothError.schema}
+            guard legacyDOCX || ["DOCX","XLSX","PDF"].contains(format ?? "") else {throw AstarothError.schema}
             let extracted = try legacyDOCX || format=="DOCX" ? DOCXParser.parse(bytes):DocumentParser.parse(bytes)
-            if !legacyDOCX,format != (extracted.workbook == nil ? "DOCX":"XLSX") {throw AstarothError.integrity}
+            if !legacyDOCX,format != extracted.format {throw AstarothError.integrity}
             if let parsed, parsed != extracted { throw AstarothError.integrity }
             var value=DocumentSnapshot(name:name,role:role,bytes:bytes,acquiredAt:acquiredAt,fileModifiedAt:fileModifiedAt,parsed:extracted)
             value.id=id; return value
@@ -37,7 +37,7 @@ public enum ProjectStore {
             corpus=value.corpus; reviewEvents=value.reviewEvents; errors=value.errors; lastRunAt=value.lastRunAt
         }
         func restored() throws -> Project {
-            guard [1,2,3].contains(schema) else { throw AstarothError.schema }
+            guard [1,2,3,4].contains(schema) else { throw AstarothError.schema }
             // Bound source bytes before parsing any of the stored documents.
             guard documents.count <= CorpusBudget.subjects+1,
                   documents.reduce(0, { $0+$1.bytes.count }) <= (documents.count <= 3 ? 96*1024*1024 : CorpusBudget.acquiredBytes) else { throw AstarothError.integrity }
@@ -58,7 +58,8 @@ public enum ProjectStore {
     }
     public static let notebookBytes = 8 * 1024 * 1024
     public static func encoded(_ project: Project) throws -> Data {
-        guard [1,2,3].contains(project.schema),project.schema==3 || project.documents.allSatisfy({$0.parsed.workbook == nil}) else {throw AstarothError.schema}
+        guard [1,2,3,4].contains(project.schema),project.schema>=3 || project.documents.allSatisfy({$0.parsed.workbook == nil}) else {throw AstarothError.schema}
+        guard project.schema>=4 || project.documents.allSatisfy({$0.parsed.pdf == nil}) else {throw AstarothError.schema}
         let encoder=JSONEncoder(); encoder.outputFormatting=[.sortedKeys]
         let data=try encoder.encode(StoredProject(project))
         guard data.count <= 160*1024*1024 else { throw AstarothError.limit("proyecto de 160 MiB") }
@@ -95,13 +96,14 @@ public enum ProjectStore {
     public static func decoded(_ data: Data) throws -> Project {
         guard data.count <= 160 * 1024 * 1024 else { throw AstarothError.limit("proyecto de 160 MiB") }
         let project = try JSONDecoder().decode(StoredProject.self, from: data).restored()
-        guard [1, 2, 3].contains(project.schema), project.configuration == AnalysisConfiguration() else { throw AstarothError.schema }
+        guard [1, 2, 3, 4].contains(project.schema), project.configuration == AnalysisConfiguration() else { throw AstarothError.schema }
         let subjectsLimit = project.schema == 1 ? 2 : CorpusBudget.subjects
         guard project.documents.count <= subjectsLimit+1, project.documents.filter({ $0.role == .subject }).count <= subjectsLimit,
               project.documents.filter({ $0.role == .reference }).count <= 1,
               Set(project.documents.map(\.id)).count == project.documents.count,
               project.documents.reduce(0, { $0+$1.bytes.count }) <= (project.documents.count <= 3 ? 96 * 1024 * 1024 : CorpusBudget.acquiredBytes) else { throw AstarothError.integrity }
-        guard project.schema==3 || project.documents.allSatisfy({$0.parsed.workbook == nil}) else { throw AstarothError.schema }
+        guard project.schema>=3 || project.documents.allSatisfy({$0.parsed.workbook == nil}) else { throw AstarothError.schema }
+        guard project.schema>=4 || project.documents.allSatisfy({$0.parsed.pdf == nil}) else {throw AstarothError.schema}
         if project.schema == 1, project.activePair != nil || project.corpus != nil || project.reviewEvents != nil { throw AstarothError.integrity }
         if let comparison = project.comparison {
             let subjects = project.documents.filter { $0.role == .subject }

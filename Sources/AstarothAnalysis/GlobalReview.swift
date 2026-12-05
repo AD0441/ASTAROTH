@@ -2,7 +2,7 @@ import Foundation
 import AstarothCore
 
 public enum ReviewMetric:String,CaseIterable,Identifiable,Sendable {
-    case text="Texto DOCX",values="Valores Excel",formulas="Fórmulas Excel",shifted="Patrones A1 Excel"
+    case text="Texto DOCX/PDF",values="Valores Excel",formulas="Fórmulas Excel",shifted="Patrones A1 Excel"
     public var id:Self { self }
     public func metric(_ row:GlobalReviewRow,adjusted:Bool)->TextMetric? {
         switch self {
@@ -33,7 +33,7 @@ public struct GlobalReviewRow: Identifiable,Sendable {
 }
 public struct GlobalReview: Sendable {
     public let rows:[GlobalReviewRow]
-    public let docx:Int,xlsx:Int,currentAnnotations:Int,historicalAnnotations:Int,contrast:Int,bookmarks:Int
+    public let docx:Int,pdf:Int,xlsx:Int,currentAnnotations:Int,historicalAnnotations:Int,contrast:Int,bookmarks:Int
     public var comparable:Int { rows.filter(\.comparable).count }
     public var calculated:Int { rows.filter { $0.comparable && $0.calculated && $0.issue == nil }.count }
     public var pending:Int { rows.filter { $0.comparable && !$0.calculated }.count }
@@ -79,9 +79,9 @@ public struct GlobalReview: Sendable {
                     raw=comparison.spreadsheet == nil ? comparison.raw:nil;adjusted=comparison.adjusted;sheet=comparison.spreadsheet;partial = partial || sheet?.partial == true;calculated=true
                 }
                 let notes=notesByPair[pairKey(a.id,b.id)] ?? []
-                rows.append(GlobalReviewRow(leftID:a.id,rightID:b.id,leftName:a.name,rightName:b.name,format:a.format==b.format ? a.format:"DOCX / XLSX",comparable:a.format==b.format,calculated:calculated,binaryEqual:a.sha256==b.sha256,partial:partial,issue:issue,raw:raw,adjusted:adjusted,spreadsheet:sheet,annotations:notes.count,contrast:notes.filter { $0.status == .contrast }.count,bookmarks:notes.filter(\.bookmarked).count,active:activeRow,textCoverage:coverage,visualCandidates:visualCandidates,visualExact:visualExact,passages:passages))
+                rows.append(GlobalReviewRow(leftID:a.id,rightID:b.id,leftName:a.name,rightName:b.name,format:a.format==b.format ? a.format:a.format+" / "+b.format,comparable:a.canCompare(to:b),calculated:calculated,binaryEqual:a.sha256==b.sha256,partial:partial,issue:issue,raw:raw,adjusted:adjusted,spreadsheet:sheet,annotations:notes.count,contrast:notes.filter { $0.status == .contrast }.count,bookmarks:notes.filter(\.bookmarked).count,active:activeRow,textCoverage:coverage,visualCandidates:visualCandidates,visualExact:visualExact,passages:passages))
             }
         }
-        return Self(rows:rows,docx:subjects.filter { $0.format=="DOCX" }.count,xlsx:subjects.filter { $0.format=="XLSX" }.count,currentAnnotations:current.count,historicalAnnotations:latest.count-current.count,contrast:current.filter { $0.status == .contrast }.count,bookmarks:current.filter(\.bookmarked).count)
+        return Self(rows:rows,docx:subjects.filter { $0.format=="DOCX" }.count,pdf:subjects.filter { $0.format=="PDF" }.count,xlsx:subjects.filter { $0.format=="XLSX" }.count,currentAnnotations:current.count,historicalAnnotations:latest.count-current.count,contrast:current.filter { $0.status == .contrast }.count,bookmarks:current.filter(\.bookmarked).count)
     }
 }

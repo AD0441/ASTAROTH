@@ -36,9 +36,10 @@ public enum ComparisonEngine {
     }
     public static func run(_ left: DocumentSnapshot, _ right: DocumentSnapshot, reference: DocumentSnapshot? = nil, configuration: AnalysisConfiguration = AnalysisConfiguration(), limits: Limits = Limits()) throws -> Comparison {
         guard configuration == AnalysisConfiguration() else { throw AstarothError.schema }
-        guard left.format==right.format else { throw AstarothError.invalid("par DOCX/XLSX no comparable; selecciona dos archivos del mismo formato") }
+        guard left.canCompare(to:right) else { throw AstarothError.invalid("par DOCX/XLSX no comparable; selecciona dos archivos del mismo formato") }
         if left.parsed.workbook != nil { return try SpreadsheetEngine.compare(left,right,reference:reference,limits:limits) }
         let reference=reference?.parsed.workbook == nil ? reference:nil
+        let usesPDF=left.parsed.pdf != nil || right.parsed.pdf != nil
         try Task.checkCancellation()
         let deadline = ContinuousClock.now.advanced(by: .seconds(limits.seconds))
         func check() throws {
@@ -66,7 +67,7 @@ public enum ComparisonEngine {
             guard let av = a.values[key], let bv = b.values[key] else { continue }
             var sources = [source("A", left, av.first?.original ?? "", av.map(\.source)), source("B", right, bv.first?.original ?? "", bv.map(\.source))]
             if let reference, let rv = referenceGrams?.values[key] { sources.append(source("Referencia", reference, rv.first?.original ?? "", rv.map(\.source))) }
-            findings.append(Finding(dimension: "Texto", description: "3-grama compartido: " + key.replacingOccurrences(of: "\u{1f}", with: " ") + (referenceKeys.contains(key) ? " · excluido en el ajuste por referencia" : ""), sources: sources, method: "astaroth-1 · text-1 · n=3 · Jaccard", numerator: 1, denominator: raw.union, coverage: "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de \(shared.count) 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.", limitations: caveat + " No compara significado ni renderizado. No ajusta estilos, identificadores o recursos."))
+            findings.append(Finding(dimension: "Texto", description: "3-grama compartido: " + key.replacingOccurrences(of: "\u{1f}", with: " ") + (referenceKeys.contains(key) ? " · excluido en el ajuste por referencia" : ""), sources: sources, method: "astaroth-1 · text-1 · n=3 · Jaccard", numerator: 1, denominator: raw.union, coverage: (usesPDF ? "PDF: dentro de páginas; DOCX: dentro de párrafos. " : "") + "Cuerpo actual, dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de \(shared.count) 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.", limitations: caveat + " No compara significado ni renderizado. No ajusta estilos, identificadores o recursos."))
         }
         let availableA = left.parsed.properties.filter { $0.state == .available && ($0.original?.isEmpty == false) }
         let availableB = right.parsed.properties.filter { $0.state == .available && ($0.original?.isEmpty == false) }
@@ -93,7 +94,7 @@ public enum ComparisonEngine {
             }
         }
         let sa = left.parsed.structure, sb = right.parsed.structure
-        if sa.isEmpty == false || sb.isEmpty == false {
+        if !usesPDF && (sa.isEmpty == false || sb.isEmpty == false) {
             let equal = sa.map(\.signature) == sb.map(\.signature)
             let index = (0..<max(sa.count, sb.count)).first { i in i >= sa.count || i >= sb.count || sa[i].signature != sb[i].signature } ?? 0
             let av = index < sa.count ? sa[index] : nil, bv = index < sb.count ? sb[index] : nil
@@ -110,6 +111,6 @@ public enum ComparisonEngine {
             }
         }
         try check()
-        return Comparison(configuration: configuration, leftHash: left.sha256, rightHash: right.sha256, referenceHash: reference?.sha256, binaryEqual: left.sha256 == right.sha256, raw: raw, adjusted: adjusted, findings: findings.sorted { ($0.dimension, $0.id) < ($1.dimension, $1.id) }, limitations: [caveat, "Sin índice global ni categorías calibradas.", "Si unión=0, similitud no disponible; menos de 3 tokens no generan 3-gramas.", "Referencia descuenta solo conjuntos de 3-gramas, sin descontaminación estructural.", "Las propiedades opcionales ilegibles reducen cobertura; véase inspector."])
+        return Comparison(configuration: configuration, leftHash: left.sha256, rightHash: right.sha256, referenceHash: reference?.sha256, binaryEqual: left.sha256 == right.sha256, raw: raw, adjusted: adjusted, findings: findings.sorted { ($0.dimension, $0.id) < ($1.dimension, $1.id) }, limitations: (usesPDF ? ["PDF: texto seleccionable en orden PDFKit, grupos dentro de páginas; DOCX dentro de párrafos. Sin OCR ni equivalencia de diseño, columnas, estructura o rastros de edición. Páginas sin texto reducen cobertura."] : []) + [caveat, "Sin índice global ni categorías calibradas.", "Si unión=0, similitud no disponible; menos de 3 tokens no generan 3-gramas.", "Referencia descuenta solo conjuntos de 3-gramas, sin descontaminación estructural.", "Las propiedades opcionales ilegibles reducen cobertura; véase inspector."])
     }
 }

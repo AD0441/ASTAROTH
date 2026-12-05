@@ -99,11 +99,17 @@ public enum PassageEngine {
             textBytes += bytes
             passages.append(MatchedPassage(left: leftSide, right: rightSide, words: r.length, referenceGrams: excluded, referenceLocations: sources, leftHash: left.sha256, rightHash: right.sha256, referenceHash: reference?.sha256))
         }
-        return PassageReport(passages: passages, partial: partial, candidatePairs: min(candidates, 250_000))
+        var report=PassageReport(passages: passages, partial: partial, candidatePairs: min(candidates, 250_000))
+        if left.parsed.pdf != nil || right.parsed.pdf != nil {report.coverage="PDF: grupos dentro de cada página, orden PDFKit sin recomponer columnas o guiones. DOCX: dentro de párrafos. Sin OCR. " + report.coverage;report.partial = report.partial || !left.parsed.issues.isEmpty || !right.parsed.issues.isEmpty}
+        return report
     }
     private static func side(_ paragraph: IndexedParagraph, start: Int, length: Int, referenceOffsets: Set<Int>) -> PassageSide {
         var location = paragraph.segment.source; location.tokenStart = start; location.tokenCount = length
         let text = paragraph.segment.text as NSString
+        if var pdf=location.pdf {
+            let from=paragraph.ranges[start].location,to=NSMaxRange(paragraph.ranges[start+length-1])
+            pdf.start=from;pdf.count=to-from;location.pdf=pdf
+        }
         var runs: [PassageTextRun] = []
         var offset = 0
         while offset < length {
