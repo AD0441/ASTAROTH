@@ -13,11 +13,11 @@ struct ReviewControls:View {
         }
     }
     private var metricPicker:some View {Picker("Método",selection:metric) {ForEach(ReviewMetric.allCases) {Text($0.rawValue).tag($0)}}.frame(maxWidth:300)}
-    private var formatPicker:some View {Picker("Formato",selection:format) {ForEach(["Todos","DOCX","XLSX"],id:\.self) {Text($0)}}.frame(maxWidth:155)}
+    private var formatPicker:some View {Picker("Formato",selection:format) {ForEach(["Todos","Texto","DOCX","PDF","XLSX"],id:\.self) {Text($0)}}.frame(maxWidth:155)}
     private var adjustment:some View {
         Toggle("Ajustar por referencia",isOn:Binding(get:{workspace.effectiveReviewAdjustment},set:{workspace.reviewAdjusted=$0}))
             .disabled(!workspace.compatibleReviewReference)
-            .help(workspace.compatibleReviewReference ? "Usa la referencia "+(workspace.reference?.name ?? ""):"Este método necesita una referencia del mismo formato.")
+            .help(workspace.compatibleReviewReference ? "Usa la referencia "+(workspace.reference?.name ?? ""):"Este método necesita una referencia del tipo compatible.")
     }
 }
 struct TextCoverageView:View {
@@ -42,14 +42,15 @@ struct TextCoverageView:View {
                 GridRow {Text("Lado");Text("Cobertura");Text("Palabras compartidas / base")}.font(.caption)
                 coverageRow("A",report.left);coverageRow("B",report.right)
             }
-            Text("Grupos de tres palabras, sin duplicar posiciones. Base bruta: todo el cuerpo actual. Palabras en párrafos de menos de tres: A \(report.left.words-report.left.wordsInGroups), B \(report.right.words-report.right.wordsInGroups). No equivale al porcentaje de Jaccard.").font(.caption)
+            if let reason=report.left.unavailableReason ?? (adjusted ? report.left.adjustedUnavailableReason:nil) {Text(reason).font(.callout)}
+            Text("Grupos de tres palabras, sin duplicar posiciones. Base bruta: todo el texto extraído. Palabras en bloques de menos de tres: A \(report.left.words-report.left.wordsInGroups), B \(report.right.words-report.right.wordsInGroups). No equivale al porcentaje de Jaccard.").font(.caption)
             if let a=report.left.referenceWords,let b=report.right.referenceWords {Text("Referencia: cubre \(a) palabras de A y \(b) de B; al excluirla se quitan del numerador y la base.").font(.caption)}
         }.padding(.vertical,6).foregroundStyle(.primary)
     }
     private func coverageRow(_ label:String,_ value:WordCoverage)->some View {
         GridRow {
             Text(label);Text(score(value)).monospacedDigit()
-            Text(adjusted ? "\(value.sharedOutsideReference ?? 0) / \(value.adjustedDenominator ?? 0)":"\(value.sharedWords) / \(value.words)").monospacedDigit()
+            Text(value.unavailableReason != nil || (adjusted && value.adjustedUnavailableReason != nil) ? "N/D" : adjusted ? "\(value.sharedOutsideReference ?? 0) / \(value.adjustedDenominator ?? 0)":"\(value.sharedWords) / \(value.words)").monospacedDigit()
         }
     }
 }

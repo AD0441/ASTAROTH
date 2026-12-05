@@ -48,7 +48,7 @@ public struct GlobalReview: Sendable {
         var lookup:[String:CorpusPair]=[:]
         for pair in project.corpus?.pairs ?? [] { lookup[pair.id]=pair }
         var rows:[GlobalReviewRow]=[]
-        func flip(_ metric:TextMetric)->TextMetric { TextMetric(shared:metric.shared,union:metric.union,left:metric.right,right:metric.left,excludedLeft:metric.excludedRight,excludedRight:metric.excludedLeft) }
+        func flip(_ metric:TextMetric)->TextMetric { var value=TextMetric(shared:metric.shared,union:metric.union,left:metric.right,right:metric.left,excludedLeft:metric.excludedRight,excludedRight:metric.excludedLeft);value.unavailableReason=metric.unavailableReason;return value }
         func flip(_ metrics:SpreadsheetMetrics)->SpreadsheetMetrics {
             SpreadsheetMetrics(values:flip(metrics.values),formulas:flip(metrics.formulas),shifted:flip(metrics.shifted),adjustedValues:metrics.adjustedValues.map(flip),adjustedFormulas:metrics.adjustedFormulas.map(flip),adjustedShifted:metrics.adjustedShifted.map(flip),unsupportedFormulasLeft:metrics.unsupportedFormulasRight,unsupportedFormulasRight:metrics.unsupportedFormulasLeft,partial:metrics.partial)
         }
@@ -62,7 +62,7 @@ public struct GlobalReview: Sendable {
                 var calculated=corpus != nil,issue=corpus?.issue
                 var visualCandidates:Int?,visualExact:Int?,passages:Int?
                 var activeRow=false,coverage:TextCoverageReport?
-                var partial = !a.parsed.issues.isEmpty || !b.parsed.issues.isEmpty || sheet?.partial == true
+                var partial = (a.parsed.isTextDocument && project.documents.first(where:{$0.role == .reference})?.parsed.pdf?.pages.contains(where:{$0.state != .available}) == true) || !a.parsed.issues.isEmpty || !b.parsed.issues.isEmpty || sheet?.partial == true
                 if let active=project.activePair,pairKey(active.leftID,active.rightID)==pairKey(a.id,b.id) {
                     activeRow=true;coverage=active.textCoverage
                     let reverse=active.leftID==b.id

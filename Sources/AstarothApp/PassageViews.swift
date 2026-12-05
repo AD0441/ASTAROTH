@@ -10,7 +10,7 @@ struct PairSelectors: View {
                 ForEach(workspace.subjects) { Text($0.name).tag(Optional($0.id)) }
             }
             Picker("Documento B", selection: Binding(get: { workspace.rightDocument?.id }, set: { workspace.choosePair(left:workspace.leftDocument?.id,right:$0) })) {
-                ForEach(workspace.subjects.filter { $0.id != workspace.leftDocument?.id && $0.format==workspace.leftDocument?.format }) { Text($0.name).tag(Optional($0.id)) }
+                ForEach(workspace.subjects.filter { $0.id != workspace.leftDocument?.id && workspace.leftDocument?.canCompare(to:$0) == true }) { Text($0.name).tag(Optional($0.id)) }
             }
         }.disabled(workspace.busy != nil)
     }
@@ -113,6 +113,7 @@ struct PassageDetail: View {
     private func column(_ side:String,_ document:DocumentSnapshot?,_ value:PassageSide) -> some View {
         VStack(alignment:.leading,spacing:10) {
             Text(side + " · " + (document?.name ?? "Documento")).font(.headline)
+            if let document,let pdf=value.location.pdf {PDFPagePreview(document:document,source:pdf,expected:value.text).frame(height:400)}
             Text(attributed(value.runs)).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading)
             if value.text.count > 12000 { Text("Usa Más texto para leer el pasaje completo en páginas de 12 000 caracteres.").font(.caption).foregroundStyle(.primary) }
             Text("Palabras \((value.location.tokenStart ?? 0)+1)…\((value.location.tokenStart ?? 0)+(value.location.tokenCount ?? 0)) · " + value.location.part).font(.caption).foregroundStyle(.primary)

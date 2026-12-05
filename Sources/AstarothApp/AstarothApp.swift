@@ -67,7 +67,7 @@ struct PreferencesView: View {
             }
             Text("Los documentos se procesan exclusivamente en este Mac. No se utilizan servicios externos ni IA en el análisis.")
                 .font(.callout).foregroundStyle(.secondary)
-            Text("ASTAROTH 0.6.0 · build 7").font(.caption).foregroundStyle(.secondary)
+            Text("ASTAROTH 0.7.0 · build 8").font(.caption).foregroundStyle(.secondary)
         }.padding(24)
     }
 }

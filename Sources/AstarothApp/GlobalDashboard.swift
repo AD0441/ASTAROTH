@@ -9,7 +9,7 @@ struct GlobalDashboard:View {
     @State private var onlyBookmarks=false
     private func rows(_ summary:GlobalReview)->[GlobalReviewRow] {
         summary.rows.filter { row in
-            (workspace.reviewFormat=="Todos" || row.format==workspace.reviewFormat) && (!onlyBookmarks || row.bookmarks>0) && (query.isEmpty || (row.leftName+" "+row.rightName).localizedCaseInsensitiveContains(query))
+            (workspace.reviewFormat=="Todos" || row.format==workspace.reviewFormat || (workspace.reviewFormat=="Texto" && !row.format.contains("XLSX"))) && (!onlyBookmarks || row.bookmarks>0) && (query.isEmpty || (row.leftName+" "+row.rightName).localizedCaseInsensitiveContains(query))
         }.sorted { a,b in
             if attentionFirst,a.contrast != b.contrast {return a.contrast>b.contrast}
             let x=workspace.reviewMetric.metric(a,adjusted:workspace.effectiveReviewAdjustment)?.score
@@ -24,11 +24,11 @@ struct GlobalDashboard:View {
             ScrollView {
                 VStack(alignment:.leading,spacing:12) {
                     header
-                    Text("\(summary.docx) DOCX · \(summary.xlsx) XLSX · pares compatibles: \(summary.calculated)/\(summary.comparable) calculados · \(summary.pending) pendientes · \(summary.partial) parciales").font(.callout).monospacedDigit()
+                    Text("\(summary.docx) DOCX · \(summary.pdf) PDF · \(summary.xlsx) XLSX · pares compatibles: \(summary.calculated)/\(summary.comparable) calculados · \(summary.pending) pendientes · \(summary.partial) parciales").font(.callout).monospacedDigit()
                     ReviewControls(workspace:workspace)
                     filters
                     if shown.isEmpty {
-                        ContentUnavailableView("Sin pares visibles",systemImage:"doc.on.doc",description:Text("Prueba otro formato o filtro; incorpora dos documentos del mismo formato para comparar."))
+                        ContentUnavailableView("Sin pares visibles",systemImage:"doc.on.doc",description:Text("Prueba otro formato o filtro; incorpora dos DOCX/PDF o dos XLSX para comparar."))
                             .frame(height:max(200,geometry.size.height-260))
                     } else {
                         GlobalPairTable(workspace:workspace,rows:shown).frame(height:max(200,geometry.size.height-260))

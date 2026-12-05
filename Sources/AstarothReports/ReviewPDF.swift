@@ -15,7 +15,7 @@ public enum ReviewPDF {
         }
         func name(_ id:UUID)->String { project.documents.first { $0.id==id }?.name ?? "Documento retirado (\(id.uuidString))" }
         func metric(_ title:String,_ value:TextMetric) throws {
-            let percent=value.score.map { String(format:"%.2f %%",locale:Locale(identifier:"en_US_POSIX"),$0*100) } ?? "No disponible (unión vacía)"
+            let percent=value.score.map { String(format:"%.2f %%",locale:Locale(identifier:"en_US_POSIX"),$0*100) } ?? (value.unavailableReason ?? "No disponible (unión vacía)")
             try add("\(title): \(percent). Grupos compartidos \(value.shared), unión \(value.union); A \(value.left), B \(value.right). Excluidos por referencia: A \(value.excludedLeft), B \(value.excludedRight).")
         }
         let subjects=project.documents.filter { $0.role == .subject }
@@ -35,11 +35,12 @@ public enum ReviewPDF {
         try add("Este informe reúne hechos observados, fuentes y anotaciones manuales. Una coincidencia no demuestra copia, autoría o intención. No es una certificación ni una conclusión automática.")
         let global=GlobalReview.build(project)
         try add("Resumen global",.heading)
-        try add("Archivos sujetos: DOCX \(global.docx), XLSX \(global.xlsx). Pares compatibles \(global.comparable), calculados \(global.calculated), pendientes \(global.pending), parciales \(global.partial).")
+        try add("Archivos sujetos: DOCX \(global.docx), PDF \(global.pdf), XLSX \(global.xlsx). Pares compatibles \(global.comparable), calculados \(global.calculated), pendientes \(global.pending), parciales \(global.partial).")
         try add("Anotaciones vigentes \(global.currentAnnotations), requieren contraste \(global.contrast), marcadores \(global.bookmarks). Son estados manuales por contexto, no revisión completa de todos los pares. Contextos históricos: \(global.historicalAnnotations).")
         try add("Cada métrica conserva su método y denominador. No se promedian texto, fórmulas e imágenes ni se calcula probabilidad de plagio.")
         try add("Fuentes adquiridas",.heading)
         for document in project.documents {
+            if let pdf=document.parsed.pdf {try add("PDF: \(pdf.pages.count) páginas; \(pdf.pages.filter {$0.state != .available}.count) sin texto extraíble. Orden PDFKit, sin OCR ni recomposición de columnas o guiones.")}
             try add(sourceID(document.id)+" · "+document.format+" - "+(document.role == .reference ? "Referencia común":"Documento a revisar"))
             try add("ID: "+document.id.uuidString+"\nSHA-256: "+document.sha256,.mono)
             try add("Adquisición UTC: "+document.acquiredAt.ISO8601Format()+". Bytes: \(document.bytes.count).")
@@ -62,13 +63,15 @@ public enum ReviewPDF {
             } else {
                 try metric("Texto bruto",comparison.raw)
                 if let adjusted=comparison.adjusted { try metric("Texto ajustado por referencia",adjusted) }
-                else { try add("Sin referencia DOCX compatible para el ajuste textual.") }
+                else { try add("Sin referencia DOCX/PDF compatible para el ajuste textual.") }
             }
             if let coverage=pair?.textCoverage {
                 try add("Cobertura de palabras por documento",.heading)
                 func coverageSide(_ side:String,_ value:WordCoverage) throws {
                     let percent=value.score.map {String(format:"%.2f %%",locale:Locale(identifier:"en_US_POSIX"),$0*100)} ?? "No disponible"
-                    try add("\(side): \(percent); \(value.sharedWords) palabras compartidas / \(value.words) palabras del cuerpo actual. En párrafos de menos de tres palabras: \(value.words-value.wordsInGroups).")
+                    try add("\(side): \(percent); \(value.sharedWords) palabras compartidas / \(value.words) palabras extraídas. En bloques de menos de tres palabras: \(value.words-value.wordsInGroups).")
+                    if let reason=value.unavailableReason {try add(reason)}
+                    if let reason=value.adjustedUnavailableReason {try add("Ajuste: "+reason)}
                     if let excluded=value.referenceWords,let outside=value.sharedOutsideReference,let base=value.adjustedDenominator {
                         let adjusted=value.adjustedScore.map {String(format:"%.2f %%",locale:Locale(identifier:"en_US_POSIX"),$0*100)} ?? "No disponible"
                         try add("\(side), excluyendo referencia: \(adjusted); \(outside) / \(base) palabras. Posiciones cubiertas por referencia excluidas: \(excluded).")

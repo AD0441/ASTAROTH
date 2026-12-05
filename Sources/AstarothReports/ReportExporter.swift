@@ -7,7 +7,7 @@ public enum ReportExporter {
         let comparison=project.activePair?.comparison ?? project.comparison
         guard comparison != nil || project.corpus != nil || !(project.reviewEvents ?? []).isEmpty else { throw AstarothError.invalid("compara documentos o añade una anotación antes de exportar") }
         struct Source: Codable {
-            var id: UUID; var name: String; var role: DocumentRole; var sha256: String; var bytes: Int; var acquiredAt: Date; var fileModifiedAt: Date?; var parsed: ParsedDocument
+            var id: UUID; var name: String; var role: DocumentRole; var format:String; var sha256: String; var bytes: Int; var acquiredAt: Date; var fileModifiedAt: Date?; var parsed: ParsedDocument
         }
         struct Report: Codable {
             var schema=3
@@ -20,9 +20,9 @@ public enum ReportExporter {
             var reviewEvents:[ReviewEvent]
             var errors:[String]
         }
-        let sources=project.documents.map { Source(id:$0.id,name:$0.name,role:$0.role,sha256:$0.sha256,bytes:$0.bytes.count,acquiredAt:$0.acquiredAt,fileModifiedAt:$0.fileModifiedAt,parsed:$0.parsed) }
+        let sources=project.documents.map { Source(id:$0.id,name:$0.name,role:$0.role,format:$0.format,sha256:$0.sha256,bytes:$0.bytes.count,acquiredAt:$0.acquiredAt,fileModifiedAt:$0.fileModifiedAt,parsed:$0.parsed) }
         let encoder=JSONEncoder();encoder.outputFormatting=[.prettyPrinted,.sortedKeys];encoder.dateEncodingStrategy = .iso8601
-        return try encoder.encode(Report(project:project.name,sources:sources,runAt:project.lastRunAt,comparison:comparison,activePair:project.activePair,corpus:project.corpus,reviewEvents:project.reviewEvents ?? [],errors:project.errors))
+        return try encoder.encode(Report(schema:project.documents.contains {$0.parsed.pdf != nil} ? 4:3,project:project.name,sources:sources,runAt:project.lastRunAt,comparison:comparison,activePair:project.activePair,corpus:project.corpus,reviewEvents:project.reviewEvents ?? [],errors:project.errors))
     }
     public static func csvCell(_ value: String) -> String {
         let leading=value.trimmingCharacters(in:.whitespacesAndNewlines)
@@ -41,7 +41,7 @@ public enum ReportExporter {
             row.spreadsheet=c.spreadsheet;pairs=[row]
         }
         guard !pairs.isEmpty else { throw AstarothError.invalid("no hay pares calculados para CSV; exporta el cuaderno mediante JSON") }
-        let header=["proyecto","documento_A","documento_B","hash_A","hash_B","identidad_binaria","3gramas_comunes","3gramas_union","jaccard_bruto","jaccard_ajustado","excluidos_A","excluidos_B","metodo","limites","estado_par","anotaciones_manuales","formato_A","formato_B","excel_valores","excel_valores_ajustados","excel_formulas","excel_formulas_ajustadas","excel_patrones_a1","excel_patrones_ajustados","excel_cobertura_parcial","cobertura_palabras_metodo","palabras_compartidas_A","palabras_base_A","palabras_compartidas_B","palabras_base_B","cobertura_palabras_A","cobertura_palabras_B","palabras_referencia_A","palabras_referencia_B","cobertura_palabras_ajustada_A","cobertura_palabras_ajustada_B","rango_metodo","rango_A","rango_B","rango_posiciones","rango_valores_iguales","rango_formulas_iguales","rango_patrones_iguales"]
+        let header=["proyecto","documento_A","documento_B","hash_A","hash_B","identidad_binaria","3gramas_comunes","3gramas_union","jaccard_bruto","jaccard_ajustado","excluidos_A","excluidos_B","metodo","limites","estado_par","anotaciones_manuales","formato_A","formato_B","excel_valores","excel_valores_ajustados","excel_formulas","excel_formulas_ajustadas","excel_patrones_a1","excel_patrones_ajustados","excel_cobertura_parcial","cobertura_palabras_metodo","palabras_compartidas_A","palabras_base_A","palabras_compartidas_B","palabras_base_B","cobertura_palabras_A","cobertura_palabras_B","palabras_referencia_A","palabras_referencia_B","cobertura_palabras_ajustada_A","cobertura_palabras_ajustada_B","rango_metodo","rango_A","rango_B","rango_posiciones","rango_valores_iguales","rango_formulas_iguales","rango_patrones_iguales","pdf_paginas_A","pdf_paginas_B","pdf_paginas_sin_texto_A","pdf_paginas_sin_texto_B"]
         let limitations="Grupos únicos de tres palabras; no autoría ni infracción. Frecuencia no descontada. Anotaciones manuales separadas de evidencias."
         var rows=[header]
         for pair in pairs {
@@ -73,6 +73,8 @@ public enum ReportExporter {
             let rangeA=reverse ? range?.rightSelection:range?.leftSelection,rangeB=reverse ? range?.leftSelection:range?.rightSelection
             row += [range?.method ?? "",rangeA.map {$0.sheetPart+"!"+$0.range} ?? "",rangeB.map {$0.sheetPart+"!"+$0.range} ?? "",number(range?.cells.count)]
             row += [number(range?.cells.filter {$0.value == .equal}.count),number(range?.cells.filter {$0.formula == .equal}.count),number(range?.cells.filter {$0.pattern == .equal}.count)]
+            row += [number(a?.parsed.pdf?.pages.count),number(b?.parsed.pdf?.pages.count),number(a?.parsed.pdf?.pages.filter {$0.state != .available}.count),number(b?.parsed.pdf?.pages.filter {$0.state != .available}.count)]
+            if a?.parsed.pdf != nil || b?.parsed.pdf != nil || project.documents.contains(where:{$0.role == .reference && $0.parsed.pdf != nil}) {row[13] += " PDF: grupos dentro de páginas; orden PDFKit, sin OCR ni recomposición de columnas. " + [pair.raw?.unavailableReason,pair.adjusted?.unavailableReason].compactMap {$0}.joined(separator:" ")}
             rows.append(row)
         }
         return Data((rows.map { $0.map(csvCell).joined(separator:",") }.joined(separator:"\r\n")+"\r\n").utf8)

@@ -87,13 +87,14 @@ struct TextMetricChart: View {
             if let adjusted = comparison.adjusted {
                 Text("Referencia aplicada: se excluyeron \(adjusted.excludedLeft) 3-gramas de A y \(adjusted.excludedRight) de B.").font(.callout).foregroundStyle(.secondary)
             }
-            Text("Jaccard de conjuntos de 3 palabras dentro de párrafos del cuerpo actual. Unión vacía: no disponible. La referencia ajusta solo texto; no identifica autoría ni significado.").font(.caption).foregroundStyle(.secondary)
+            if let reason=comparison.raw.unavailableReason ?? comparison.adjusted?.unavailableReason {Text(reason).font(.callout)}
+            Text("Jaccard de conjuntos de 3 palabras dentro de párrafos DOCX o páginas PDF. Unión vacía: no disponible. La referencia ajusta solo texto; no identifica autoría ni significado.").font(.caption).foregroundStyle(.secondary)
         }
     }
 }
 struct DimensionCoverageTable: View {
     let workspace: Workspace
-    private var dimensions:[ReviewDimension] { ReviewProjection.dimensions(for:workspace.leftDocument?.parsed).filter { $0 != .overview } }
+    private var dimensions:[ReviewDimension] { ReviewProjection.dimensions(for:workspace.leftDocument?.parsed.pdf != nil ? workspace.leftDocument?.parsed:workspace.rightDocument?.parsed.pdf != nil ? workspace.rightDocument?.parsed:workspace.leftDocument?.parsed).filter { $0 != .overview } }
     var body: some View {
         Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 14) {
             GridRow { Text("Dimensión"); Text("Documento A"); Text("Documento B"); Text("Hallazgos"); Text("") }.font(.caption).foregroundStyle(.secondary)

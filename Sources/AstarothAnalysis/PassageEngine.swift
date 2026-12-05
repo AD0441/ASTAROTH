@@ -80,7 +80,9 @@ public enum PassageEngine {
         if let ref {
             for p in ref.paragraphs {
                 for (i, key) in p.keys.enumerated() where referencePositions[key] == nil {
-                    var location = p.segment.source; location.tokenStart = i; location.tokenCount = 3; referencePositions[key] = location
+                    var location = p.segment.source; location.tokenStart = i; location.tokenCount = 3
+                    if var pdf=location.pdf {pdf.start=p.ranges[i].location;pdf.count=NSMaxRange(p.ranges[i+2])-pdf.start;location.pdf=pdf}
+                    referencePositions[key] = location
                 }
             }
         }
@@ -100,7 +102,7 @@ public enum PassageEngine {
             passages.append(MatchedPassage(left: leftSide, right: rightSide, words: r.length, referenceGrams: excluded, referenceLocations: sources, leftHash: left.sha256, rightHash: right.sha256, referenceHash: reference?.sha256))
         }
         var report=PassageReport(passages: passages, partial: partial, candidatePairs: min(candidates, 250_000))
-        if left.parsed.pdf != nil || right.parsed.pdf != nil {report.coverage="PDF: grupos dentro de cada página, orden PDFKit sin recomponer columnas o guiones. DOCX: dentro de párrafos. Sin OCR. " + report.coverage;report.partial = report.partial || !left.parsed.issues.isEmpty || !right.parsed.issues.isEmpty}
+        if left.parsed.pdf != nil || right.parsed.pdf != nil || reference?.parsed.pdf != nil {report.coverage="PDF: grupos dentro de cada página, orden PDFKit sin recomponer columnas o guiones. DOCX: dentro de párrafos. Sin OCR. " + report.coverage;report.partial = report.partial || !left.parsed.issues.isEmpty || !right.parsed.issues.isEmpty || !(reference?.parsed.issues.isEmpty ?? true);report.coverage += " " + PDFTextAvailability.notes([left,right,reference]).joined(separator:" ")}
         return report
     }
     private static func side(_ paragraph: IndexedParagraph, start: Int, length: Int, referenceOffsets: Set<Int>) -> PassageSide {

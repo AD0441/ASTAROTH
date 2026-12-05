@@ -161,13 +161,14 @@ public struct Finding: Codable, Equatable, Identifiable, Sendable {
     }
 }
 public struct TextMetric: Codable, Equatable, Sendable {
+    public var unavailableReason:String?
     public var shared: Int
     public var union: Int
     public var left: Int
     public var right: Int
     public var excludedLeft: Int
     public var excludedRight: Int
-    public var score: Double? { union == 0 ? nil : Double(shared) / Double(union) }
+    public var score: Double? { union == 0 || unavailableReason != nil ? nil : Double(shared) / Double(union) }
     public init(shared: Int, union: Int, left: Int, right: Int, excludedLeft: Int = 0, excludedRight: Int = 0) {
         self.shared = shared; self.union = union; self.left = left; self.right = right
         self.excludedLeft = excludedLeft; self.excludedRight = excludedRight

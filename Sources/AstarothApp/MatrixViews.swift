@@ -6,7 +6,7 @@ struct MatrixView: View {
     @Bindable var workspace: Workspace
     @State private var query=""
     private var docs:[DocumentSnapshot] { workspace.subjects }
-    private var shown:[DocumentSnapshot] { docs.filter { (workspace.reviewFormat=="Todos" || $0.format==workspace.reviewFormat) && (query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)) } }
+    private var shown:[DocumentSnapshot] { docs.filter { (workspace.reviewFormat=="Todos" || $0.format==workspace.reviewFormat || (workspace.reviewFormat=="Texto" && $0.parsed.isTextDocument)) && (query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)) } }
     private var pairs:[String:CorpusPair] { Dictionary(uniqueKeysWithValues:(workspace.project.corpus?.pairs ?? []).map { ($0.id,$0) }) }
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
@@ -14,9 +14,9 @@ struct MatrixView: View {
             Text("\(docs.count) documentos · \(docs.count * max(0,docs.count-1)/2) pares posibles. Hasta 40 sujetos, 64 MiB adquiridos y 500 000 tokens y celdas en los índices.").font(.callout).foregroundStyle(.primary)
             ReviewControls(workspace:workspace)
             TextField("Filtrar nombres",text:$query).textFieldStyle(.roundedBorder)
-            Text(workspace.compatibleReviewReference ? "Referencia del método: "+(workspace.reference?.name ?? ""):"Sin referencia del mismo formato para este método.").font(.caption)
+            Text(workspace.compatibleReviewReference ? "Referencia del método: "+(workspace.reference?.name ?? ""):"Sin referencia compatible para este método.").font(.caption)
             Text("Selecciona una celda para abrir sus evidencias. La intensidad representa Jaccard, no probabilidad de copia. — = pendiente; N/D = método no aplicable o unión vacía; Error = no se pudo calcular. N/A = formatos distintos.").font(.caption).foregroundStyle(.primary)
-            if docs.count < 2 { ContentUnavailableView("Añade dos archivos del mismo formato",systemImage:"square.grid.3x3",description:Text("Incorpora documentos desde la barra de herramientas o Proyecto.")) }
+            if docs.count < 2 { ContentUnavailableView("Añade dos DOCX/PDF o dos XLSX",systemImage:"square.grid.3x3",description:Text("Incorpora documentos desde la barra de herramientas o Proyecto.")) }
             else {
                 let lookup=pairs
                 ScrollView([.horizontal,.vertical]) {
@@ -54,18 +54,18 @@ struct MatrixView: View {
         case .formulas:metric=useAdjusted ? pair?.spreadsheet?.adjustedFormulas:pair?.spreadsheet?.formulas
         case .shifted:metric=useAdjusted ? pair?.spreadsheet?.adjustedShifted:pair?.spreadsheet?.shifted
         }
-        let text=a.id == b.id ? "·" : a.format != b.format ? "N/A" : pair == nil ? "—" : pair?.issue != nil ? "Error" : metric?.score.map { $0.formatted(.percent.precision(.fractionLength(0))) } ?? "N/D"
+        let text=a.id == b.id ? "·" : !a.canCompare(to:b) ? "N/A" : pair == nil ? "—" : pair?.issue != nil ? "Error" : metric?.score.map { $0.formatted(.percent.precision(.fractionLength(0))) } ?? "N/D"
         return Button { workspace.openPair(a.id,b.id) } label: {
             Text(text).font(.system(.caption,design:.monospaced)).frame(width:58,height:32)
                 .background(a.id == b.id ? Color.clear : Color.accentColor.opacity((metric?.score ?? 0)*0.25))
                 .overlay(Rectangle().stroke(Color(nsColor:.separatorColor),lineWidth:0.5))
-        }.buttonStyle(.plain).disabled(a.id == b.id || a.format != b.format || workspace.busy != nil)
-            .help(a.format != b.format ? "Formatos distintos: estas métricas no se aplican.":pair?.issue ?? (a.name + " ↔ " + b.name + " · " + text))
+        }.buttonStyle(.plain).disabled(a.id == b.id || !a.canCompare(to:b) || workspace.busy != nil)
+            .help(!a.canCompare(to:b) ? "Formatos distintos: estas métricas no se aplican.":pair?.issue ?? (a.name + " ↔ " + b.name + " · " + text))
             .accessibilityLabel(a.name + ", " + b.name + ", " + text)
     }
     private var frequencyTable:some View {
         VStack(alignment:.leading,spacing:10) {
-            Text("Elementos textuales comunes DOCX").font(.title2).fontWeight(.semibold)
+            Text("Elementos textuales comunes DOCX/PDF").font(.title2).fontWeight(.semibold)
             Text("Primeros 200 grupos compartidos, ordenados por frecuencia. Cada documento cuenta una vez. La frecuencia no se descuenta automáticamente; solo la referencia ajusta el texto.").font(.caption).foregroundStyle(.primary).frame(maxWidth:680,alignment:.leading)
             ForEach(workspace.project.corpus?.frequencies ?? []) { item in
                 HStack {

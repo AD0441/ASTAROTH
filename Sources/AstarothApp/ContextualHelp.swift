@@ -2,9 +2,10 @@ import SwiftUI
 import AstarothAnalysis
 
 enum HelpTopic: String, CaseIterable {
-    case wordCoverage, ranges, global, spreadsheet, visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
+    case pdf, wordCoverage, ranges, global, spreadsheet, visual, report, matrix, notebook, overview, text, structure, metadata, identifiers, resources, editing, identity, reference, coverage, differences, evidence
     var title: String {
         switch self {
+        case .pdf: "¿Qué puedo revisar en un PDF?"
         case .wordCoverage: "¿Cuánto texto comparte cada documento?"
         case .ranges: "¿Cómo comparo dos rangos Excel?"
         case .global: "¿Cómo leo el resumen global?"
@@ -29,13 +30,14 @@ enum HelpTopic: String, CaseIterable {
     }
     var explanation: String {
         switch self {
+        case .pdf: "La app lee el texto seleccionable de cada página y señala los pasajes compartidos sobre una copia de la página original. Puedes recorrer las coincidencias con Anterior y Siguiente."
         case .wordCoverage: "Cuenta las palabras que forman parte de grupos de tres presentes en ambos documentos. Cada posición cuenta una vez, aunque los grupos se solapen. A y B tienen su propio total de palabras."
         case .ranges: "Elige una hoja y un rango en cada libro. Se comparan la primera celda de A con la primera de B, y así sucesivamente. Puedes desplazar un rango si los datos están en otra posición."
         case .global: "Reúne los documentos, pares calculados y pendientes, cobertura y anotaciones. Elige una métrica para ordenar los pares y abre sus fuentes. La atención manual viene de tus notas marcadas como requiere contraste."
         case .spreadsheet: "Compara valores guardados, fórmulas exactas y patrones de referencias locales. Conserva la hoja y celda de cada coincidencia. Un resultado guardado puede venir de un cálculo anterior."
         case .visual: "Busca imágenes que podrían ser versiones de otra, aunque cambie el tamaño, la compresión o una parte recortada. Presenta candidatos para que compares las miniaturas y abras sus fuentes."
         case .report: "Reúne el par revisado, sus pasajes completos, fuentes, resultados visuales, matriz y últimas anotaciones guardadas en un documento que puedes compartir."
-        case .matrix: "Cada fila y columna es un documento. Una celda muestra las coincidencias entre dos archivos según el método elegido: texto DOCX, valores o fórmulas Excel. Pulsa la celda para revisar sus evidencias."
+        case .matrix: "Cada fila y columna es un documento. Una celda muestra las coincidencias entre dos archivos según el método elegido: texto DOCX/PDF, valores o fórmulas Excel. Pulsa la celda para revisar sus evidencias."
         case .notebook: "Guarda tus notas, estados y marcadores sobre un pasaje o hallazgo. Cada guardado añade un registro al historial, separado de los resultados que calcula la app."
         case .overview: "Reúne lo que la app pudo revisar en los dos documentos. Puedes elegir un análisis y abrir los fragmentos o datos que sustentan cada hallazgo."
         case .text: "Busca grupos de tres palabras seguidas presentes en ambos documentos y los reúne en pasajes consecutivos. El porcentaje compara los grupos compartidos con los grupos diferentes encontrados."
@@ -45,7 +47,7 @@ enum HelpTopic: String, CaseIterable {
         case .resources: "Compara los datos de las imágenes y otros recursos incorporados que la app puede inspeccionar. Permite ver si un recurso está guardado exactamente igual en ambos archivos."
         case .editing: "Algunos archivos conservan inserciones, texto eliminado, comentarios o texto marcado como oculto. Aquí puedes revisar los rastros que todavía están guardados."
         case .identity: "La app calcula una huella a partir de todos los datos del archivo. Si las huellas coinciden, los archivos adquiridos contienen exactamente los mismos datos, aunque sus nombres sean distintos."
-        case .reference: "Es una guía, plantilla o documento base que ambos trabajos podrían compartir. La app muestra cómo cambian las coincidencias al quitar elementos presentes en esa referencia: grupos de palabras en DOCX y valores o fórmulas en Excel."
+        case .reference: "Es una guía, plantilla o documento base que ambos trabajos podrían compartir. La app muestra cómo cambian las coincidencias al quitar elementos presentes en esa referencia: grupos de palabras en DOCX/PDF y valores o fórmulas en Excel."
         case .coverage: "Indica qué se pudo revisar y qué quedó sin comprobar. Disponible: se obtuvo el dato. Ausente: se buscó y no se encontró. No soportado: esta versión no lo revisa. No legible o error: no se pudo obtener con seguridad."
         case .differences: "Se encontró un párrafo que no tiene un equivalente textual exacto en el cuerpo del otro documento, después de aplicar las reglas de comparación."
         case .evidence: "Es un registro de algo observado en los archivos, con acceso a su fuente. En el cuaderno puedes añadir un estado, una nota y un marcador; son tu revisión y se guardan aparte del resultado calculado."
@@ -53,6 +55,7 @@ enum HelpTopic: String, CaseIterable {
     }
     var example: String {
         switch self {
+        case .pdf: "Un mismo párrafo puede aparecer en Word y en la página 2 de un PDF. El resaltado señala su ubicación en el PDF."
         case .wordCoverage: "Si A tiene 100 palabras y B tiene 200, un tramo común de 30 palabras ocupa el 30 % de A y el 15 % de B. Es un ejemplo ilustrativo."
         case .ranges: "A1:C3 y A4:C6 tienen el mismo tamaño. A1 se compara con A4, B1 con B4 y C1 con C4. La app muestra por separado valores, fórmulas y patrones locales."
         case .global: "Puedes ordenar por fórmulas Excel y abrir el par que deseas revisar. Un porcentaje textual de DOCX no se mezcla con el parecido de imágenes."
@@ -77,6 +80,7 @@ enum HelpTopic: String, CaseIterable {
     }
     var limitation: String {
         switch self {
+        case .pdf: "Sin OCR, sin reconstruir columnas ni corregir guiones. Una página sin texto extraíble reduce la cobertura. El resaltado no prueba plagio; enlaces y acciones no se ejecutan."
         case .wordCoverage: "La base incluye todo el cuerpo actual; párrafos de menos de tres palabras no generan grupos. Al excluir referencia se retiran sus posiciones de palabras tanto de la coincidencia como de la base. No mide plagio, no usa pasajes recortados ni equivale al Jaccard."
         case .ranges: "Hasta 20 filas y 20 columnas. La alineación la eliges tú; no prueba que las hojas correspondan. No ejecuta fórmulas, no ajusta por referencia y distingue vacíos de valores no legibles."
         case .global: "Las métricas no son una probabilidad de plagio. Pendiente, parcial, error y N/D son estados distintos. Una anotación revisada no da por terminado todo el par."

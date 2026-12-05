@@ -12,7 +12,7 @@ struct DocumentsView: View {
         if workspace.project.documents.isEmpty {
             ContentUnavailableView {
                 Label("Aún no hay documentos", systemImage: "doc.on.doc")
-            } description: { Text("Incorpora DOCX o XLSX para inspeccionar texto, celdas, propiedades y estructura.") }
+            } description: { Text("Incorpora DOCX, PDF o XLSX para inspeccionar texto, celdas, propiedades y estructura.") }
             actions: { Button("Incorporar documentos…") { workspace.chooseDocuments(role: .subject) }.disabled(workspace.busy != nil) }
         } else {
             HSplitView {
@@ -44,7 +44,7 @@ struct DocumentInspector: View {
                 if let modified = document.fileModifiedAt { Text("Modificación en sistema de archivos: \(modified.formatted(date: .abbreviated, time: .standard))").font(.caption).foregroundStyle(.secondary) }
             }.padding(.horizontal, 20).padding(.top, 20)
             Picker("Inspección", selection: $tab) {
-                ForEach(["Propiedades", document.parsed.workbook == nil ? "Texto":"Celdas", "Estructura", "Cobertura"], id: \.self) { Text(LocalizedStringKey($0)).tag($0) }
+                ForEach((document.parsed.pdf != nil ? ["Propiedades","Texto","Cobertura"] : ["Propiedades", document.parsed.workbook == nil ? "Texto":"Celdas", "Estructura", "Cobertura"]), id: \.self) { Text(LocalizedStringKey($0)).tag($0) }
             }.pickerStyle(.segmented).padding(.horizontal, 20)
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 16) {
@@ -65,7 +65,7 @@ struct DocumentInspector: View {
                         Text("Hasta 2000 propiedades visibles; JSON conserva todas las extraídas.").font(.caption).foregroundStyle(.secondary)
                     case "Celdas": SpreadsheetCellsView(document:document) { source=SourceSelection(document:document,location:$0) }
                     case "Texto":
-                        Text("Texto extraído. No es un renderizado completo de Word. Las inserciones también forman parte del texto actual; sus rastros se muestran por separado.").font(.callout).foregroundStyle(.secondary)
+                        Text(document.parsed.pdf != nil ? "Texto seleccionable por página, en el orden de lectura de PDFKit. Sin OCR ni recomposición de columnas o guiones." : "Texto extraído. No es un renderizado completo de Word. Las inserciones también forman parte del texto actual; sus rastros se muestran por separado.").font(.callout).foregroundStyle(.secondary)
                         ForEach(Array(document.parsed.segments.prefix(1000))) { segment in
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(kindTitle(segment.kind)).font(.caption).foregroundStyle(.secondary)
@@ -99,9 +99,9 @@ struct DocumentInspector: View {
                             Divider(); Text("Problemas de lectura").font(.headline)
                             ForEach(Array(Set(document.parsed.issues)).sorted(), id: \.self) { Text($0).foregroundStyle(.secondary) }
                         }
-                        Divider(); Text("Inventario ZIP (\(document.parsed.parts.count) partes)").font(.headline)
+                        Divider(); Text(document.parsed.pdf != nil ? "Páginas PDF (\(document.parsed.parts.count))" : "Inventario ZIP (\(document.parsed.parts.count) partes)").font(.headline)
                         ForEach(document.parsed.parts, id: \.self) { part in
-                            Button(part) { source = SourceSelection(document: document, location: Location(part, "/")) }.buttonStyle(.link).font(.caption)
+                            Button(part) { source = SourceSelection(document: document, location: document.parsed.segments.first(where:{$0.source.part==part})?.source ?? Location(part, "/")) }.buttonStyle(.link).font(.caption)
                         }
                     }
                 }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
@@ -113,7 +113,7 @@ struct DocumentInspector: View {
 func kindTitle(_ kind: TextKind) -> String {
     switch kind { case .current: "Texto actual"; case .inserted: "Inserción registrada"; case .deleted: "Eliminación registrada"; case .hidden: "Oculto explícito"; case .comment: "Comentario"; case .header: "Encabezado"; case .footer: "Pie" }
 }
-struct SourceView: View {
+struct XMLSourceView: View {
     let selection: SourceSelection
     @Environment(\.dismiss) private var dismiss
     @State private var rawPart = "Cargando parte…"
