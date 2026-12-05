@@ -78,10 +78,10 @@ public enum ReportExporter {
             let reference=project.documents.first {$0.role == .reference}
             let missingReference=reference?.parsed.pdf?.pages.filter {$0.state != .available}.count
             let partialText=(a?.parsed.pdf?.pages.contains {$0.state != .available} == true) || (b?.parsed.pdf?.pages.contains {$0.state != .available} == true)
-            let partialAdjustment=pair.adjusted != nil && (missingReference ?? 0)>0
+            let partialAdjustment=pair.adjusted != nil && (partialText || (missingReference ?? 0)>0)
             row += [reference?.name ?? "",reference?.sha256 ?? "",reference?.format ?? "",number(reference?.parsed.pdf?.pages.count),number(missingReference),String(partialText),String(partialAdjustment)]
             if pair.raw != nil && (partialText || partialAdjustment) {row[14]="parcial"}
-            if partialAdjustment {row[13] += " Referencia PDF: \(missingReference ?? 0) páginas sin texto extraíble; ajuste parcial."}
+            if pair.adjusted != nil && (missingReference ?? 0)>0 {row[13] += " Referencia PDF: \(missingReference ?? 0) páginas sin texto extraíble; ajuste parcial."}
             rows.append(row)
         }
         return Data((rows.map { $0.map(csvCell).joined(separator:",") }.joined(separator:"\r\n")+"\r\n").utf8)

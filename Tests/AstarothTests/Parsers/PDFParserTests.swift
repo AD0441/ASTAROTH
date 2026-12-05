@@ -182,5 +182,13 @@ func pdfSnapshot(_ text:[String], role:DocumentRole = .subject) throws -> Docume
         let csv=String(decoding:try ReportExporter.csv(project),as:UTF8.self)
         #expect(csv.contains("referencia_pdf_sin_texto") && csv.contains(reference.sha256))
         #expect(csv.contains("parcial") && csv.contains("Referencia PDF: 1 páginas"))
+        let partialSubject=try pdfSnapshot(["uno dos tres cuatro cinco", ""]),completeReference=try pdfSnapshot(["uno dos tres"],role:.reference)
+        project.documents=[word,partialSubject,completeReference];project.corpus=try CorpusEngine.run([word,partialSubject],reference:completeReference)
+        let partialCSV=String(decoding:try ReportExporter.csv(project),as:UTF8.self).components(separatedBy:"\r\n")
+        let headers=partialCSV[0].dropFirst().dropLast().components(separatedBy:"\",\"")
+        let values=partialCSV[1].dropFirst().dropLast().components(separatedBy:"\",\"")
+        let fields=Dictionary(uniqueKeysWithValues:zip(headers,values))
+        #expect(fields["texto_cobertura_parcial"]=="true" && fields["ajuste_cobertura_parcial"]=="true")
+        #expect(fields["referencia_pdf_sin_texto"]=="0" && fields["estado_par"]=="parcial")
     }
 }
