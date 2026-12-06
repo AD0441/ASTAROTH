@@ -9,3 +9,5 @@ dist/
 !docs/examples/Corpus-Excel-sintetico.astaroth
 !docs/examples/Revision-06-Word.astaroth
 !docs/examples/Revision-06-Excel.astaroth
+!docs/examples/Revision-07-PDF.astaroth
+!docs/examples/Revision-07-Word-PDF.astaroth

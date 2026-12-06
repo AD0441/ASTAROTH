@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 · 2026-12-05 · PDF y lectura A/B
+- Entrada PDF seleccionable, pares PDF/PDF y Word/PDF, con referencias textuales compatibles.
+- Página original, resaltado verificable, ampliación, navegación y ayudas; enlaces y acciones inertes.
+- N/D ante falta de texto, cobertura de páginas y referencias parciales explícita; sin diferencias inferidas de la paginación.
+- Esquema 4 y compatibilidad 1/2/3; JSON/PDF/CSV con fuentes y cobertura de referencia.
+- 140 pruebas / 21 suites Debug y Release, mutación y arnés nativo. Dos ejemplos íntegramente sintéticos.
+- Sin OCR, reconstrucción de columnas, citas automáticas ni análisis semántico.
+
 ## 0.6.0 · 2026-12-04 · Revisión localizada
 - Resumen global compacto, filtros compartidos con matriz y par activo identificado.
 - Valores y fórmulas originales A/B con procedencia técnica plegable.

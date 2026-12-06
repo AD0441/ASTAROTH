@@ -1,0 +1,18 @@
+{
+  "projectSavedViaNativePanel": "/private/tmp/QA-07-guardado.astaroth",
+  "projectMatchesReopenedSyntheticExample": true,
+  "savedSHA256": "da7bba8cdfabd83504fa735101960d3e8a5eca16d9d6a99ea97bceaf627d4bd0",
+  "nativePDFExport": "/private/tmp/QA-07-informe.pdf",
+  "nativeStatus": "Exportación PDF guardada.",
+  "scope": "QA with synthetic corpus; native Save/Open/Export PDF and valid persisted project, not full VoiceOver certification.",
+  "dirtyCloseGuard": {
+    "observed": true,
+    "actions": [
+      "Guardar…",
+      "Descartar",
+      "Cancelar"
+    ],
+    "cancelPreservedWindow": true,
+    "source": "native AXCloseButton and actual modal alert; final QA synthetic project"
+  }
+}

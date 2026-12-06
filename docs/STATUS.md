@@ -1,4 +1,14 @@
-# Estado · 0.6.0 build 7 · 2026-12-04
+# Estado · 0.7.0 build 8 · 2026-12-05
+
+Entrada PDF con texto seleccionable y comparación PDF/PDF o DOCX/PDF. Visor nativo A/B de páginas originales, resaltado exacto verificado, zoom, navegación y ayuda «?». Las páginas sin texto y las referencias parciales se declaran; PDF sin grupos comparables devuelve N/D. Sin OCR. Se conservan las capacidades Word y Excel de 0.6. [Contrato y límites](RELEASE_0_7.md).
+
+140 pruebas / 21 suites Debug y Release locales y en [CI Swift 6.2.4](https://github.com/AD0441/ASTAROTH/actions/runs/47561618413). Revisión independiente de corrección aprobada. Arnés nativo de visor/Workspace y recepción de lotes PDF aprobado. Guardado, reapertura y exportación PDF mediante paneles comprobados con datos sintéticos; cierre con cambios y cancelación observados. Los ejemplos PDF/PDF y Word/PDF incluyen proyectos e informes PDF/JSON/CSV.
+
+App 0.7 instalada en `/Applications/Astaroth.app`, con respaldo 0.6. Firma estricta válida y ejecutable idéntico al ZIP reextraído. Firma ad hoc, sin notarización. El control DOCX creado en Word se adquirió y comparó sin modificar sus bytes. No se obtuvo un control XLSX legible recién guardado en Excel ni un PDF exportado por Word: esa aceptación sigue pendiente. No se certifica accesibilidad integral ni detección de plagio. Evidencia y cierre visual en [VALIDATION](VALIDATION.md).
+
+## Estado histórico 0.6
+
+### 0.6.0 build 7 · 2026-12-04
 
 Implementados: dashboard compacto con preferencias compartidas con matriz; fuentes A/B; cobertura de palabras por documento, con base propia y exclusión de referencia; rangos Excel de igual tamaño, hasta 20 × 20 posiciones. Los rangos muestran valores guardados, fórmulas exactas y patrones locales por separado. Se conservan y verifican contra originales al reabrir. Los proyectos históricos sin estos campos siguen siendo legibles; no se inventan resultados pendientes.
 

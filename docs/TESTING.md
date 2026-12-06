@@ -38,3 +38,8 @@ Las pruebas no calibran plagio, falsos positivos/negativos ni rendimiento sobre 
 No XCTest UI automatizado completo; control visual CUA bloqueado por enlace simbólico del workspace. Comprobaciones UI acotadas con menús y capturas de ventana mediante herramientas nativas.
 
 CI final: [46961378658](https://github.com/AD0441/ASTAROTH/actions/runs/46961378658), correcta en Swift 6.2.4/macOS Intel. Debug y Release: 37 pruebas / 6 suites. Revisión visual posterior al desbloqueo: ocho capturas válidas y dictamen independiente ship dentro del alcance registrado en VALIDATION.md.
+
+
+## Pruebas 0.7
+
+`./script/test.sh` y `./script/test.sh -c release`: 140 pruebas / 21 suites. Para reconstruir ejemplos sintéticos PDF/PDF y DOCX/PDF: `swift run AstarothBench --pdf-examples Tests/AstarothTests/Fixtures /private/tmp/astaroth-v07-examples`. El generador PDF es `script/make_pdf_fixtures.swift`. Las comprobaciones de paneles, visor nativo y controles Office tienen alcance limitado y resultados explícitos en [VALIDATION](VALIDATION.md); los fixtures programáticos no certifican compatibilidad con todos los editores.

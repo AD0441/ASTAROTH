@@ -21,3 +21,6 @@ Ver contrato en RELEASE_0_3.md. Hasta 40 sujetos y una referencia, 64 MiB adquir
 
 ## Ampliación autorizada 0.4
 Comparación visual raster e informe PDF, contrato en [RELEASE_0_4](RELEASE_0_4.md). Originales intactos, identidad binaria separada, cobertura parcial explícita, notas manuales y fuentes trazables. La entrada permanece DOCX.
+
+## Ampliación autorizada 0.7
+Entrada PDF seleccionable y visor A/B, contrato [RELEASE_0_7](RELEASE_0_7.md). Texto DOCX/PDF comparable; XLSX separado. Esquema 4, páginas y rangos UTF-16 verificables, cobertura parcial y N/D explícitos. OCR y nuevas inferencias aplazados.
