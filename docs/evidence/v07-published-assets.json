@@ -1,0 +1,39 @@
+{
+  "release": "https://github.com/AD0441/ASTAROTH/releases/tag/v0.7.0",
+  "releaseTarget": "c4c9b61cd08c881c03f9db996be00fa8c8fea6f2",
+  "downloadedAfterPublication": true,
+  "assets": [
+    {
+      "name": "Astaroth-0.7.0.zip",
+      "sha256": "6f633fc47d086bc26b4a3f4b127504140b48e6970185aa6762f3273309400113",
+      "matchesLocal": true
+    },
+    {
+      "name": "Astaroth-0.7.0.sha256",
+      "sha256": "bb90d437e70d181bc0154f6c7d119631957ba54c6b926e5c249c31dc5e55a4b6",
+      "matchesLocal": true
+    },
+    {
+      "name": "Revision-07-PDF.astaroth",
+      "sha256": "da7bba8cdfabd83504fa735101960d3e8a5eca16d9d6a99ea97bceaf627d4bd0",
+      "matchesLocal": true
+    },
+    {
+      "name": "Revision-07-PDF.pdf",
+      "sha256": "db3ccf5815f024b0406124c8b2a0e505b3ce8b6b22c55a7c5cdf1d6bdeae5e0f",
+      "matchesLocal": true
+    },
+    {
+      "name": "Revision-07-Word-PDF.astaroth",
+      "sha256": "af0e3ae46126e90b9f92131460614a434f534d57103ce61fffe16c38b8f860d9",
+      "matchesLocal": true
+    },
+    {
+      "name": "Revision-07-Word-PDF.pdf",
+      "sha256": "4642cb8c5c216c2311cdb62036f7d33eae00a9901190385254cc20250012c107",
+      "matchesLocal": true
+    }
+  ],
+  "strictSignatureAfterExtraction": true,
+  "executableMatchesInstalled": true
+}

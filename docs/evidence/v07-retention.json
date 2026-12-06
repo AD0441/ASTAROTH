@@ -1,0 +1,103 @@
+{
+  "retainedVersions": [
+    "0.7.0",
+    "0.6.0"
+  ],
+  "removedLocal": [
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 10.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.Hnt16L/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 11.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.6AxyPN/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 12.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.8wcV5r/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 13.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.xXEc3x/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 14.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.Pb0jYl/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 15.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.lN12O5/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 16.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.QXdUY2/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 17.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.8abuqV/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 2.app",
+      "version": "0.1.0"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 3.app",
+      "version": "0.1.0"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 4.app",
+      "version": "0.1.0"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 5.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.TTzhcn/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 6.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.CuDYw7/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 7.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.tI00Bu/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 8.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.avPQ17/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth 9.app",
+      "kind": "duplicate distribution link",
+      "targetNotDeleted": "/private/tmp/astaroth-stage.d0rVpo/Astaroth.app"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth-0.2.0.sha256",
+      "kind": "obsolete distribution artifact"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth-0.2.1.sha256",
+      "kind": "obsolete distribution artifact"
+    },
+    {
+      "path": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth-0.5.0.zip",
+      "kind": "obsolete distribution artifact"
+    },
+    {
+      "path": "/Applications/.Astaroth-backup-20261204-204420.app",
+      "version": "0.5.0"
+    }
+  ],
+  "removedRemoteReleaseAndTag": "v0.5.0",
+  "preserved": "Commit history, documentation, test fixtures and feature branch; 0.6 distribution and backup; installed 0.7."
+}

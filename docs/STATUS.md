@@ -4,7 +4,7 @@ Entrada PDF con texto seleccionable y comparación PDF/PDF o DOCX/PDF. Visor nat
 
 140 pruebas / 21 suites Debug y Release locales y en [CI Swift 6.2.4](https://github.com/AD0441/ASTAROTH/actions/runs/47561618413). Revisión independiente de corrección aprobada. Arnés nativo de visor/Workspace y recepción de lotes PDF aprobado. Guardado, reapertura y exportación PDF mediante paneles comprobados con datos sintéticos; cierre con cambios y cancelación observados. Los ejemplos PDF/PDF y Word/PDF incluyen proyectos e informes PDF/JSON/CSV.
 
-App 0.7 instalada en `/Applications/Astaroth.app`, con respaldo 0.6. Firma estricta válida y ejecutable idéntico al ZIP reextraído. Firma ad hoc, sin notarización. El control DOCX creado en Word se adquirió y comparó sin modificar sus bytes. No se obtuvo un control XLSX legible recién guardado en Excel ni un PDF exportado por Word: esa aceptación sigue pendiente. No se certifica accesibilidad integral ni detección de plagio. Evidencia y cierre visual en [VALIDATION](VALIDATION.md).
+App 0.7 instalada en `/Applications/Astaroth.app`, con respaldo 0.6. Firma estricta válida y ejecutable idéntico al ZIP reextraído. Firma ad hoc, sin notarización. El control DOCX creado en Word se adquirió y comparó sin modificar sus bytes. No se obtuvo un control XLSX legible recién guardado en Excel ni un PDF exportado por Word: esa aceptación sigue pendiente. No se certifica accesibilidad integral ni detección de plagio. Evidencia y cierre visual en [VALIDATION](VALIDATION.md). [Entrega 0.7 publicada](https://github.com/AD0441/ASTAROTH/releases/tag/v0.7.0), PR #5 fusionado y revisión visual independiente `ship`. Solo se conservan las distribuciones 0.7 y 0.6.
 
 ## Estado histórico 0.6
 
