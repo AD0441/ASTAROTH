@@ -2,7 +2,7 @@ import Foundation
 import AstarothCore
 
 public enum TextCoverageEngine {
-    public static let explanation="word-coverage-1. Palabras incluidas en grupos de tres compartidos dentro de párrafos del cuerpo actual, sin duplicar posiciones solapadas. Denominador: todas las palabras normalizadas del cuerpo. Los párrafos de menos de tres palabras no generan grupos; sin grupos comparables, N/D. No depende de los límites de fichas o pasajes. Con referencia DOCX, se excluyen de cada lado todas las posiciones cubiertas por sus grupos, tanto del numerador como del denominador; es un método distinto del ajuste Jaccard. No mide autoría ni probabilidad de plagio."
+    public static let explanation="word-coverage-1. Palabras incluidas en grupos de tres compartidos dentro de párrafos DOCX o páginas PDF del texto extraído, sin duplicar posiciones solapadas. Denominador: todas las palabras normalizadas extraídas. Los bloques de menos de tres palabras no generan grupos; sin grupos comparables, N/D. No depende de los límites de fichas o pasajes. Con referencia DOCX/PDF, se excluyen de cada lado todas las posiciones cubiertas por sus grupos, tanto del numerador como del denominador; es un método distinto del ajuste Jaccard. No mide autoría ni probabilidad de plagio."
     @concurrent public static func analyze(_ left:DocumentSnapshot,_ right:DocumentSnapshot,reference:DocumentSnapshot?=nil,limits:Limits=Limits()) async throws -> TextCoverageReport? {
         try run(left,right,reference:reference,limits:limits)
     }
@@ -38,7 +38,11 @@ public enum TextCoverageEngine {
             }
             return WordCoverage(words:index.tokens,wordsInGroups:wordsInGroups,sharedWords:sharedWords,referenceWords:ref == nil ? nil:referenceWords,sharedOutsideReference:ref == nil ? nil:outside)
         }
-        let x=try side(a),y=try side(b)
+        var x=try side(a),y=try side(b)
+        let reason=PDFTextAvailability.reason(left,hasGroups:!a.keys.isEmpty) ?? PDFTextAvailability.reason(right,hasGroups:!b.keys.isEmpty)
+        x.unavailableReason=reason;y.unavailableReason=reason
+        let referenceReason=PDFTextAvailability.reason(reference,hasGroups:!(ref?.keys.isEmpty ?? true))
+        x.adjustedUnavailableReason=referenceReason;y.adjustedUnavailableReason=referenceReason
         try Task.checkCancellation()
         guard ContinuousClock.now<deadline else {throw AstarothError.limit("tiempo de cobertura textual")}
         return TextCoverageReport(leftHash:left.sha256,rightHash:right.sha256,referenceHash:reference?.sha256,left:x,right:y)

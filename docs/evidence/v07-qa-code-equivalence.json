@@ -1,0 +1,10 @@
+{
+  "functionalSource": "ebeb11ef873821fa9c10b5ab7201224b04de92bf",
+  "production": "/private/tmp/astaroth-stage.VTSNXm/Astaroth.app",
+  "qa": "/private/tmp/astaroth-stage-qa-v07-final/Astaroth.app",
+  "uuid": "b7974f1064a03ff4bead2f1134cfe631",
+  "sectionsChecked": 40,
+  "allFileBackedSectionsIdentical": true,
+  "productionExecutableSHA256": "a1a974cb34f08182933a28050e9a7c1741573244e1f3d55d23f05f21543758b5",
+  "scope": "QA identifier and signature differ; UUID and all file-backed Mach-O sections match."
+}

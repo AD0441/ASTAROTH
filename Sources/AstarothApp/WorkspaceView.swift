@@ -88,7 +88,7 @@ struct ProjectView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Revisa lo que comparten tus documentos").font(.largeTitle).fontWeight(.semibold)
                     Text("Document Forensics & Provenance Analysis").font(.title3).foregroundStyle(.secondary)
-                    Text("Incorpora DOCX o XLSX, añade una referencia común si la hay y examina las coincidencias desde sus fuentes.")
+                    Text("Incorpora DOCX, PDF o XLSX, añade una referencia común si la hay y examina las coincidencias desde sus fuentes.")
                         .foregroundStyle(.secondary).frame(maxWidth: 660, alignment: .leading)
                 }
                 TextField("Nombre del proyecto", text: Binding(get: { workspace.project.name }, set: { value in workspace.rename(value) }))

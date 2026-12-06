@@ -31,12 +31,12 @@ struct ReviewDraft {
     var reviewFormat="Todos"
     var reviewAdjusted=false
     var rangeMode=false
-    var compatibleReviewReference:Bool {reference?.format == (reviewMetric == .text ? "DOCX":"XLSX")}
+    var compatibleReviewReference:Bool {reference.map {reviewMetric == .text ? $0.parsed.isTextDocument:!$0.parsed.isTextDocument} ?? false}
     var effectiveReviewAdjustment:Bool {reviewAdjusted && compatibleReviewReference}
-    func selectReviewMetric(_ value:ReviewMetric) {reviewMetric=value;reviewFormat=value == .text ? "DOCX":"XLSX"}
+    func selectReviewMetric(_ value:ReviewMetric) {reviewMetric=value;reviewFormat=value == .text ? "Texto":"XLSX"}
     func selectReviewFormat(_ value:String) {
         reviewFormat=value
-        if value=="DOCX" {reviewMetric = .text}
+        if ["Texto","DOCX","PDF"].contains(value) {reviewMetric = .text}
         if value=="XLSX",reviewMetric == .text {reviewMetric = .values}
     }
     var textCoverage:TextCoverageReport? {comparison == nil ? nil:project.activePair?.textCoverage}
@@ -76,14 +76,14 @@ struct ReviewDraft {
         guard comparison != nil, let pair=project.activePair, pair.leftID == leftDocument?.id, pair.rightID == rightDocument?.id else { return nil }
         return pair.visual
     }
-    var canCompare: Bool { leftDocument != nil && rightDocument != nil && leftDocument?.format == rightDocument?.format && busy == nil }
+    var canCompare: Bool { leftDocument != nil && rightDocument != nil && leftDocument.flatMap {a in rightDocument.map {a.canCompare(to:$0)}} == true && busy == nil }
     var hasExport: Bool { comparison != nil || project.corpus != nil || !(project.reviewEvents ?? []).isEmpty }
     func rename(_ name: String) { let value = String(name.prefix(200)); if project.name != value { project.name = value; dirty = true } }
     private func resetReviewSelection() {
         rangeMode=false
         let preferred=project.documents.first(where:{$0.id==project.activePair?.leftID}) ?? subjects.first
         reviewMetric=preferred?.parsed.workbook == nil ? .text:.values
-        reviewFormat=reviewMetric == .text ? "DOCX":"XLSX"
+        reviewFormat=reviewMetric == .text ? "Texto":"XLSX"
         reviewDraft = nil; visualMode=false; selectedVisualID=nil; selectedFindingID = nil; selectedPassageID = nil; legacyPassages = nil; evidenceDimension = "Todas"
         leftSelection = project.activePair?.leftID ?? subjects.first?.id
         rightSelection = project.activePair?.rightID ?? subjects.dropFirst().first?.id
@@ -95,7 +95,7 @@ struct ReviewDraft {
     func choosePair(left: UUID?, right: UUID?) {
         guard busy == nil, commitReviewDraft() else { return }
         guard let a=subjects.first(where: { $0.id == left }) else { return }
-        let b=subjects.first { $0.id == right && $0.id != a.id && $0.format==a.format } ?? subjects.first { $0.id != a.id && $0.format==a.format }
+        let b=subjects.first { $0.id == right && $0.id != a.id && a.canCompare(to:$0) } ?? subjects.first { $0.id != a.id && a.canCompare(to:$0) }
         if let b { compare(a,b) } else { errorMessage="Incorpora otro archivo "+a.format+" para comparar este documento." }
     }
     func openPair(_ left: UUID, _ right: UUID) {
@@ -224,13 +224,13 @@ struct ReviewDraft {
     }
     func newProject() {
         guard busy == nil, mayReplaceProject() else { return }
-        project = Project(); reviewCapacity=ProjectStore.notebookBytes; resetReviewSelection(); selectedDocument = nil; section = .project; dirty = false; message = "Proyecto nuevo. Incorpora dos DOCX o XLSX para comenzar."
+        project = Project(); reviewCapacity=ProjectStore.notebookBytes; resetReviewSelection(); selectedDocument = nil; section = .project; dirty = false; message = "Proyecto nuevo. Incorpora DOCX, PDF o XLSX para comenzar."
     }
     func chooseDocuments(role: DocumentRole) {
         guard busy == nil else { return }
-        let panel = NSOpenPanel(); panel.allowedContentTypes = ["docx","xlsx"].compactMap { UTType(filenameExtension:$0) }
+        let panel = NSOpenPanel(); panel.allowedContentTypes = ["docx","xlsx","pdf"].compactMap { UTType(filenameExtension:$0) }
         panel.allowsMultipleSelection = role == .subject; panel.canChooseDirectories = false
-        panel.message = role == .reference ? "Selecciona una plantilla o documento base DOCX o XLSX." : "Selecciona hasta 40 documentos DOCX o XLSX para el corpus."
+        panel.message = role == .reference ? "Selecciona una plantilla o documento base DOCX, PDF o XLSX." : "Selecciona hasta 40 documentos DOCX, PDF o XLSX para el corpus."
         panel.prompt = "Incorporar"
         if panel.runModal() == .OK { importDocuments(panel.urls, role: role) }
     }
@@ -350,7 +350,7 @@ struct ReviewDraft {
     }
     func openURL(_ url: URL) {
         guard busy == nil else { errorMessage = "Espera a que termine la operación actual antes de abrir otro archivo."; return }
-        if ["docx","xlsx"].contains(url.pathExtension.lowercased()) { importDocuments([url], role: .subject); return }
+        if ["docx","xlsx","pdf"].contains(url.pathExtension.lowercased()) { importDocuments([url], role: .subject); return }
         guard ["astaroth", "json"].contains(url.pathExtension.lowercased()) else { errorMessage = AstarothError.unsupported.localizedDescription; return }
         guard mayReplaceProject() else { return }
         perform("Verificando proyecto…") { [self] in

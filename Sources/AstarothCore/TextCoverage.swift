@@ -1,15 +1,17 @@
 import Foundation
 
 public struct WordCoverage: Codable, Equatable, Sendable {
+    public var unavailableReason:String?
+    public var adjustedUnavailableReason:String?
     public var words:Int
     public var wordsInGroups:Int
     public var sharedWords:Int
     public var referenceWords:Int?
     public var sharedOutsideReference:Int?
-    public var score:Double? { wordsInGroups==0 ? nil:Double(sharedWords)/Double(words) }
+    public var score:Double? { wordsInGroups==0 || unavailableReason != nil ? nil:Double(sharedWords)/Double(words) }
     public var adjustedDenominator:Int? { referenceWords.map { words-$0 } }
     public var adjustedScore:Double? {
-        guard wordsInGroups>0,let sharedOutsideReference,let adjustedDenominator,adjustedDenominator>0 else {return nil}
+        guard unavailableReason == nil,adjustedUnavailableReason == nil,wordsInGroups>0,let sharedOutsideReference,let adjustedDenominator,adjustedDenominator>0 else {return nil}
         return Double(sharedOutsideReference)/Double(adjustedDenominator)
     }
     public init(words:Int,wordsInGroups:Int,sharedWords:Int,referenceWords:Int?,sharedOutsideReference:Int?) {

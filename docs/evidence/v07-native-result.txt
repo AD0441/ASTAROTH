@@ -1,0 +1,4 @@
+2026-12-05 16:46:10.844 astaroth-v07-native-check[34897:8871455] Drawing a PDFPage when its PDFDocument is nil is unsupported.
+PASS: actual application delegate accepts a batch of two PDF files and publishes the acquired schema-4 project.
+PASS: newly authored Word DOCX acquired; synthetic marker, Word/PDF shared groups and source bytes unchanged.
+PASS: native PDF one-page rendering; exact highlight; zoom; mismatch error; disposal; actual Workspace DOCX/PDF selection, partial reference, shared filter and clean-close guard.

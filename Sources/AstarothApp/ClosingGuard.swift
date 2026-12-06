@@ -14,10 +14,10 @@ final class AstarothApplicationDelegate: NSObject, NSApplicationDelegate {
         guard let workspace, pendingFiles.isEmpty == false else { return }
         let urls = pendingFiles; pendingFiles.removeAll()
         presentWorkspace?()
-        if urls.allSatisfy({ $0.pathExtension.lowercased() == "docx" }) {
+        if urls.allSatisfy({ ["docx","pdf","xlsx"].contains($0.pathExtension.lowercased()) }) {
             workspace.importDocuments(urls, role: .subject)
         } else if urls.count == 1, let url = urls.first { workspace.openURL(url) }
-        else { workspace.errorMessage = "Abre un proyecto a la vez, o selecciona hasta 40 DOCX." }
+        else { workspace.errorMessage = "Abre un proyecto a la vez, o selecciona hasta 40 DOCX, PDF o XLSX." }
     }
     private var termination: Task<Void, Never>?
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {

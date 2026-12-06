@@ -39,3 +39,18 @@ swift run AstarothBench --review-workspace-examples Tests/AstarothTests/Fixtures
 ```
 
 Los ejemplos anteriores se conservan para compatibilidad histórica.
+
+## PDF y Word/PDF · 0.7
+
+[Revision-07-PDF.astaroth](Revision-07-PDF.astaroth) reúne dos PDF con texto compartido desplazado de página y otro sin texto extraíble. La matriz muestra N/D para este último. [Revision-07-Word-PDF.astaroth](Revision-07-Word-PDF.astaroth) compara el DOCX programático de control con su frase compartida en PDF. Su paginación no se interpreta como una edición del contenido.
+
+Ambos incluyen una referencia PDF con una página sin texto: el ajuste se identifica como parcial. Conservan página, texto y rangos exactos, además de una anotación artificial. PDF, JSON y CSV contiguos. Son controles propios generados por programa, sin atribuir autoría Word o Excel. No contienen trabajos privados ni validan detección de plagio.
+
+Regenerar:
+
+```sh
+xcrun swift script/make_pdf_fixtures.swift
+swift run AstarothBench --pdf-examples Tests/AstarothTests/Fixtures /private/tmp/astaroth-v07-examples
+```
+
+Las copias originales de controles creados en Office permanecen locales; la evidencia pública solo conserva versión, hash y resultados derivados.

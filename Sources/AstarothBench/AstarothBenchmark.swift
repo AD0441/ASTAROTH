@@ -8,6 +8,7 @@ import AstarothReports
 
 @main enum AstarothBenchmark {
     static func main() async throws {
+        if CommandLine.arguments.count==4,CommandLine.arguments[1]=="--pdf-examples" {try await PDFExamples.generate(input:URL(fileURLWithPath:CommandLine.arguments[2]),output:URL(fileURLWithPath:CommandLine.arguments[3]));return}
         if CommandLine.arguments.count==4,CommandLine.arguments[1]=="--review-workspace-examples" {
             let folder=URL(fileURLWithPath:CommandLine.arguments[2]),output=URL(fileURLWithPath:CommandLine.arguments[3])
             try FileManager.default.createDirectory(at:output,withIntermediateDirectories:true)

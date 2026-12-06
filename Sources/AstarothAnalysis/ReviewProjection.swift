@@ -26,7 +26,7 @@ public enum ReviewDimension: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .overview: "Dimensiones independientes; sin índice global."
         case .spreadsheet: "Valores, fórmulas guardadas y referencias locales. Sin ejecutar cálculos o enlaces."
-        case .text: "Cuerpo actual; 3-gramas dentro de párrafos. Diferencias sin alineación completa."
+        case .text: "Texto extraído; grupos de tres palabras dentro de párrafos DOCX o páginas PDF. Sin OCR."
         case .structure: "Bloques en orden y estilos explícitos. No compara el diseño visual de Word."
         case .metadata: "Propiedades declaradas, valores originales y procedencia; sin autoría verificada."
         case .identifiers: "RSID, paraId y textId observados; no reconstruye sesiones ni atribuye rareza."
@@ -65,9 +65,12 @@ public struct ResourceComparisonRow: Identifiable, Sendable {
 }
 public enum ReviewProjection {
     public static func dimensions(for document:ParsedDocument?)->[ReviewDimension] {
-        document?.workbook == nil ? ReviewDimension.allCases.filter { $0 != .spreadsheet }:[.overview,.spreadsheet,.structure,.metadata,.resources]
+        if document?.pdf != nil {return [.overview,.text,.metadata]}
+        return document?.workbook == nil ? ReviewDimension.allCases.filter { $0 != .spreadsheet }:[.overview,.spreadsheet,.structure,.metadata,.resources]
     }
     public static func coverage(_ dimension: ReviewDimension, document: ParsedDocument) -> ReviewCoverage {
+        if document.pdf != nil && ![ReviewDimension.overview,.text,.metadata].contains(dimension) {return ReviewCoverage(state:.unsupported,count:0,partial:false)}
+        if dimension == .text,let pdf=document.pdf {return ReviewCoverage(state:pdf.pages.contains {$0.state == .available} ? .available:.unreadable,count:document.segments.count,partial:pdf.pages.contains {$0.state != .available})}
         let count: Int = switch dimension {
         case .overview: document.parts.count
         case .spreadsheet: document.workbook?.cellsCount ?? 0

@@ -78,8 +78,8 @@ struct TextMetricChart: View {
                 }
             }
             Group {
-                let a = comparison.raw.left == 0 ? nil : Double(comparison.raw.shared)/Double(comparison.raw.left)
-                let b = comparison.raw.right == 0 ? nil : Double(comparison.raw.shared)/Double(comparison.raw.right)
+                let a = comparison.raw.left == 0 || comparison.raw.unavailableReason != nil ? nil : Double(comparison.raw.shared)/Double(comparison.raw.left)
+                let b = comparison.raw.right == 0 || comparison.raw.unavailableReason != nil ? nil : Double(comparison.raw.shared)/Double(comparison.raw.right)
                 Text("Grupos de A presentes en B: " + (a.map { $0.formatted(.percent.precision(.fractionLength(1))) } ?? "No disponible"))
                 Text("Grupos de B presentes en A: " + (b.map { $0.formatted(.percent.precision(.fractionLength(1))) } ?? "No disponible"))
                 Text("Proporciones de grupos únicos de tres palabras; no porcentaje de palabras ni de autoría.").font(.caption).foregroundStyle(.secondary)
@@ -87,13 +87,14 @@ struct TextMetricChart: View {
             if let adjusted = comparison.adjusted {
                 Text("Referencia aplicada: se excluyeron \(adjusted.excludedLeft) 3-gramas de A y \(adjusted.excludedRight) de B.").font(.callout).foregroundStyle(.secondary)
             }
-            Text("Jaccard de conjuntos de 3 palabras dentro de párrafos del cuerpo actual. Unión vacía: no disponible. La referencia ajusta solo texto; no identifica autoría ni significado.").font(.caption).foregroundStyle(.secondary)
+            if let reason=comparison.raw.unavailableReason ?? comparison.adjusted?.unavailableReason {Text(reason).font(.callout)}
+            Text("Jaccard de conjuntos de 3 palabras dentro de párrafos DOCX o páginas PDF. Unión vacía: no disponible. La referencia ajusta solo texto; no identifica autoría ni significado.").font(.caption).foregroundStyle(.secondary)
         }
     }
 }
 struct DimensionCoverageTable: View {
     let workspace: Workspace
-    private var dimensions:[ReviewDimension] { ReviewProjection.dimensions(for:workspace.leftDocument?.parsed).filter { $0 != .overview } }
+    private var dimensions:[ReviewDimension] { ReviewProjection.dimensions(for:workspace.leftDocument?.parsed.pdf != nil ? workspace.leftDocument?.parsed:workspace.rightDocument?.parsed.pdf != nil ? workspace.rightDocument?.parsed:workspace.leftDocument?.parsed).filter { $0 != .overview } }
     var body: some View {
         Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 14) {
             GridRow { Text("Dimensión"); Text("Documento A"); Text("Documento B"); Text("Hallazgos"); Text("") }.font(.caption).foregroundStyle(.secondary)

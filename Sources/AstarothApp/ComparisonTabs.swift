@@ -16,10 +16,10 @@ struct ComparisonView: View {
                     }
                     ViewThatFits(in: .horizontal) {
                         Picker("Análisis", selection: $workspace.comparisonTab) {
-                            ForEach(ReviewProjection.dimensions(for:left.parsed)) { Text($0.title).tag($0) }
+                            ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0.title).tag($0) }
                         }.pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
                         Picker("Análisis", selection: $workspace.comparisonTab) {
-                            ForEach(ReviewProjection.dimensions(for:left.parsed)) { Text($0.title).tag($0) }
+                            ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0.title).tag($0) }
                         }.pickerStyle(.menu).frame(maxWidth: 300)
                     }
                     Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(workspace.comparisonTab == .resources ? Color.primary : Color.secondary)
@@ -41,7 +41,7 @@ struct ComparisonView: View {
         } else {
             ContentUnavailableView {
                 Label("Prepara una comparación", systemImage: "rectangle.split.2x1")
-            } description: { Text("Necesitas dos DOCX o dos XLSX. La referencia común es opcional.") }
+            } description: { Text("Necesitas dos DOCX/PDF o dos XLSX. La referencia común es opcional.") }
             actions: { Button("Ir a Proyecto") { workspace.section = .project } }
         }
     }

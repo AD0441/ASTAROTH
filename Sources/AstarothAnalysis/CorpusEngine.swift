@@ -43,14 +43,16 @@ public enum CorpusEngine {
                     var pair=CorpusPair(leftID:subjects[i].id,rightID:subjects[j].id,raw:nil,adjusted:nil,binaryEqual:subjects[i].sha256==subjects[j].sha256)
                     pair.spreadsheet=SpreadsheetEngine.metrics(a,b,reference:sheetRef);pairs.append(pair);continue
                 }
-                if subjects[i].format != subjects[j].format {
-                    pairs.append(CorpusPair(leftID:subjects[i].id,rightID:subjects[j].id,raw:nil,adjusted:nil,binaryEqual:false,issue:"Formatos DOCX/XLSX no comparables en estas métricas."));continue
+                if !subjects[i].canCompare(to:subjects[j]) {
+                    pairs.append(CorpusPair(leftID:subjects[i].id,rightID:subjects[j].id,raw:nil,adjusted:nil,binaryEqual:false,issue:subjects[i].parsed.pdf != nil || subjects[j].parsed.pdf != nil ? "Texto PDF y celdas XLSX no comparables en estas métricas.":"Formatos DOCX/XLSX no comparables en estas métricas."));continue
                 }
                 guard let a = indices[i], let b = indices[j] else {
                     pairs.append(CorpusPair(leftID: subjects[i].id, rightID: subjects[j].id, raw: nil, adjusted: nil, binaryEqual: subjects[i].sha256 == subjects[j].sha256, issue: issues[i] ?? issues[j] ?? "Índice no disponible")); continue
                 }
-                let raw = metric(a.keys, b.keys)
-                let adjusted = refIndex.map { ref in metric(a.keys.subtracting(ref.keys), b.keys.subtracting(ref.keys), excludedLeft: a.keys.intersection(ref.keys).count, excludedRight: b.keys.intersection(ref.keys).count) }
+                var raw = metric(a.keys, b.keys)
+                raw.unavailableReason=PDFTextAvailability.reason(subjects[i],hasGroups:!a.keys.isEmpty) ?? PDFTextAvailability.reason(subjects[j],hasGroups:!b.keys.isEmpty)
+                var adjusted = refIndex.map { ref in metric(a.keys.subtracting(ref.keys), b.keys.subtracting(ref.keys), excludedLeft: a.keys.intersection(ref.keys).count, excludedRight: b.keys.intersection(ref.keys).count) }
+                adjusted?.unavailableReason=raw.unavailableReason ?? PDFTextAvailability.reason(reference,hasGroups:!(refIndex?.keys.isEmpty ?? true))
                 pairs.append(CorpusPair(leftID: subjects[i].id, rightID: subjects[j].id, raw: raw, adjusted: adjusted, binaryEqual: subjects[i].sha256 == subjects[j].sha256))
             }
         }

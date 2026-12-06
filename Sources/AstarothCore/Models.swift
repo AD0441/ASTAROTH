@@ -5,7 +5,7 @@ public enum AstarothError: Error, LocalizedError, Equatable, Sendable {
     case unsupported, invalid(String), limit(String), changedSource, schema, integrity
     public var errorDescription: String? {
         switch self {
-        case .unsupported: "Formato no admitido. Selecciona un archivo DOCX o XLSX."
+        case .unsupported: "Formato no admitido. Selecciona un archivo DOCX, PDF o XLSX."
         case .invalid(let detail): "No se pudo inspeccionar el documento: \(detail)"
         case .limit(let detail): "Límite de seguridad excedido: \(detail)."
         case .changedSource: "El archivo cambió durante la adquisición. Reintenta con una copia estable."
@@ -34,6 +34,7 @@ public enum ExtractionIssue {
 }
 public enum FieldState: String, Codable, Sendable { case available, absent, unsupported, unreadable, error }
 public struct Location: Codable, Equatable, Hashable, Sendable {
+    public var pdf: PDFTextSource?
     public var part: String
     public var path: String
     public var tokenStart: Int?
@@ -86,6 +87,7 @@ public struct StructureBlock: Codable, Equatable, Sendable {
 public struct ParsedDocument: Codable, Equatable, Sendable {
     public static let version = "docx-1"
     public var workbook:SpreadsheetBook?
+    public var pdf:PDFExtraction?
     public var parserVersion = version
     public var mainPart: String
     public var properties: [Property]
@@ -111,7 +113,7 @@ public struct DocumentSnapshot: Codable, Equatable, Identifiable, Sendable {
     public var acquiredAt: Date
     public var fileModifiedAt: Date?
     public var parsed: ParsedDocument
-    public var format:String { parsed.workbook == nil ? "DOCX":"XLSX" }
+    public var format:String { parsed.format }
     public init(name: String, role: DocumentRole, bytes: Data, acquiredAt: Date, fileModifiedAt: Date?, parsed: ParsedDocument) {
         id = UUID(); self.name = name; self.role = role; self.bytes = bytes; sha256 = Hashing.sha256(bytes)
         self.acquiredAt = acquiredAt; self.fileModifiedAt = fileModifiedAt; self.parsed = parsed
@@ -159,13 +161,14 @@ public struct Finding: Codable, Equatable, Identifiable, Sendable {
     }
 }
 public struct TextMetric: Codable, Equatable, Sendable {
+    public var unavailableReason:String?
     public var shared: Int
     public var union: Int
     public var left: Int
     public var right: Int
     public var excludedLeft: Int
     public var excludedRight: Int
-    public var score: Double? { union == 0 ? nil : Double(shared) / Double(union) }
+    public var score: Double? { union == 0 || unavailableReason != nil ? nil : Double(shared) / Double(union) }
     public init(shared: Int, union: Int, left: Int, right: Int, excludedLeft: Int = 0, excludedRight: Int = 0) {
         self.shared = shared; self.union = union; self.left = left; self.right = right
         self.excludedLeft = excludedLeft; self.excludedRight = excludedRight
@@ -198,6 +201,6 @@ public struct Project: Codable, Equatable, Sendable {
     public var comparison: Comparison?
     public var errors: [String] = []
     public var lastRunAt: Date?
-    public var storageSchema:Int { max(schema,documents.contains { $0.parsed.workbook != nil } ? 3:2) }
+    public var storageSchema:Int { max(schema,documents.contains { $0.parsed.pdf != nil } ? 4 : documents.contains { $0.parsed.workbook != nil } ? 3:2) }
     public init(name: String = "Proyecto sin título") { self.name = name }
 }

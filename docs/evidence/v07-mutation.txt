@@ -1,0 +1,7 @@
+Mutación temporal: desactivar PDFTextAvailability.reason. Tres expectativas fallan; código restaurado antes de Debug/Release completos.
+✘ Test noTextIsUnavailableAndPaginationIsNotDifference() recorded an issue at PDFParserTests.swift:123:9: Expectation failed: result.raw.score==nil && result.raw.unavailableReason != nil
+✘ Test noTextIsUnavailableAndPaginationIsNotDifference() recorded an issue at PDFParserTests.swift:125:9: Expectation failed: try CorpusEngine.run([empty,text]).pairs[0].raw?.score==nil
+✘ Test noTextIsUnavailableAndPaginationIsNotDifference() recorded an issue at PDFParserTests.swift:128:9: Expectation failed: coverage.left.score==nil && coverage.right.score==nil
+✘ Test noTextIsUnavailableAndPaginationIsNotDifference() failed after 0.165 seconds with 3 issues.
+✘ Suite PDFParserTests failed after 0.166 seconds with 3 issues.
+✘ Test run with 1 test in 1 suite failed after 0.166 seconds with 3 issues.

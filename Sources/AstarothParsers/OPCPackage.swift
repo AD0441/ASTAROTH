@@ -53,6 +53,7 @@ struct OPCPackage {
 }
 public enum DocumentParser {
     public static func parse(_ data:Data,limits:Limits=Limits()) throws -> ParsedDocument {
+        if data.starts(with:Data("%PDF-".utf8)) {return try PDFParser.parse(data,limits:limits)}
         let package=try OPCPackage(data,limits:limits)
         let (path,type)=try package.main()
         switch type {

@@ -1,0 +1,3334 @@
+{
+  "activePair" : {
+    "comparison" : {
+      "adjusted" : {
+        "excludedLeft" : 7,
+        "excludedRight" : 7,
+        "left" : 13,
+        "right" : 15,
+        "shared" : 13,
+        "union" : 15
+      },
+      "binaryEqual" : false,
+      "configuration" : {
+        "ngramSize" : 3,
+        "normalization" : "text-1",
+        "version" : "astaroth-1"
+      },
+      "findings" : [
+        {
+          "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+          "denominator" : 2,
+          "description" : "Valor declarado compartido: pdf.Producer",
+          "dimension" : "Metadatos",
+          "id" : "697d93f7af1f0462e41c3b8147c68dcb64d5e8bc55e58eb8cf3e80e1f8856966",
+          "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+          "method" : "exact-property-1 · clave y valor original",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/Info",
+                  "path" : "Producer"
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "macOS Version 27.3 (Build 26C5047e) Quartz PDFContext"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/Info",
+                  "path" : "Producer"
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "macOS Version 27.3 (Build 26C5047e) Quartz PDFContext"
+            }
+          ]
+        },
+        {
+          "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+          "denominator" : 2,
+          "description" : "Valor declarado compartido: pdf.Creator",
+          "dimension" : "Metadatos",
+          "id" : "a095b4d8c2e30ad314f7368533e9b5dc526d97dbee56070c3175e3a3caed318c",
+          "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+          "method" : "exact-property-1 · clave y valor original",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/Info",
+                  "path" : "Creator"
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "ASTAROTH synthetic fixture"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/Info",
+                  "path" : "Creator"
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "ASTAROTH synthetic fixture"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: alcance de la",
+          "dimension" : "Texto",
+          "id" : "09f79ff05423cdfac7528ba45f7e049f379b2ca06737ff7f14c24e9b43e2cd38",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 13,
+                    "pageIndex" : 1,
+                    "start" : 29
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "alcance de la"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/3",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 13,
+                    "pageIndex" : 2,
+                    "start" : 29
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "alcance de la"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: 7 el análisis",
+          "dimension" : "Texto",
+          "id" : "0f93c73c35480acc314a52c364076365953268c4084786f1a3d89321008ca6ee",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 13,
+                    "pageIndex" : 0,
+                    "start" : 29
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "7 El análisis"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 13,
+                    "pageIndex" : 1,
+                    "start" : 29
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "7 El análisis"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: originales del documento · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "1d01baad5f19fd599262d7d1b70479b523d660545d67c6a758f42ffb72863008",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 24,
+                    "pageIndex" : 0,
+                    "start" : 68
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 11
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "originales del documento"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 24,
+                    "pageIndex" : 1,
+                    "start" : 68
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 11
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "originales del documento"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 24,
+                    "pageIndex" : 0,
+                    "start" : 37
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+              "side" : "Referencia",
+              "value" : "originales del documento"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: conserva los datos · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "1fbb3037901f241cf3f575056da31551116f057ac3b5f63a9103577c228c25ff",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 18,
+                    "pageIndex" : 0,
+                    "start" : 49
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 8
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "conserva los datos"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 18,
+                    "pageIndex" : 1,
+                    "start" : 49
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 8
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "conserva los datos"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 18,
+                    "pageIndex" : 0,
+                    "start" : 18
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+              "side" : "Referencia",
+              "value" : "conserva los datos"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: astaroth 0 7",
+          "dimension" : "Texto",
+          "id" : "2058c974c9a70b9d2b0547ee16763506e0ae09f9ec9d34f47405002d0fcc9428",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 12,
+                    "pageIndex" : 0,
+                    "start" : 18
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "ASTAROTH 0 7"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 12,
+                    "pageIndex" : 1,
+                    "start" : 18
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "ASTAROTH 0 7"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: control sintético astaroth",
+          "dimension" : "Texto",
+          "id" : "209e76548280ae19a8a49ffec7897a192d46af1e042f017ef6b7e1cbb24f0995",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 26,
+                    "pageIndex" : 0,
+                    "start" : 0
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "Control sintético ASTAROTH"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 26,
+                    "pageIndex" : 1,
+                    "start" : 0
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "Control sintético ASTAROTH"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: explica el alcance",
+          "dimension" : "Texto",
+          "id" : "23c8ffd5b5ecac9383dc87dcc8c3c8f48f8304efd6540835ebcab4304e8d6225",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 18,
+                    "pageIndex" : 1,
+                    "start" : 18
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "explica el alcance"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/3",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 18,
+                    "pageIndex" : 2,
+                    "start" : 18
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "explica el alcance"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: 0 7 el",
+          "dimension" : "Texto",
+          "id" : "309fd2aaee40f755953bc30156e4c2f0bc5eb19dae42fc68f52cd43764c50cd9",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 6,
+                    "pageIndex" : 0,
+                    "start" : 27
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "0 7 El"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 6,
+                    "pageIndex" : 1,
+                    "start" : 27
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 3
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "0 7 El"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: local conserva los · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "48dc47baf30c2feb830bf5fc8c1cf3d353e59c8fdfb582c024f4cdb875eabdfb",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 18,
+                    "pageIndex" : 0,
+                    "start" : 43
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 7
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "local conserva los"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 18,
+                    "pageIndex" : 1,
+                    "start" : 43
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 7
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "local conserva los"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 18,
+                    "pageIndex" : 0,
+                    "start" : 12
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+              "side" : "Referencia",
+              "value" : "local conserva los"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: el análisis local · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "61a2350a3261ed6935ae16f0e91fb60bf25b20f4cda7a05fff7d3e201c024fb3",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 17,
+                    "pageIndex" : 0,
+                    "start" : 31
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "El análisis local"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 17,
+                    "pageIndex" : 1,
+                    "start" : 31
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "El análisis local"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 17,
+                    "pageIndex" : 0,
+                    "start" : 0
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+              "side" : "Referencia",
+              "value" : "El análisis local"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: análisis local conserva · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "704da806eddcc171aa6f5497535b53c2c79524087dde7b12f8fa681794bbc684",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 23,
+                    "pageIndex" : 0,
+                    "start" : 34
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "análisis local conserva"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 23,
+                    "pageIndex" : 1,
+                    "start" : 34
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "análisis local conserva"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 23,
+                    "pageIndex" : 0,
+                    "start" : 3
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+              "side" : "Referencia",
+              "value" : "análisis local conserva"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: segundo bloque explica",
+          "dimension" : "Texto",
+          "id" : "7a3f6742562fc83a880bef4717cb00f2230abe2a02b6c95e9b4e3670620f3564",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 22,
+                    "pageIndex" : 1,
+                    "start" : 3
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "segundo bloque explica"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/3",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 22,
+                    "pageIndex" : 2,
+                    "start" : 3
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "segundo bloque explica"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: bloque explica el",
+          "dimension" : "Texto",
+          "id" : "88a2d37779b6e9000cb0bc2570f1702b7e3f884a0caabea7b84c15f8ff84e053",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 17,
+                    "pageIndex" : 1,
+                    "start" : 11
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "bloque explica el"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/3",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 17,
+                    "pageIndex" : 2,
+                    "start" : 11
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 2
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "bloque explica el"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: los datos originales · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "a04528d39017ea9358fbe9b2fcac2be9f31d967b0fa26dfef517be677a95a367",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 20,
+                    "pageIndex" : 0,
+                    "start" : 58
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 9
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "los datos originales"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 20,
+                    "pageIndex" : 1,
+                    "start" : 58
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 9
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "los datos originales"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 20,
+                    "pageIndex" : 0,
+                    "start" : 27
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+              "side" : "Referencia",
+              "value" : "los datos originales"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: sintético astaroth 0",
+          "dimension" : "Texto",
+          "id" : "a3c696ddaf5e26a62b2ecaf76894e8f293a1a24e28ff9f3531d158c29cf72cd2",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 20,
+                    "pageIndex" : 0,
+                    "start" : 8
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "sintético ASTAROTH 0"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 20,
+                    "pageIndex" : 1,
+                    "start" : 8
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 1
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "sintético ASTAROTH 0"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: el alcance de",
+          "dimension" : "Texto",
+          "id" : "a7d96b7085307338289e09e86d30c60caa817bb113d7c16bd91a133db66cc3db",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 13,
+                    "pageIndex" : 1,
+                    "start" : 26
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "el alcance de"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/3",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 13,
+                    "pageIndex" : 2,
+                    "start" : 26
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 4
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "el alcance de"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: datos originales del · excluido en el ajuste por referencia",
+          "dimension" : "Texto",
+          "id" : "ac02f8ab4f058184062bc63eaeca85c5dcf043baac17cd857eda330f9de7f035",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 20,
+                    "pageIndex" : 0,
+                    "start" : 62
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 10
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "datos originales del"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 20,
+                    "pageIndex" : 1,
+                    "start" : 62
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 10
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "datos originales del"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/1",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 20,
+                    "pageIndex" : 0,
+                    "start" : 31
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 5
+                }
+              ],
+              "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+              "side" : "Referencia",
+              "value" : "datos originales del"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: de la revisión",
+          "dimension" : "Texto",
+          "id" : "d81f8e0cd52bde9c729fa32dbfad50cd0e10e012c9d113646ba4f25b1fc31d94",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 14,
+                    "pageIndex" : 1,
+                    "start" : 37
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "de la revisión"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/3",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 14,
+                    "pageIndex" : 2,
+                    "start" : 37
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 6
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "de la revisión"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: un segundo bloque",
+          "dimension" : "Texto",
+          "id" : "e17c88e96585c898af80497c6e45046063783b73f583580dc36491813340532e",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 17,
+                    "pageIndex" : 1,
+                    "start" : 0
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "Un segundo bloque"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/3",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 17,
+                    "pageIndex" : 2,
+                    "start" : 0
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 0
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "Un segundo bloque"
+            }
+          ]
+        },
+        {
+          "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+          "denominator" : 22,
+          "description" : "3-grama compartido: la revisión documental",
+          "dimension" : "Texto",
+          "id" : "e7329b2a87eab98197166fa0f22c1aa9a428e443060e526fa3e36f20cf8d4ffb",
+          "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+          "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+          "numerator" : 1,
+          "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+          "sources" : [
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/2",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 22,
+                    "pageIndex" : 1,
+                    "start" : 40
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 7
+                }
+              ],
+              "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+              "side" : "A",
+              "value" : "la revisión documental"
+            },
+            {
+              "locations" : [
+                {
+                  "part" : "PDF\/página\/3",
+                  "path" : "texto extraído",
+                  "pdf" : {
+                    "count" : 22,
+                    "pageIndex" : 2,
+                    "start" : 40
+                  },
+                  "tokenCount" : 3,
+                  "tokenStart" : 7
+                }
+              ],
+              "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+              "side" : "B",
+              "value" : "la revisión documental"
+            }
+          ]
+        }
+      ],
+      "leftHash" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+      "limitations" : [
+        "pdf-base.pdf: PDF 2 páginas, 0 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones.",
+        "pdf-copy.pdf: PDF 3 páginas, 0 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones.",
+        "pdf-mixed.pdf: PDF 2 páginas, 1 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones.",
+        "PDF: texto seleccionable en orden PDFKit, grupos dentro de páginas; DOCX dentro de párrafos. Sin OCR ni equivalencia de diseño, columnas, estructura o rastros de edición. Páginas sin texto reducen cobertura.",
+        "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "Sin índice global ni categorías calibradas.",
+        "Si unión=0, similitud no disponible; menos de 3 tokens no generan 3-gramas.",
+        "Referencia descuenta solo conjuntos de 3-gramas, sin descontaminación estructural.",
+        "Las propiedades opcionales ilegibles reducen cobertura; véase inspector."
+      ],
+      "raw" : {
+        "excludedLeft" : 0,
+        "excludedRight" : 0,
+        "left" : 20,
+        "right" : 22,
+        "shared" : 20,
+        "union" : 22
+      },
+      "referenceHash" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+      "rightHash" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1"
+    },
+    "leftID" : "1B4BF839-7FFD-4E7E-BEAC-31DB84095FA4",
+    "passages" : {
+      "candidatePairs" : 20,
+      "coverage" : "PDF: grupos dentro de cada página, orden PDFKit sin recomponer columnas o guiones. DOCX: dentro de párrafos. Sin OCR. Cuerpo actual, dentro de párrafos. Hasta 64 posiciones por grupo en B, 250000 candidatos, 4000 rangos, 2000000 comprobaciones de extensión, 500 pasajes y 8 MiB de texto de pasajes. Se omiten rangos sin alineación Unicode verificable y semillas cuya extensión no termina dentro del presupuesto. La limitación de pasajes no cambia Jaccard. pdf-base.pdf: PDF 2 páginas, 0 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones. pdf-copy.pdf: PDF 3 páginas, 0 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones. pdf-mixed.pdf: PDF 2 páginas, 1 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones.",
+      "partial" : true,
+      "passages" : [
+        {
+          "id" : "ea3f2e54976f410401e6263efaa1fff3f980973c5cee7cbd764b5cf5f9bdb8c6",
+          "left" : {
+            "location" : {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 92,
+                "pageIndex" : 0,
+                "start" : 0
+              },
+              "tokenCount" : 14,
+              "tokenStart" : 0
+            },
+            "runs" : [
+              {
+                "inReference" : false,
+                "text" : "Control sintético ASTAROTH 0.7\n"
+              },
+              {
+                "inReference" : true,
+                "text" : "El análisis local conserva los datos originales del documento"
+              }
+            ]
+          },
+          "referenceGrams" : 7,
+          "referenceLocations" : [
+            {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 17,
+                "pageIndex" : 0,
+                "start" : 0
+              },
+              "tokenCount" : 3,
+              "tokenStart" : 0
+            },
+            {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 23,
+                "pageIndex" : 0,
+                "start" : 3
+              },
+              "tokenCount" : 3,
+              "tokenStart" : 1
+            },
+            {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 18,
+                "pageIndex" : 0,
+                "start" : 12
+              },
+              "tokenCount" : 3,
+              "tokenStart" : 2
+            },
+            {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 18,
+                "pageIndex" : 0,
+                "start" : 18
+              },
+              "tokenCount" : 3,
+              "tokenStart" : 3
+            },
+            {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 20,
+                "pageIndex" : 0,
+                "start" : 27
+              },
+              "tokenCount" : 3,
+              "tokenStart" : 4
+            },
+            {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 20,
+                "pageIndex" : 0,
+                "start" : 31
+              },
+              "tokenCount" : 3,
+              "tokenStart" : 5
+            },
+            {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 24,
+                "pageIndex" : 0,
+                "start" : 37
+              },
+              "tokenCount" : 3,
+              "tokenStart" : 6
+            }
+          ],
+          "right" : {
+            "location" : {
+              "part" : "PDF\/página\/2",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 92,
+                "pageIndex" : 1,
+                "start" : 0
+              },
+              "tokenCount" : 14,
+              "tokenStart" : 0
+            },
+            "runs" : [
+              {
+                "inReference" : false,
+                "text" : "Control sintético ASTAROTH 0.7\n"
+              },
+              {
+                "inReference" : true,
+                "text" : "El análisis local conserva los datos originales del documento"
+              }
+            ]
+          },
+          "words" : 14
+        },
+        {
+          "id" : "df03267ba77c26fcfb15e85ada2be302e8545a5fa4e2ee06c5a054d946425224",
+          "left" : {
+            "location" : {
+              "part" : "PDF\/página\/2",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 62,
+                "pageIndex" : 1,
+                "start" : 0
+              },
+              "tokenCount" : 10,
+              "tokenStart" : 0
+            },
+            "runs" : [
+              {
+                "inReference" : false,
+                "text" : "Un segundo bloque explica el alcance de la revisión documental"
+              }
+            ]
+          },
+          "referenceGrams" : 0,
+          "referenceLocations" : [
+
+          ],
+          "right" : {
+            "location" : {
+              "part" : "PDF\/página\/3",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 62,
+                "pageIndex" : 2,
+                "start" : 0
+              },
+              "tokenCount" : 10,
+              "tokenStart" : 0
+            },
+            "runs" : [
+              {
+                "inReference" : false,
+                "text" : "Un segundo bloque explica el alcance de la revisión documental"
+              }
+            ]
+          },
+          "words" : 10
+        }
+      ],
+      "version" : "passages-1"
+    },
+    "rightID" : "38C307CF-EC4D-4503-A920-A7684EF740CF",
+    "textCoverage" : {
+      "left" : {
+        "referenceWords" : 9,
+        "sharedOutsideReference" : 15,
+        "sharedWords" : 24,
+        "words" : 24,
+        "wordsInGroups" : 24
+      },
+      "leftHash" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+      "method" : "word-coverage-1",
+      "referenceHash" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+      "right" : {
+        "referenceWords" : 9,
+        "sharedOutsideReference" : 15,
+        "sharedWords" : 24,
+        "words" : 28,
+        "wordsInGroups" : 28
+      },
+      "rightHash" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1"
+    }
+  },
+  "comparison" : {
+    "adjusted" : {
+      "excludedLeft" : 7,
+      "excludedRight" : 7,
+      "left" : 13,
+      "right" : 15,
+      "shared" : 13,
+      "union" : 15
+    },
+    "binaryEqual" : false,
+    "configuration" : {
+      "ngramSize" : 3,
+      "normalization" : "text-1",
+      "version" : "astaroth-1"
+    },
+    "findings" : [
+      {
+        "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+        "denominator" : 2,
+        "description" : "Valor declarado compartido: pdf.Producer",
+        "dimension" : "Metadatos",
+        "id" : "697d93f7af1f0462e41c3b8147c68dcb64d5e8bc55e58eb8cf3e80e1f8856966",
+        "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-property-1 · clave y valor original",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/Info",
+                "path" : "Producer"
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "macOS Version 27.3 (Build 26C5047e) Quartz PDFContext"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/Info",
+                "path" : "Producer"
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "macOS Version 27.3 (Build 26C5047e) Quartz PDFContext"
+          }
+        ]
+      },
+      {
+        "coverage" : "Hasta 2000 propiedades disponibles en A, primeras 8 ubicaciones en B; no se comparan ausencias.",
+        "denominator" : 2,
+        "description" : "Valor declarado compartido: pdf.Creator",
+        "dimension" : "Metadatos",
+        "id" : "a095b4d8c2e30ad314f7368533e9b5dc526d97dbee56070c3175e3a3caed318c",
+        "limitations" : "Son declaraciones del editor; no identifican a una persona ni una cronología completa. Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+        "method" : "exact-property-1 · clave y valor original",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/Info",
+                "path" : "Creator"
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "ASTAROTH synthetic fixture"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/Info",
+                "path" : "Creator"
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "ASTAROTH synthetic fixture"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: alcance de la",
+        "dimension" : "Texto",
+        "id" : "09f79ff05423cdfac7528ba45f7e049f379b2ca06737ff7f14c24e9b43e2cd38",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 13,
+                  "pageIndex" : 1,
+                  "start" : 29
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "alcance de la"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/3",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 13,
+                  "pageIndex" : 2,
+                  "start" : 29
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "alcance de la"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: 7 el análisis",
+        "dimension" : "Texto",
+        "id" : "0f93c73c35480acc314a52c364076365953268c4084786f1a3d89321008ca6ee",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 13,
+                  "pageIndex" : 0,
+                  "start" : 29
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "7 El análisis"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 13,
+                  "pageIndex" : 1,
+                  "start" : 29
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "7 El análisis"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: originales del documento · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "1d01baad5f19fd599262d7d1b70479b523d660545d67c6a758f42ffb72863008",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 24,
+                  "pageIndex" : 0,
+                  "start" : 68
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 11
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "originales del documento"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 24,
+                  "pageIndex" : 1,
+                  "start" : 68
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 11
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "originales del documento"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 24,
+                  "pageIndex" : 0,
+                  "start" : 37
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+            "side" : "Referencia",
+            "value" : "originales del documento"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: conserva los datos · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "1fbb3037901f241cf3f575056da31551116f057ac3b5f63a9103577c228c25ff",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 18,
+                  "pageIndex" : 0,
+                  "start" : 49
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 8
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "conserva los datos"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 18,
+                  "pageIndex" : 1,
+                  "start" : 49
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 8
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "conserva los datos"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 18,
+                  "pageIndex" : 0,
+                  "start" : 18
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+            "side" : "Referencia",
+            "value" : "conserva los datos"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: astaroth 0 7",
+        "dimension" : "Texto",
+        "id" : "2058c974c9a70b9d2b0547ee16763506e0ae09f9ec9d34f47405002d0fcc9428",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 12,
+                  "pageIndex" : 0,
+                  "start" : 18
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "ASTAROTH 0 7"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 12,
+                  "pageIndex" : 1,
+                  "start" : 18
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "ASTAROTH 0 7"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: control sintético astaroth",
+        "dimension" : "Texto",
+        "id" : "209e76548280ae19a8a49ffec7897a192d46af1e042f017ef6b7e1cbb24f0995",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 26,
+                  "pageIndex" : 0,
+                  "start" : 0
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "Control sintético ASTAROTH"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 26,
+                  "pageIndex" : 1,
+                  "start" : 0
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "Control sintético ASTAROTH"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: explica el alcance",
+        "dimension" : "Texto",
+        "id" : "23c8ffd5b5ecac9383dc87dcc8c3c8f48f8304efd6540835ebcab4304e8d6225",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 18,
+                  "pageIndex" : 1,
+                  "start" : 18
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "explica el alcance"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/3",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 18,
+                  "pageIndex" : 2,
+                  "start" : 18
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "explica el alcance"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: 0 7 el",
+        "dimension" : "Texto",
+        "id" : "309fd2aaee40f755953bc30156e4c2f0bc5eb19dae42fc68f52cd43764c50cd9",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 6,
+                  "pageIndex" : 0,
+                  "start" : 27
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "0 7 El"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 6,
+                  "pageIndex" : 1,
+                  "start" : 27
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 3
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "0 7 El"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: local conserva los · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "48dc47baf30c2feb830bf5fc8c1cf3d353e59c8fdfb582c024f4cdb875eabdfb",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 18,
+                  "pageIndex" : 0,
+                  "start" : 43
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 7
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "local conserva los"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 18,
+                  "pageIndex" : 1,
+                  "start" : 43
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 7
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "local conserva los"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 18,
+                  "pageIndex" : 0,
+                  "start" : 12
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+            "side" : "Referencia",
+            "value" : "local conserva los"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: el análisis local · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "61a2350a3261ed6935ae16f0e91fb60bf25b20f4cda7a05fff7d3e201c024fb3",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 17,
+                  "pageIndex" : 0,
+                  "start" : 31
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "El análisis local"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 17,
+                  "pageIndex" : 1,
+                  "start" : 31
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "El análisis local"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 17,
+                  "pageIndex" : 0,
+                  "start" : 0
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+            "side" : "Referencia",
+            "value" : "El análisis local"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: análisis local conserva · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "704da806eddcc171aa6f5497535b53c2c79524087dde7b12f8fa681794bbc684",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 23,
+                  "pageIndex" : 0,
+                  "start" : 34
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "análisis local conserva"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 23,
+                  "pageIndex" : 1,
+                  "start" : 34
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "análisis local conserva"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 23,
+                  "pageIndex" : 0,
+                  "start" : 3
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+            "side" : "Referencia",
+            "value" : "análisis local conserva"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: segundo bloque explica",
+        "dimension" : "Texto",
+        "id" : "7a3f6742562fc83a880bef4717cb00f2230abe2a02b6c95e9b4e3670620f3564",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 22,
+                  "pageIndex" : 1,
+                  "start" : 3
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "segundo bloque explica"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/3",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 22,
+                  "pageIndex" : 2,
+                  "start" : 3
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "segundo bloque explica"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: bloque explica el",
+        "dimension" : "Texto",
+        "id" : "88a2d37779b6e9000cb0bc2570f1702b7e3f884a0caabea7b84c15f8ff84e053",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 17,
+                  "pageIndex" : 1,
+                  "start" : 11
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "bloque explica el"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/3",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 17,
+                  "pageIndex" : 2,
+                  "start" : 11
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 2
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "bloque explica el"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: los datos originales · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "a04528d39017ea9358fbe9b2fcac2be9f31d967b0fa26dfef517be677a95a367",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 20,
+                  "pageIndex" : 0,
+                  "start" : 58
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 9
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "los datos originales"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 20,
+                  "pageIndex" : 1,
+                  "start" : 58
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 9
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "los datos originales"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 20,
+                  "pageIndex" : 0,
+                  "start" : 27
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+            "side" : "Referencia",
+            "value" : "los datos originales"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: sintético astaroth 0",
+        "dimension" : "Texto",
+        "id" : "a3c696ddaf5e26a62b2ecaf76894e8f293a1a24e28ff9f3531d158c29cf72cd2",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 20,
+                  "pageIndex" : 0,
+                  "start" : 8
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "sintético ASTAROTH 0"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 20,
+                  "pageIndex" : 1,
+                  "start" : 8
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 1
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "sintético ASTAROTH 0"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: el alcance de",
+        "dimension" : "Texto",
+        "id" : "a7d96b7085307338289e09e86d30c60caa817bb113d7c16bd91a133db66cc3db",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 13,
+                  "pageIndex" : 1,
+                  "start" : 26
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "el alcance de"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/3",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 13,
+                  "pageIndex" : 2,
+                  "start" : 26
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 4
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "el alcance de"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: datos originales del · excluido en el ajuste por referencia",
+        "dimension" : "Texto",
+        "id" : "ac02f8ab4f058184062bc63eaeca85c5dcf043baac17cd857eda330f9de7f035",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 20,
+                  "pageIndex" : 0,
+                  "start" : 62
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 10
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "datos originales del"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 20,
+                  "pageIndex" : 1,
+                  "start" : 62
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 10
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "datos originales del"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/1",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 20,
+                  "pageIndex" : 0,
+                  "start" : 31
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 5
+              }
+            ],
+            "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+            "side" : "Referencia",
+            "value" : "datos originales del"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: de la revisión",
+        "dimension" : "Texto",
+        "id" : "d81f8e0cd52bde9c729fa32dbfad50cd0e10e012c9d113646ba4f25b1fc31d94",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 14,
+                  "pageIndex" : 1,
+                  "start" : 37
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "de la revisión"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/3",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 14,
+                  "pageIndex" : 2,
+                  "start" : 37
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 6
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "de la revisión"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: un segundo bloque",
+        "dimension" : "Texto",
+        "id" : "e17c88e96585c898af80497c6e45046063783b73f583580dc36491813340532e",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 17,
+                  "pageIndex" : 1,
+                  "start" : 0
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "Un segundo bloque"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/3",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 17,
+                  "pageIndex" : 2,
+                  "start" : 0
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 0
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "Un segundo bloque"
+          }
+        ]
+      },
+      {
+        "coverage" : "PDF: dentro de páginas; DOCX: dentro de párrafos. Primeras 8 ubicaciones por 3-grama; hasta 200 de 20 3-gramas compartidos. Valores: tokens originales en NFC, separadores sustituidos por espacios.",
+        "denominator" : 22,
+        "description" : "3-grama compartido: la revisión documental",
+        "dimension" : "Texto",
+        "id" : "e7329b2a87eab98197166fa0f22c1aa9a428e443060e526fa3e36f20cf8d4ffb",
+        "limitations" : "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción. No compara significado ni renderizado. No ajusta estilos, identificadores o recursos.",
+        "method" : "astaroth-1 · text-1 · n=3 · Jaccard",
+        "numerator" : 1,
+        "rule" : "Observación factual; sin prioridad o probabilidad asignada.",
+        "sources" : [
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/2",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 22,
+                  "pageIndex" : 1,
+                  "start" : 40
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 7
+              }
+            ],
+            "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+            "side" : "A",
+            "value" : "la revisión documental"
+          },
+          {
+            "locations" : [
+              {
+                "part" : "PDF\/página\/3",
+                "path" : "texto extraído",
+                "pdf" : {
+                  "count" : 22,
+                  "pageIndex" : 2,
+                  "start" : 40
+                },
+                "tokenCount" : 3,
+                "tokenStart" : 7
+              }
+            ],
+            "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+            "side" : "B",
+            "value" : "la revisión documental"
+          }
+        ]
+      }
+    ],
+    "leftHash" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+    "limitations" : [
+      "pdf-base.pdf: PDF 2 páginas, 0 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones.",
+      "pdf-copy.pdf: PDF 3 páginas, 0 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones.",
+      "pdf-mixed.pdf: PDF 2 páginas, 1 sin texto comparable. Orden PDFKit, sin OCR ni recomposición de columnas o guiones.",
+      "PDF: texto seleccionable en orden PDFKit, grupos dentro de páginas; DOCX dentro de párrafos. Sin OCR ni equivalencia de diseño, columnas, estructura o rastros de edición. Páginas sin texto reducen cobertura.",
+      "Puede proceder de una plantilla, material común o el generador. No demuestra copia, autoría, intención o infracción.",
+      "Sin índice global ni categorías calibradas.",
+      "Si unión=0, similitud no disponible; menos de 3 tokens no generan 3-gramas.",
+      "Referencia descuenta solo conjuntos de 3-gramas, sin descontaminación estructural.",
+      "Las propiedades opcionales ilegibles reducen cobertura; véase inspector."
+    ],
+    "raw" : {
+      "excludedLeft" : 0,
+      "excludedRight" : 0,
+      "left" : 20,
+      "right" : 22,
+      "shared" : 20,
+      "union" : 22
+    },
+    "referenceHash" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+    "rightHash" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1"
+  },
+  "corpus" : {
+    "documentIDs" : [
+      "1B4BF839-7FFD-4E7E-BEAC-31DB84095FA4",
+      "38C307CF-EC4D-4503-A920-A7684EF740CF",
+      "0F593BA4-F94A-4C6E-B545-1B3E0B0CB01B"
+    ],
+    "frequencies" : [
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "0 7 el"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "7 el análisis"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "alcance de la"
+      },
+      {
+        "documents" : 2,
+        "inReference" : true,
+        "text" : "análisis local conserva"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "astaroth 0 7"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "bloque explica el"
+      },
+      {
+        "documents" : 2,
+        "inReference" : true,
+        "text" : "conserva los datos"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "control sintético astaroth"
+      },
+      {
+        "documents" : 2,
+        "inReference" : true,
+        "text" : "datos originales del"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "de la revisión"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "el alcance de"
+      },
+      {
+        "documents" : 2,
+        "inReference" : true,
+        "text" : "el análisis local"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "explica el alcance"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "la revisión documental"
+      },
+      {
+        "documents" : 2,
+        "inReference" : true,
+        "text" : "local conserva los"
+      },
+      {
+        "documents" : 2,
+        "inReference" : true,
+        "text" : "los datos originales"
+      },
+      {
+        "documents" : 2,
+        "inReference" : true,
+        "text" : "originales del documento"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "segundo bloque explica"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "sintético astaroth 0"
+      },
+      {
+        "documents" : 2,
+        "inReference" : false,
+        "text" : "un segundo bloque"
+      }
+    ],
+    "hashes" : [
+      "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+      "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+      "cc46dbece911be4a2b52aa067b89c529c642c87026628860e386f730082a2e94"
+    ],
+    "indexedDocumentIDs" : [
+      "1B4BF839-7FFD-4E7E-BEAC-31DB84095FA4",
+      "38C307CF-EC4D-4503-A920-A7684EF740CF",
+      "0F593BA4-F94A-4C6E-B545-1B3E0B0CB01B"
+    ],
+    "pairs" : [
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 7,
+          "left" : 13,
+          "right" : 15,
+          "shared" : 13,
+          "union" : 15
+        },
+        "binaryEqual" : false,
+        "leftID" : "1B4BF839-7FFD-4E7E-BEAC-31DB84095FA4",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 20,
+          "right" : 22,
+          "shared" : 20,
+          "union" : 22
+        },
+        "rightID" : "38C307CF-EC4D-4503-A920-A7684EF740CF"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 13,
+          "right" : 0,
+          "shared" : 0,
+          "unavailableReason" : "PDF sin grupos de tres palabras extraíbles; coincidencia textual no disponible, sin OCR.",
+          "union" : 13
+        },
+        "binaryEqual" : false,
+        "leftID" : "1B4BF839-7FFD-4E7E-BEAC-31DB84095FA4",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 20,
+          "right" : 0,
+          "shared" : 0,
+          "unavailableReason" : "PDF sin grupos de tres palabras extraíbles; coincidencia textual no disponible, sin OCR.",
+          "union" : 20
+        },
+        "rightID" : "0F593BA4-F94A-4C6E-B545-1B3E0B0CB01B"
+      },
+      {
+        "adjusted" : {
+          "excludedLeft" : 7,
+          "excludedRight" : 0,
+          "left" : 15,
+          "right" : 0,
+          "shared" : 0,
+          "unavailableReason" : "PDF sin grupos de tres palabras extraíbles; coincidencia textual no disponible, sin OCR.",
+          "union" : 15
+        },
+        "binaryEqual" : false,
+        "leftID" : "38C307CF-EC4D-4503-A920-A7684EF740CF",
+        "raw" : {
+          "excludedLeft" : 0,
+          "excludedRight" : 0,
+          "left" : 22,
+          "right" : 0,
+          "shared" : 0,
+          "unavailableReason" : "PDF sin grupos de tres palabras extraíbles; coincidencia textual no disponible, sin OCR.",
+          "union" : 22
+        },
+        "rightID" : "0F593BA4-F94A-4C6E-B545-1B3E0B0CB01B"
+      }
+    ],
+    "referenceHash" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+    "version" : "corpus-1"
+  },
+  "errors" : [
+
+  ],
+  "project" : "Revisión sintética 0.7 · PDF",
+  "reviewEvents" : [
+    {
+      "author" : "Revisor sintético",
+      "bookmarked" : true,
+      "context" : {
+        "leftHash" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f",
+        "leftID" : "1B4BF839-7FFD-4E7E-BEAC-31DB84095FA4",
+        "referenceHash" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe",
+        "rightHash" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1",
+        "rightID" : "38C307CF-EC4D-4503-A920-A7684EF740CF",
+        "targetID" : "ea3f2e54976f410401e6263efaa1fff3f980973c5cee7cbd764b5cf5f9bdb8c6",
+        "title" : "Control artificial · PDF 0.7"
+      },
+      "id" : "83E9075D-841D-4066-B3C4-221BC8CB5AFD",
+      "note" : "Ejemplo íntegramente sintético. La referencia contiene una página sin texto extraíble; el ajuste tiene cobertura parcial. Revisar el texto y su página original.",
+      "recordedAt" : "2026-12-05T19:26:59Z",
+      "status" : "Requiere contraste"
+    }
+  ],
+  "schema" : 4,
+  "sources" : [
+    {
+      "acquiredAt" : "2026-12-05T19:26:59Z",
+      "bytes" : 14896,
+      "fileModifiedAt" : "2026-12-05T18:37:28Z",
+      "format" : "PDF",
+      "id" : "1B4BF839-7FFD-4E7E-BEAC-31DB84095FA4",
+      "name" : "pdf-base.pdf",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "Texto",
+            "original" : "2\/2 páginas con texto extraíble",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "Método PDF",
+            "original" : "pdf-text-1 · orden de lectura de PDFKit; grupos dentro de páginas",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "OCR, recursos y estructura Word",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "PDF",
+        "parserVersion" : "pdf-text-1",
+        "parts" : [
+          "PDF\/página\/1",
+          "PDF\/página\/2"
+        ],
+        "pdf" : {
+          "pages" : [
+            {
+              "characters" : 93,
+              "state" : "available"
+            },
+            {
+              "characters" : 63,
+              "state" : "available"
+            }
+          ],
+          "version" : "pdf-text-1"
+        },
+        "properties" : [
+          {
+            "key" : "pdf.Creator",
+            "original" : "ASTAROTH synthetic fixture",
+            "source" : {
+              "part" : "PDF\/Info",
+              "path" : "Creator"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "pdf.Producer",
+            "original" : "macOS Version 27.3 (Build 26C5047e) Quartz PDFContext",
+            "source" : {
+              "part" : "PDF\/Info",
+              "path" : "Producer"
+            },
+            "state" : "available"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 93,
+                "pageIndex" : 0,
+                "start" : 0
+              }
+            },
+            "text" : "Control sintético ASTAROTH 0.7\nEl análisis local conserva los datos originales del documento."
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "PDF\/página\/2",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 63,
+                "pageIndex" : 1,
+                "start" : 0
+              }
+            },
+            "text" : "Un segundo bloque explica el alcance de la revisión documental."
+          }
+        ],
+        "structure" : [
+
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "bce8241b0349419b5fcecba89863a3314a970a4d5d4d18509e80e77dab6e2c7f"
+    },
+    {
+      "acquiredAt" : "2026-12-05T19:26:59Z",
+      "bytes" : 15497,
+      "fileModifiedAt" : "2026-12-05T18:37:28Z",
+      "format" : "PDF",
+      "id" : "38C307CF-EC4D-4503-A920-A7684EF740CF",
+      "name" : "pdf-copy.pdf",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "Texto",
+            "original" : "3\/3 páginas con texto extraíble",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "Método PDF",
+            "original" : "pdf-text-1 · orden de lectura de PDFKit; grupos dentro de páginas",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "OCR, recursos y estructura Word",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+
+        ],
+        "issues" : [
+
+        ],
+        "mainPart" : "PDF",
+        "parserVersion" : "pdf-text-1",
+        "parts" : [
+          "PDF\/página\/1",
+          "PDF\/página\/2",
+          "PDF\/página\/3"
+        ],
+        "pdf" : {
+          "pages" : [
+            {
+              "characters" : 28,
+              "state" : "available"
+            },
+            {
+              "characters" : 93,
+              "state" : "available"
+            },
+            {
+              "characters" : 63,
+              "state" : "available"
+            }
+          ],
+          "version" : "pdf-text-1"
+        },
+        "properties" : [
+          {
+            "key" : "pdf.Creator",
+            "original" : "ASTAROTH synthetic fixture",
+            "source" : {
+              "part" : "PDF\/Info",
+              "path" : "Creator"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "pdf.Producer",
+            "original" : "macOS Version 27.3 (Build 26C5047e) Quartz PDFContext",
+            "source" : {
+              "part" : "PDF\/Info",
+              "path" : "Producer"
+            },
+            "state" : "available"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 28,
+                "pageIndex" : 0,
+                "start" : 0
+              }
+            },
+            "text" : "Portada sintética de control"
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "PDF\/página\/2",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 93,
+                "pageIndex" : 1,
+                "start" : 0
+              }
+            },
+            "text" : "Control sintético ASTAROTH 0.7\nEl análisis local conserva los datos originales del documento."
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "PDF\/página\/3",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 63,
+                "pageIndex" : 2,
+                "start" : 0
+              }
+            },
+            "text" : "Un segundo bloque explica el alcance de la revisión documental."
+          }
+        ],
+        "structure" : [
+
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "9c0b7722f6adb2f60a9aea3cc1c60c900d819d17e2b39fb8d166a022ac7bbce1"
+    },
+    {
+      "acquiredAt" : "2026-12-05T19:26:59Z",
+      "bytes" : 850,
+      "fileModifiedAt" : "2026-12-05T18:37:28Z",
+      "format" : "PDF",
+      "id" : "0F593BA4-F94A-4C6E-B545-1B3E0B0CB01B",
+      "name" : "pdf-empty.pdf",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "Texto",
+            "original" : "0\/1 páginas con texto extraíble",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "unreadable"
+          },
+          {
+            "key" : "Método PDF",
+            "original" : "pdf-text-1 · orden de lectura de PDFKit; grupos dentro de páginas",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "OCR, recursos y estructura Word",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+
+        ],
+        "issues" : [
+          "Página 1: sin texto extraíble comparable; OCR no incluido."
+        ],
+        "mainPart" : "PDF",
+        "parserVersion" : "pdf-text-1",
+        "parts" : [
+          "PDF\/página\/1"
+        ],
+        "pdf" : {
+          "pages" : [
+            {
+              "characters" : 0,
+              "state" : "unreadable"
+            }
+          ],
+          "version" : "pdf-text-1"
+        },
+        "properties" : [
+          {
+            "key" : "pdf.Creator",
+            "original" : "ASTAROTH synthetic fixture",
+            "source" : {
+              "part" : "PDF\/Info",
+              "path" : "Creator"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "pdf.Producer",
+            "original" : "macOS Version 27.3 (Build 26C5047e) Quartz PDFContext",
+            "source" : {
+              "part" : "PDF\/Info",
+              "path" : "Producer"
+            },
+            "state" : "available"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 0,
+                "pageIndex" : 0,
+                "start" : 0
+              }
+            },
+            "text" : ""
+          }
+        ],
+        "structure" : [
+
+        ]
+      },
+      "role" : "subject",
+      "sha256" : "cc46dbece911be4a2b52aa067b89c529c642c87026628860e386f730082a2e94"
+    },
+    {
+      "acquiredAt" : "2026-12-05T19:26:59Z",
+      "bytes" : 12098,
+      "fileModifiedAt" : "2026-12-05T18:37:28Z",
+      "format" : "PDF",
+      "id" : "38FFF4E5-AB46-43EE-8AE8-2026039E803F",
+      "name" : "pdf-mixed.pdf",
+      "parsed" : {
+        "coverage" : [
+          {
+            "key" : "Texto",
+            "original" : "1\/2 páginas con texto extraíble",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "unreadable"
+          },
+          {
+            "key" : "Método PDF",
+            "original" : "pdf-text-1 · orden de lectura de PDFKit; grupos dentro de páginas",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "OCR, recursos y estructura Word",
+            "source" : {
+              "part" : "PDF",
+              "path" : "cobertura"
+            },
+            "state" : "unsupported"
+          }
+        ],
+        "identifiers" : [
+
+        ],
+        "issues" : [
+          "Página 2: sin texto extraíble comparable; OCR no incluido."
+        ],
+        "mainPart" : "PDF",
+        "parserVersion" : "pdf-text-1",
+        "parts" : [
+          "PDF\/página\/1",
+          "PDF\/página\/2"
+        ],
+        "pdf" : {
+          "pages" : [
+            {
+              "characters" : 62,
+              "state" : "available"
+            },
+            {
+              "characters" : 0,
+              "state" : "unreadable"
+            }
+          ],
+          "version" : "pdf-text-1"
+        },
+        "properties" : [
+          {
+            "key" : "pdf.Creator",
+            "original" : "ASTAROTH synthetic fixture",
+            "source" : {
+              "part" : "PDF\/Info",
+              "path" : "Creator"
+            },
+            "state" : "available"
+          },
+          {
+            "key" : "pdf.Producer",
+            "original" : "macOS Version 27.3 (Build 26C5047e) Quartz PDFContext",
+            "source" : {
+              "part" : "PDF\/Info",
+              "path" : "Producer"
+            },
+            "state" : "available"
+          }
+        ],
+        "resources" : [
+
+        ],
+        "segments" : [
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "PDF\/página\/1",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 62,
+                "pageIndex" : 0,
+                "start" : 0
+              }
+            },
+            "text" : "El análisis local conserva los datos originales del documento."
+          },
+          {
+            "kind" : "current",
+            "source" : {
+              "part" : "PDF\/página\/2",
+              "path" : "texto extraído",
+              "pdf" : {
+                "count" : 0,
+                "pageIndex" : 1,
+                "start" : 0
+              }
+            },
+            "text" : ""
+          }
+        ],
+        "structure" : [
+
+        ]
+      },
+      "role" : "reference",
+      "sha256" : "cac36b34ff2b9f7bfaf97ca7890219db354ca8def2e01c75425d8386915dd4fe"
+    }
+  ]
+}
