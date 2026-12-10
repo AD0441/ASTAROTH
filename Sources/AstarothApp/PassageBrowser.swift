@@ -20,7 +20,7 @@ struct PassageBrowser: View {
                     reading(selected)
                 } else {
                     VStack(spacing: 12) {
-                        matches(compact: true).frame(height: 92).reviewPanel()
+                        matches(compact: true).frame(height: 80).reviewPanel()
                         ScrollView {
                             VStack(spacing: 12) {
                                 PassageDetail(workspace: workspace, passage: selected, visible: passages, showPDFPages: false)
@@ -37,7 +37,7 @@ struct PassageBrowser: View {
     }
     private func reading(_ passage: MatchedPassage) -> some View {
         VStack(spacing: 12) {
-            matches(compact: false).frame(height: 112).reviewPanel()
+            matches(compact: false).frame(height: 128).reviewPanel()
             PassageDetail(workspace: workspace, passage: passage, visible: passages, showPDFPages: false)
                 .id(passage.id).reviewPanel()
         }

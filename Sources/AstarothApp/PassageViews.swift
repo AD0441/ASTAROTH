@@ -94,7 +94,6 @@ struct PassageDetail: View {
                         Spacer(minLength: 0)
                         Button("Anotar en cuaderno") { reader.scrollTo("annotation", anchor: .top) }
                     }.font(.caption)
-                    Text("\(passage.words) palabras consecutivas en ambos documentos. Coincidencia normalizada; puntuación original conservada.").font(.callout).foregroundStyle(.primary)
                     if textPages > 1 {
                         HStack {
                             Button("Texto anterior") { textPage -= 1 }.disabled(textPage == 0)
@@ -107,6 +106,7 @@ struct PassageDetail: View {
                     } else {
                         column("A",workspace.leftDocument,passage.left); Divider(); column("B",workspace.rightDocument,passage.right)
                     }
+                    Text("\(passage.words) palabras consecutivas en ambos documentos. Coincidencia normalizada; puntuación original conservada.").font(.callout).foregroundStyle(.primary)
                     if let reference=workspace.reference, passage.referenceGrams > 0 {
                         Divider()
                         HStack { Label("Coincidencias de grupos con la referencia",systemImage:"doc.text").font(.headline); HelpButton(topic:.reference) }
