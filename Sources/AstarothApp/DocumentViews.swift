@@ -52,7 +52,7 @@ struct DocumentInspector: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 8) {
-                HStack { DocumentFormatIcon(format: document.format); Text(document.name).font(.title2).fontWeight(.semibold).textSelection(.enabled); HelpButton(topic: tab == "Texto" ? .text : tab == "Estructura" ? .structure : tab == "Cobertura" ? .coverage : .metadata) }
+                HStack { DocumentFormatIcon(format: document.format); Text(document.name).font(.title2).fontWeight(.semibold).lineLimit(2).help(document.name).textSelection(.enabled); HelpButton(topic: tab == "Texto" ? .text : tab == "Estructura" ? .structure : tab == "Cobertura" ? .coverage : .metadata) }
                 Text(document.role == .reference ? "Referencia común · copia adquirida" : "Documento sujeto a comparación · copia adquirida").foregroundStyle(.secondary)
                 Text("SHA-256  " + document.sha256).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
                 Text("Adquisición: \(document.acquiredAt.formatted(date: .abbreviated, time: .standard)) · \(document.bytes.count.formatted()) bytes").font(.caption).foregroundStyle(.secondary)

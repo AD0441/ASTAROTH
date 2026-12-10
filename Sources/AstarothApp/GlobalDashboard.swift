@@ -46,7 +46,7 @@ struct GlobalDashboard:View {
                         ContentUnavailableView("Sin pares visibles",systemImage:"doc.on.doc",description:Text("Prueba otro formato o filtro; incorpora dos DOCX/PDF o dos XLSX para comparar."))
                             .frame(height:max(200,geometry.size.height-260))
                     } else {
-                        GlobalPairTable(workspace:workspace,rows:shown).frame(height:max(220,geometry.size.height-340)).reviewPanel()
+                        GlobalPairTable(workspace:workspace,rows:shown,compact:geometry.size.width < 850).frame(height:max(220,geometry.size.height-340)).reviewPanel()
                     }
                     HStack {
                         Text("\(shown.count) pares visibles · contraste manual: \(summary.contrast) · marcadores: \(summary.bookmarks)").font(.caption)
@@ -104,7 +104,25 @@ struct GlobalDashboard:View {
 private struct GlobalPairTable:View {
     let workspace:Workspace
     let rows:[GlobalReviewRow]
+    var compact = false
     var body:some View {
+        if compact {
+            List(rows) { row in
+                HStack(alignment: .top, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(row.leftName).fontWeight(.medium).lineLimit(2)
+                        Text(row.rightName).lineLimit(2)
+                        Text(row.state + (row.active ? " · Par activo" : "")).font(.caption).foregroundStyle(.secondary)
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: .trailing, spacing: 5) {
+                        let metric = workspace.reviewMetric.metric(row, adjusted: workspace.effectiveReviewAdjustment)
+                        Text(metric?.score.map { $0.formatted(.percent.precision(.fractionLength(1))) } ?? "N/D").monospacedDigit()
+                        if let metric { Text("\(metric.shared) / \(metric.union) grupos").font(.caption).foregroundStyle(.secondary) }
+                        Button("Revisar") { workspace.openPair(row.leftID, row.rightID) }.disabled(!row.comparable || workspace.busy != nil)
+                    }.frame(width: 130, alignment: .trailing)
+                }.padding(.vertical, 6)
+            }.listStyle(.inset)
+        } else {
         Table(rows) {
             TableColumn("Documento A") {Text($0.leftName).lineLimit(2).help($0.leftName)}.width(min:90,ideal:150)
             TableColumn("Documento B") {Text($0.rightName).lineLimit(2).help($0.rightName)}.width(min:90,ideal:150)
@@ -124,6 +142,7 @@ private struct GlobalPairTable:View {
             }.width(min:85,ideal:110)
             TableColumn("Detalles") {row in GlobalPairDetails(workspace:workspace,row:row)}.width(min:110,ideal:180)
             TableColumn("") {row in Button("Revisar") {workspace.openPair(row.leftID,row.rightID)}.disabled(!row.comparable || workspace.busy != nil)}.width(65)
+        }
         }
     }
 }
