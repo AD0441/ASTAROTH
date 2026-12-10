@@ -50,7 +50,7 @@ struct ComparisonFileHeader: View {
                 Button(candidate.name) {
                     workspace.choosePair(left: side == "A" ? candidate.id : workspace.leftDocument?.id,
                                          right: side == "B" ? candidate.id : workspace.rightDocument?.id)
-                }
+                }.disabled(swapProtected && side == "A" && candidate.id == workspace.rightDocument?.id)
             }
             if let document {
                 Divider()
