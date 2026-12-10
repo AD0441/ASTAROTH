@@ -8,19 +8,19 @@ struct ComparisonView: View {
         if let comparison = workspace.comparison, let left = workspace.leftDocument, let right = workspace.rightDocument {
             GeometryReader { geometry in
             VStack(alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 10) {
                     ReviewPageHeader(title: "Comparación de documentos", subtitle: comparison.spreadsheet == nil ? "Texto compartido y fuentes verificables" : "Valores, fórmulas y fuentes verificables", topic: .dimension(workspace.comparisonTab)) { EmptyView() }
                     ComparisonFileHeader(workspace: workspace)
                     ComparisonMetricStrip(workspace: workspace, compact: geometry.size.height < 640)
                     ViewThatFits(in: .horizontal) {
                         Picker("Análisis", selection: $workspace.comparisonTab) {
                             ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0 == .text ? "Coincidencias" : $0.title).tag($0) }
-                        }.pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
+                        }.pickerStyle(.segmented).labelsHidden().fixedSize(horizontal: true, vertical: false)
                         Picker("Análisis", selection: $workspace.comparisonTab) {
                             ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0 == .text ? "Coincidencias" : $0.title).tag($0) }
                         }.pickerStyle(.menu).frame(maxWidth: 300)
                     }
-                    Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(.secondary)
+                    if workspace.comparisonTab != .text { Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(.secondary) }
                 }.padding(20)
                 Divider()
                 Group {
@@ -51,7 +51,7 @@ struct ComparisonOverview: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                DocumentPairSummary(workspace: workspace)
+                ReviewNotice(text: "Identidad, cobertura y métodos del par activo. Los archivos y la referencia se seleccionan en la cabecera.")
                 HStack { LabeledContent("Identidad binaria", value: comparison.binaryEqual ? "Mismos bytes adquiridos" : "Archivos binariamente distintos"); HelpButton(topic: .identity) }
                 Divider()
                 if let metrics=comparison.spreadsheet { SpreadsheetMetricsView(metrics:metrics,workspace:workspace) }

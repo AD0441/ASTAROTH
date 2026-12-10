@@ -6,6 +6,7 @@ struct WorkspaceView: View {
     @Environment(\.colorScheme) private var colorScheme
     private var accent: Color { colorScheme == .dark ? Color(red: 0.51, green: 0.71, blue: 0.77) : Color(red: 0.137, green: 0.29, blue: 0.376) }
     var body: some View {
+        GeometryReader { geometry in
         NavigationSplitView {
             VStack(spacing: 0) {
                 BrandHeader()
@@ -14,8 +15,10 @@ struct WorkspaceView: View {
                     Label(LocalizedStringKey(section.rawValue), systemImage: section.icon).tag(section)
                 }.listStyle(.sidebar).font(.system(size: 13)).environment(\.defaultMinListRowHeight, 38)
                 BrandFooter()
-            }.navigationSplitViewColumnWidth(min: 190, ideal: 205, max: 245)
+            }.frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
+                .navigationSplitViewColumnWidth(min: 190, ideal: 205, max: 245)
         } detail: {
+            GeometryReader { detailGeometry in
             VStack(spacing: 0) {
                 Group {
                     switch workspace.section ?? .project {
@@ -26,7 +29,7 @@ struct WorkspaceView: View {
                     case .notebook: NotebookView(workspace: workspace)
                     case .matrix: MatrixView(workspace: workspace)
                     }
-                }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .topLeading).clipped()
                 Divider()
                 HStack(spacing: 10) {
                     if let busy = workspace.busy {
@@ -46,7 +49,8 @@ struct WorkspaceView: View {
                     }
                 }.font(.caption).padding(.horizontal, 20).padding(.vertical, 10)
                     .background(Color(nsColor: .controlBackgroundColor))
-            }.background(ReviewStyle.canvas)
+            }.frame(width: detailGeometry.size.width, height: detailGeometry.size.height, alignment: .topLeading)
+                .background(ReviewStyle.canvas)
                 .navigationTitle(workspace.project.name)
                 .toolbar {
                     ToolbarItemGroup {
@@ -63,12 +67,15 @@ struct WorkspaceView: View {
                         } label: { Label("Guardar y exportar", systemImage: "square.and.arrow.up") }.disabled(workspace.busy != nil)
                     }
                 }
+            }
         }
+        .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
         .tint(accent)
         .alert("No se completó la operación", isPresented: Binding(get: { workspace.errorMessage != nil }, set: { if $0 == false { workspace.errorMessage = nil } })) {
             Button("Entendido", role: .cancel) { workspace.errorMessage = nil }
         } message: { Text(workspace.errorMessage ?? "") }
         .sheet(item: $workspace.sourceSelection) { selection in SourceView(selection: selection) }
+        }
     }
 }
 struct BrandHeader: View {

@@ -36,14 +36,14 @@ struct MatrixView: View {
                         Divider().padding(.vertical,10)
                         frequencyTable
                     }.padding(8)
-                }.reviewPanel()
+                }.frame(minHeight: 80, maxHeight: .infinity).reviewPanel()
             }
             HStack {
                 Button("Gestionar documentos") { workspace.section = .project }
                 Spacer()
                 Menu("Exportar") { Button("Informe PDF…") { workspace.export("pdf") }; Button("Informe JSON…") { workspace.export("json") }; Button("Matriz CSV…") { workspace.export("csv") } }.fixedSize().disabled(workspace.project.corpus == nil || workspace.busy != nil)
             }
-        }.padding(20)
+        }.padding(20).frame(minHeight: 0, maxHeight: .infinity, alignment: .topLeading)
     }
     private func label(_ document:DocumentSnapshot)->String { String((docs.firstIndex { $0.id == document.id } ?? 0)+1) }
     private func cell(_ a:DocumentSnapshot,_ b:DocumentSnapshot,lookup:[String:CorpusPair])->some View {
@@ -71,8 +71,8 @@ struct MatrixView: View {
             Text("Primeros 200 grupos compartidos, ordenados por frecuencia. Cada documento cuenta una vez. La frecuencia no se descuenta automáticamente; solo la referencia ajusta el texto.").font(.caption).foregroundStyle(.primary).frame(maxWidth:680,alignment:.leading)
             ForEach(workspace.project.corpus?.frequencies ?? []) { item in
                 HStack {
-                    Text(item.text).textSelection(.enabled).frame(width:360,alignment:.leading)
-                    Text("\(item.documents) de \(workspace.subjects.filter { $0.parsed.workbook == nil && workspace.project.corpus?.indexedDocumentIDs.contains($0.id) == true }.count) documentos indexados").monospacedDigit()
+                    Text(item.text).textSelection(.enabled).frame(minWidth: 150, idealWidth: 320, maxWidth: 420, alignment: .leading)
+                    Text("\(item.documents) de \(workspace.subjects.filter { $0.parsed.workbook == nil && workspace.project.corpus?.indexedDocumentIDs.contains($0.id) == true }.count) documentos indexados").monospacedDigit().fixedSize(horizontal: false, vertical: true).frame(minWidth: 130, alignment: .leading)
                     if item.inReference { Label("Referencia",systemImage:"doc.text").foregroundStyle(.primary) }
                 }.font(.callout)
             }

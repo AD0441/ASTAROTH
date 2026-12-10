@@ -23,14 +23,14 @@ struct PassageBrowser: View {
                     }
                 } else {
                     VStack(spacing: 12) {
-                        matches.frame(height: min(190, geometry.size.height * 0.32)).reviewPanel()
+                        matches(compact: true).frame(height: 112).reviewPanel()
                         ScrollView {
                             VStack(spacing: 12) {
                                 DisclosureGroup("Vista previa del origen") {
                                     PassagePreview(workspace: workspace, passage: selected, side: $previewSide).frame(height: 420)
                                 }.padding(12).reviewPanel()
                                 PassageDetail(workspace: workspace, passage: selected, visible: passages, showPDFPages: false)
-                                    .frame(minHeight: 500).reviewPanel()
+                                    .id(selected.id).frame(minHeight: 500).reviewPanel()
                             }
                         }
                     }
@@ -40,19 +40,19 @@ struct PassageBrowser: View {
     }
     private func reading(_ passage: MatchedPassage) -> some View {
         VStack(spacing: 12) {
-            matches.frame(height: 175).reviewPanel()
+            matches(compact: false).frame(height: 145).reviewPanel()
             PassageDetail(workspace: workspace, passage: passage, visible: passages, showPDFPages: false)
                 .id(passage.id).reviewPanel()
         }
     }
-    private var matches: some View {
+    private func matches(compact: Bool) -> some View {
         Table(passages, selection: selection) {
             TableColumn("Pasaje") { passage in
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(String(passage.left.text.prefix(250))).lineLimit(2)
-                    if passage.allGramsInReference { Text("Grupos presentes en referencia").font(.caption).foregroundStyle(.secondary) }
-                    else if passage.referenceGrams > 0 { Text("Incluye tramos de referencia").font(.caption).foregroundStyle(.secondary) }
-                }.padding(.vertical, 3)
+                    Text(String(passage.left.text.prefix(250))).lineLimit(compact ? 1 : 2)
+                    if !compact && passage.allGramsInReference { Text("Grupos presentes en referencia").font(.caption).foregroundStyle(.secondary) }
+                    else if !compact && passage.referenceGrams > 0 { Text("Incluye tramos de referencia").font(.caption).foregroundStyle(.secondary) }
+                }.padding(.vertical, compact ? 0 : 3)
             }.width(min: 150, ideal: 270)
             TableColumn("Palabras") { Text($0.words.formatted()).monospacedDigit() }.width(58)
             TableColumn("Ubicación") { passage in
@@ -76,12 +76,16 @@ struct PassagePreview: View {
     private var document: DocumentSnapshot? { side == "A" ? workspace.leftDocument : workspace.rightDocument }
     private var value: PassageSide { side == "A" ? passage.left : passage.right }
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(value.location.pdf == nil ? "Texto de origen" : "Página original").font(.headline)
                 Spacer(minLength: 8)
+                if let document {
+                    Button { workspace.sourceSelection = SourceSelection(document: document, location: value.location) } label: { Image(systemName: "arrow.up.right.square") }
+                        .buttonStyle(.borderless).help("Abrir origen " + side).accessibilityLabel("Abrir origen " + side)
+                }
                 Picker("Origen mostrado", selection: $side) { Text("A").tag("A"); Text("B").tag("B") }
-                    .pickerStyle(.segmented).frame(width: 86)
+                    .pickerStyle(.segmented).labelsHidden().frame(width: 72)
             }
             if let document {
                 Text(document.name).font(.caption).foregroundStyle(.secondary).lineLimit(2).help(document.name)
@@ -92,11 +96,7 @@ struct PassagePreview: View {
                     ScrollView { PagedEvidenceText(value: value.text).frame(maxWidth: .infinity, alignment: .leading) }
                     ReviewNotice(text: "Texto extraído de Word. No representa su diseño ni su paginación.")
                 }
-                Button("Abrir origen " + side) {
-                    workspace.sourceSelection = SourceSelection(document: document, location: value.location)
-                }.buttonStyle(.link)
             }
-            ReviewNotice(text: "La selección señala el pasaje. No establece autoría ni plagio.")
         }.padding(14).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }

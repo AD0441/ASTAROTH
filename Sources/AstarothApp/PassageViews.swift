@@ -55,7 +55,7 @@ struct PassageComparisonView: View {
             Text("Coincidencias (\(visible.count))").tag("Coincidencias")
             Text("Vista A/B").tag("Vista A/B")
             Text("Fichas de texto").tag("Fichas")
-        }.pickerStyle(.segmented).fixedSize()
+        }.pickerStyle(.segmented).labelsHidden().fixedSize()
     }
     private var referenceFilter: some View {
         Toggle("Ocultar grupos de referencia", isOn: $hideReference).font(.caption)
@@ -74,7 +74,7 @@ struct PassageDetail: View {
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
-                VStack(alignment:.leading,spacing:18) {
+                VStack(alignment:.leading,spacing:12) {
                     HStack {
                         Text("Fragmento \(index+1) de \(visible.count)").font(.headline)
                         HelpButton(topic:.text)
@@ -108,7 +108,7 @@ struct PassageDetail: View {
                     }
                     Divider()
                     if let context=workspace.makeReviewContext(passage.id,title:"Pasaje de \(passage.words) palabras · " + String(passage.left.text.prefix(100))) { AnnotationEditor(workspace:workspace,context:context) }
-                }.padding(20)
+                }.padding(14)
             }
         }
     }
