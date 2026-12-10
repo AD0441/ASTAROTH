@@ -5,15 +5,15 @@
 <img alt="macOS 14 o posterior" src="https://img.shields.io/badge/macOS-14%2B-234A60">
 <img alt="Swift 6.2" src="https://img.shields.io/badge/Swift-6.2-F05138">
 <img alt="Procesamiento local" src="https://img.shields.io/badge/an%C3%A1lisis-local-234A60">
-<a href="https://github.com/AD0441/ASTAROTH/releases/tag/v0.7.0"><img alt="Versión preliminar 0.7.0" src="https://img.shields.io/badge/versi%C3%B3n-0.7.0_preliminar-234A60"></a>
+<a href="https://github.com/AD0441/ASTAROTH/releases/tag/v0.8.0"><img alt="Versión preliminar 0.8.0" src="https://img.shields.io/badge/versi%C3%B3n-0.8.0_preliminar-234A60"></a>
 </p>
-<p align="center"><a href="https://github.com/AD0441/ASTAROTH/releases/download/v0.7.0/Astaroth-0.7.0.zip">Descargar para Apple Silicon</a> · <a href="docs/examples/README.md">Probar con un ejemplo</a> · <a href="docs/FORENSIC_METHODOLOGY.md">Conocer el método</a></p>
+<p align="center"><a href="https://github.com/AD0441/ASTAROTH/releases/download/v0.8.0/Astaroth-0.8.0.zip">Descargar para Apple Silicon</a> · <a href="docs/examples/README.md">Probar con un ejemplo</a> · <a href="docs/FORENSIC_METHODOLOGY.md">Conocer el método</a></p>
 
 ![Portada promocional de ASTAROTH](docs/assets/promo/photographic-cover.png)
 
 ASTAROTH permite a docentes y revisores examinar un corpus de documentos DOCX, PDF con texto seleccionable y libros Excel/XLSX y consultar las coincidencias desde sus fuentes. Reúne texto, estructura, datos del archivo, identificadores y rastros de edición en una aplicación nativa para Mac. Procesa los documentos en tu equipo, sin cuentas, IA ni servicios externos. Los pasajes se agrupan antes de acotar su visualización; el cuaderno conserva las interpretaciones por separado de los hechos observados.
 
-**Versión 0.7.0 · build 8 · preliminar.** Los resultados orientan una revisión humana. Una coincidencia no establece copia, autoría, intención ni infracción académica. La portada es una pieza promocional generada; su [procedencia](docs/assets/promo/photographic-cover.md) está documentada.
+**Versión 0.8.0 · build 9 · preliminar.** Los resultados orientan una revisión humana. Una coincidencia no establece copia, autoría, intención ni infracción académica. La portada es una pieza promocional generada; su [procedencia](docs/assets/promo/photographic-cover.md) está documentada.
 
 ## Una revisión que puedes comprobar
 
@@ -33,6 +33,8 @@ Crea un proyecto, incorpora hasta 40 DOCX, PDF o XLSX y añade una guía o plant
 | Cuaderno | Notas, estados y marcadores manuales con historial, ligados al par y a la referencia. |
 | Matriz | Métricas brutas/ajustadas por par y frecuencia de grupos en documentos indexados. |
 
+La **0.8** renueva los seis destinos con cabeceras, filtros y superficies de lectura comunes. En Comparación, el origen acompaña las métricas y el fragmento seleccionado; en ventanas pequeñas pasa a una vista desplegable. Los archivos A/B y la referencia permanecen visibles, y los accesos a origen, anotación y exportación se encuentran junto a la revisión. [Cambios y validación](docs/RELEASE_0_8.md).
+
 Los botones **«?»** explican cada análisis y tipo de evidencia en palabras sencillas, con un ejemplo y su límite. Las ayudas se abren al pulsar; puedes cerrarlas con la cruz o Escape. Los términos y valores originales siguen disponibles en el inspector.
 
 En Recursos, elige **Parecido visual → Buscar versiones de imágenes**. Los candidatos usan distancia de 63 bits, sin porcentaje de copia. Se prueban regiones fijas: no se cubre cualquier recorte o edición. Abre ambos orígenes y guarda tu revisión en el cuaderno. Desde **Guardar y exportar → Informe PDF…** puedes compartir el análisis. [Método y límites de 0.4](docs/RELEASE_0_4.md).
@@ -51,13 +53,13 @@ Las páginas sin texto extraíble reducen la cobertura. Si un PDF no ofrece grup
 
 ## Capturas de la aplicación
 
-Capturas de 0.7 con ejemplos sintéticos: [ventana mínima](docs/screenshots/v07-dashboard-minimum-light.png), [PDF/PDF](docs/screenshots/v07-pdf-ab-light.png), [Word/PDF](docs/screenshots/v07-word-pdf-light.png), [origen](docs/screenshots/v07-pdf-origin-light.png) y [modo oscuro](docs/screenshots/v07-pdf-ab-dark.png). Alcance en [VALIDATION](docs/VALIDATION.md).
+Capturas nativas de 0.8 con ejemplos sintéticos: [comparación](docs/screenshots/v08-comparison-wide-light.png), [ventana mínima](docs/screenshots/v08-comparison-minimum-light.png), [resumen global](docs/screenshots/v08-project-wide-light.png), [Word/PDF](docs/screenshots/v08-word-pdf-light.png), [Excel](docs/screenshots/v08-excel-light.png) y [modo oscuro](docs/screenshots/v08-comparison-dark.png). [Procedencia y alcance](docs/screenshots/v08-provenance.md).
 
-![Comparación PDF/PDF de ASTAROTH](docs/screenshots/v07-pdf-ab-light.png)
+![Comparación con inspector de origen en ASTAROTH 0.8](docs/screenshots/v08-comparison-wide-light.png)
 
 ## Descargar e instalar
 
-1. Descarga el ZIP de la [versión preliminar](https://github.com/AD0441/ASTAROTH/releases/tag/v0.7.0) y descomprímelo.
+1. Descarga el ZIP de la [versión preliminar](https://github.com/AD0441/ASTAROTH/releases/tag/v0.8.0) y descomprímelo.
 2. Mueve **Astaroth.app** a **Aplicaciones**.
 3. Abre la app y crea un proyecto, o usa el [ejemplo completamente sintético](docs/examples/README.md).
 
@@ -76,7 +78,7 @@ RELEASE=1 ./script/build_and_run.sh --build-only
 ./script/install.sh
 ```
 
-`--build-only` crea `dist/Astaroth-0.7.0.zip` y un enlace `dist/Astaroth.app` a una copia temporal verificada fuera del Escritorio sincronizado. Si esa copia se limpia, vuelve a construir o extrae el ZIP. El instalador copia a `/Applications/Astaroth.app`; si ya existe, exige cerrar la app y usar `./script/install.sh --replace`, que conserva la instalación anterior como respaldo. Para abrir una versión de desarrollo sin instalar: `./script/build_and_run.sh`.
+`--build-only` crea `dist/Astaroth-0.8.0.zip` y un enlace `dist/Astaroth.app` a una copia temporal verificada fuera del Escritorio sincronizado. Si esa copia se limpia, vuelve a construir o extrae el ZIP. El instalador copia a `/Applications/Astaroth.app`; si ya existe, exige cerrar la app y usar `./script/install.sh --replace`, que conserva la instalación anterior como respaldo. Para abrir una versión de desarrollo sin instalar: `./script/build_and_run.sh`.
 
 **140 pruebas en 21 suites** pasan en Debug y Release en el entorno local registrado. La CI compila, prueba y verifica la firma del ZIP reextraído. Esto no equivale a una validación de detección de plagio ni a una auditoría completa de interfaz. [Validación y límites](docs/VALIDATION.md).
 

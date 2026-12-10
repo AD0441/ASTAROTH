@@ -1,4 +1,18 @@
-# Validación · evidencia histórica y cierre 0.6 · 2026-12-04
+# Validación
+
+## Entrega 0.8 · 2026-12-10
+
+Código funcional `95b62b54638d584cdedb236173d56e80df214a26`: 140 pruebas / 21 suites Debug y Release locales y en [CI Swift 6.2.4](https://github.com/AD0441/ASTAROTH/actions/runs/48566653653). La CI final construye y verifica firma estricta tras reextraer el ZIP. [Registro](evidence/v08-ci.json). Los commits posteriores solo actualizan documentación y evidencia; no cambian el ejecutable probado.
+
+Revisión estática independiente aprobada. Se conservan motor, parsers, almacenamiento, informes y pruebas de 0.7. La primera revisión visual pidió reconstruir Comparación: se alineó el inspector con las métricas, se agruparon referencia/parcialidad, se diferenció el menú de lectura y se hicieron visibles texto A/B y accesos a origen/anotación. Las 17 capturas finales de seis destinos, claro/oscuro, mínimo, ayuda, vacío y tres formatos son válidas. [Procedencia](screenshots/v08-provenance.md). La ayuda inicialmente vacía se recapturó eligiendo el popover visible y no una ventana auxiliar invisible de SwiftUI; no se alteró la app para corregir la captura.
+
+El arnés comprueba los límites de marca, navegación, título y exportación en ventana mínima 940 × 692 pt. Se comprobó el cambio de pasaje/página y una nota conservada en Cuaderno en `571b080`; los cambios posteriores solo ajustan alturas y orden explicativo. La copia QA de `95b62b5` coincide en UUID y las 40 secciones Mach-O respaldadas por archivo con producción. [Equivalencia](evidence/v08-qa-code-equivalence.json). No es una suite completa de interfaz, teclado, paneles o VoiceOver.
+
+La revisión completa final declara resuelta la reconstrucción material, sin más cambios de código, capturas ni recursos. Conserva `disposition: fix` por recepción/cierre administrativo. El usuario ordenó «inslala y termina» después de ver la versión construida y su estado pendiente. Se entrega conforme a esa instrucción; el CLI no aceptó esa frase como degradación explícita de la maqueta y conserva 59,57 %, hero abierto y `forced=null`. No se presenta como pase automático ni se fabrica recepción de navegador. [Revisión](../.impeccable/review/v08/finish-review.md) y [pase de dictamen](../.impeccable/review/v08/finish-verdict.md).
+
+Instalada 0.8.0 build 9 en `/Applications/Astaroth.app`; firma estricta válida y SHA del ejecutable `b963d65089d2d63af76dcd8ed2e200d8672afac8b8c5ecef93cb65f807fa7f99`, idéntico al ZIP reextraído. Archivo Apple Silicon SHA-256 `bfd3f267f7e724abb09e121f0e80a36769f1d9204e9767186067149f880216b3`. Se conserva respaldo 0.7. [Paquete e instalación](evidence/v08-package.json).
+
+Firma ad hoc; sin Developer ID ni notarización. Persisten aceptación amplia de editores reales, rendimiento de corpus máximos y accesibilidad integral. PDF sin OCR y Word sin paginación inventada. No se añade indicador ni calibración de plagio.
 
 ## Evidencia actual 0.4
 

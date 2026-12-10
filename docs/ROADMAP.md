@@ -1,4 +1,4 @@
-# Siguientes etapas · después de 0.7.0
+# Siguientes etapas · después de 0.8.0
 
 La prioridad autorizada ya se implementó: pasajes y referencia, controles sintéticos y Word, cuaderno, matriz y miniaturas raster. La versión 0.4 añade candidatos visuales raster acotados e informe PDF; no amplía la entrada a documentos PDF. La versión 0.5 incorpora XLSX con fuentes por celda, métricas propias y Resumen global. La 0.6 añade dashboard compacto, fuentes A/B, cobertura de palabras por documento y comparación de rangos Excel acotados. La 0.7 incorpora PDF seleccionable, Word/PDF y visor nativo por página.
 

@@ -7,5 +7,22 @@
   "extractedExecutableSHA256": "b963d65089d2d63af76dcd8ed2e200d8672afac8b8c5ecef93cb65f807fa7f99",
   "strictSignatureVerified": true,
   "signing": "ad hoc; not notarized",
-  "installation": "pending final visual acceptance; installed delivery remains 0.7"
+  "installation": "installed and verified",
+  "installedPath": "/Applications/Astaroth.app",
+  "installedExecutableSHA256": "b963d65089d2d63af76dcd8ed2e200d8672afac8b8c5ecef93cb65f807fa7f99",
+  "previousInstallations": [
+    {
+      "path": "/Applications/.Astaroth-backup-20261210-114656.app",
+      "identifier": "cl.sebastianpasten.astaroth",
+      "version": "0.7.0",
+      "build": "8"
+    },
+    {
+      "path": "/Applications/.Astaroth-backup-20261205-170134.app",
+      "identifier": "cl.sebastianpasten.astaroth",
+      "version": "0.6.0",
+      "build": "7"
+    }
+  ],
+  "userDeliveryAuthorization": "inslala y termina; 2026-12-10"
 }

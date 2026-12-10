@@ -1,7 +1,7 @@
 {
   "tool": "comp-diff",
   "version": 1,
-  "createdAt": "2026-12-10T14:22:25.632Z",
+  "createdAt": "2026-12-10T14:46:57.330Z",
   "label": "hero",
   "comp": ".impeccable/mocks/v08/approved.png",
   "build": ".impeccable/review/hero-repro.png",

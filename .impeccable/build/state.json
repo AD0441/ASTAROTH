@@ -64,7 +64,7 @@
       "status": "open",
       "openedAt": "2026-12-10T14:04:14.090Z",
       "closedAt": null,
-      "attempts": 3,
+      "attempts": 4,
       "notes": [],
       "gate": {
         "ok": false,
@@ -215,7 +215,7 @@
           "source-preview": "missing",
           "status-export": "missing"
         },
-        "at": "2026-12-10T14:22:26.149Z"
+        "at": "2026-12-10T14:46:57.883Z"
       },
       "forced": null,
       "readingsSeen": {
@@ -238,22 +238,22 @@
         "control files: its ink is 68px tall in the build and 43px in the comp (+25px); match the height, not only the position": 4,
         "control word-coverage: its rule sits 3px into the box in the comp and 36px in the build (+33px), so the strip is taller than the comp's; match the height, not only the position": 4,
         "control passage-table: its rule sits 113px into the box in the comp and 6px in the build (-107px), so the strip is shorter than the comp's; match the height, not only the position": 4,
-        "text subtitle: cap height 10.4px in the build, 16.8px in the comp (-38%); set font-size so the cap height renders at 16.8px": 2,
-        "text files: cap height 12.3px in the build, 40.9px in the comp (-70%); set font-size so the cap height renders at 40.9px": 2,
-        "text reference: cap height 9.1px in the build, 15.1px in the comp (-40%); set font-size so the cap height renders at 15.1px": 2,
-        "text group-metric: cap height 8.6px in the build, 17.8px in the comp (-52%); set font-size so the cap height renders at 17.8px": 2,
-        "text analysis-tabs: cap height 9.3px in the build, 15.2px in the comp (-39%); set font-size so the cap height renders at 15.2px": 2,
-        "text selected-passage: letter-spacing is wider than the comp's (gap 0.131 vs 0.071 of the cap height); set letter-spacing to close it by about 1px": 2,
-        "text source-preview: cap height 7.4px in the build, 10.5px in the comp (-30%); set font-size so the cap height renders at 10.5px": 2,
-        "text word-coverage: 1 line in the build, 2 in the comp; the measure (max-width, font-size, letter-spacing) wraps it differently, so the block is a different shape": 2,
-        "text passage-table: 3 lines in the build, 5 in the comp; the measure (max-width, font-size, letter-spacing) wraps it differently, so the block is a different shape": 2,
-        "text selected-passage: 3 lines in the build, 4 in the comp; the measure (max-width, font-size, letter-spacing) wraps it differently, so the block is a different shape": 2,
-        "text source-preview: 3 lines in the build, 6 in the comp; the measure (max-width, font-size, letter-spacing) wraps it differently, so the block is a different shape": 2,
-        "text files: ink is #949698 in the build, #cd322f in the comp; use the comp's colour": 2,
-        "text group-metric: ink is #9f9f9f in the build, #0c0c0d in the comp; use the comp's colour": 2,
-        "control files: its ink is 75px tall in the build and 43px in the comp (+32px); match the height, not only the position": 2,
-        "control word-coverage: its rule sits 3px into the box in the comp and 22px in the build (+19px), so the strip is taller than the comp's; match the height, not only the position": 2,
-        "control selected-passage: its rule sits 24px into the box in the comp and 117px in the build (+93px), so the strip is taller than the comp's; match the height, not only the position": 2
+        "text subtitle: cap height 10.4px in the build, 16.8px in the comp (-38%); set font-size so the cap height renders at 16.8px": 3,
+        "text files: cap height 12.3px in the build, 40.9px in the comp (-70%); set font-size so the cap height renders at 40.9px": 3,
+        "text reference: cap height 9.1px in the build, 15.1px in the comp (-40%); set font-size so the cap height renders at 15.1px": 3,
+        "text group-metric: cap height 8.6px in the build, 17.8px in the comp (-52%); set font-size so the cap height renders at 17.8px": 3,
+        "text analysis-tabs: cap height 9.3px in the build, 15.2px in the comp (-39%); set font-size so the cap height renders at 15.2px": 3,
+        "text selected-passage: letter-spacing is wider than the comp's (gap 0.131 vs 0.071 of the cap height); set letter-spacing to close it by about 1px": 3,
+        "text source-preview: cap height 7.4px in the build, 10.5px in the comp (-30%); set font-size so the cap height renders at 10.5px": 3,
+        "text word-coverage: 1 line in the build, 2 in the comp; the measure (max-width, font-size, letter-spacing) wraps it differently, so the block is a different shape": 3,
+        "text passage-table: 3 lines in the build, 5 in the comp; the measure (max-width, font-size, letter-spacing) wraps it differently, so the block is a different shape": 3,
+        "text selected-passage: 3 lines in the build, 4 in the comp; the measure (max-width, font-size, letter-spacing) wraps it differently, so the block is a different shape": 3,
+        "text source-preview: 3 lines in the build, 6 in the comp; the measure (max-width, font-size, letter-spacing) wraps it differently, so the block is a different shape": 3,
+        "text files: ink is #949698 in the build, #cd322f in the comp; use the comp's colour": 3,
+        "text group-metric: ink is #9f9f9f in the build, #0c0c0d in the comp; use the comp's colour": 3,
+        "control files: its ink is 75px tall in the build and 43px in the comp (+32px); match the height, not only the position": 3,
+        "control word-coverage: its rule sits 3px into the box in the comp and 22px in the build (+19px), so the strip is taller than the comp's; match the height, not only the position": 3,
+        "control selected-passage: its rule sits 24px into the box in the comp and 117px in the build (+93px), so the strip is taller than the comp's; match the height, not only the position": 3
       },
       "records": 3,
       "history": [
