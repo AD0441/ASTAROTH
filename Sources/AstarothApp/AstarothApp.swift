@@ -21,7 +21,7 @@ import AstarothCore
                     NSApp.activate(ignoringOtherApps: true)
                 }
         }
-        .defaultSize(width: 1240, height: 820)
+        .defaultSize(width: 1380, height: 880)
         .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .newItem) {
@@ -67,7 +67,7 @@ struct PreferencesView: View {
             }
             Text("Los documentos se procesan exclusivamente en este Mac. No se utilizan servicios externos ni IA en el análisis.")
                 .font(.callout).foregroundStyle(.secondary)
-            Text("ASTAROTH 0.7.0 · build 8").font(.caption).foregroundStyle(.secondary)
+            Text("ASTAROTH 0.8.0 · build 9").font(.caption).foregroundStyle(.secondary)
         }.padding(24)
     }
 }

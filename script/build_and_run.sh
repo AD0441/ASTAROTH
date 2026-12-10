@@ -34,8 +34,8 @@ cat > "$BUNDLE/Contents/Info.plist" <<'PLIST'
 <key>CFBundleIdentifier</key><string>cl.sebastianpasten.astaroth</string>
 <key>CFBundleName</key><string>ASTAROTH</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.7.0</string>
-<key>CFBundleVersion</key><string>8</string>
+<key>CFBundleShortVersionString</key><string>0.8.0</string>
+<key>CFBundleVersion</key><string>9</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSPrincipalClass</key><string>NSApplication</string>
@@ -59,12 +59,12 @@ PLIST
 /usr/bin/codesign --verify --deep --strict "$BUNDLE"
 # File Provider adds FinderInfo to bundles on a synced Desktop after signing.
 # Keep the signed run copy in /private/tmp and preserve a metadata-free ZIP in dist.
-/usr/bin/ditto --norsrc --noextattr -c -k --keepParent "$BUNDLE" "$ROOT_DIR/dist/Astaroth-0.7.0.zip"
+/usr/bin/ditto --norsrc --noextattr -c -k --keepParent "$BUNDLE" "$ROOT_DIR/dist/Astaroth-0.8.0.zip"
 rm -rf "$ROOT_DIR/dist/Astaroth.app"
 ln -s "$BUNDLE" "$ROOT_DIR/dist/Astaroth.app"
 trap - EXIT
 APP_BUNDLE="$BUNDLE"
-if [ "$MODE" = --build-only ]; then echo "Bundle temporal verificado: $APP_BUNDLE"; echo "Paquete local: $ROOT_DIR/dist/Astaroth-0.7.0.zip"; exit 0; fi
+if [ "$MODE" = --build-only ]; then echo "Bundle temporal verificado: $APP_BUNDLE"; echo "Paquete local: $ROOT_DIR/dist/Astaroth-0.8.0.zip"; exit 0; fi
 if [ "$MODE" = --debug ]; then /usr/bin/lldb -- "$APP_BUNDLE/Contents/MacOS/Astaroth"; exit; fi
 /usr/bin/open -n "$APP_BUNDLE"
 case "$MODE" in

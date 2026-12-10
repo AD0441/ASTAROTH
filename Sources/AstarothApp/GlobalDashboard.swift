@@ -24,14 +24,29 @@ struct GlobalDashboard:View {
             ScrollView {
                 VStack(alignment:.leading,spacing:12) {
                     header
-                    Text("\(summary.docx) DOCX · \(summary.pdf) PDF · \(summary.xlsx) XLSX · pares compatibles: \(summary.calculated)/\(summary.comparable) calculados · \(summary.pending) pendientes · \(summary.partial) parciales").font(.callout).monospacedDigit()
+                    HStack(spacing: 22) {
+                        projectCount("Documentos", "\(summary.docx + summary.pdf + summary.xlsx)")
+                        projectCount("Pares calculados", "\(summary.calculated) / \(summary.comparable)")
+                        projectCount("Pendientes", "\(summary.pending)")
+                        projectCount("Parciales", "\(summary.partial)")
+                        Spacer(minLength: 0)
+                    }.padding(14).reviewPanel()
+                    Text("\(summary.docx) DOCX · \(summary.pdf) PDF · \(summary.xlsx) XLSX").font(.caption).foregroundStyle(.secondary)
+                    HStack(spacing: 7) {
+                        Text("Referencia común:").foregroundStyle(.secondary)
+                        if let reference = workspace.reference {
+                            Button(reference.name) { workspace.selectedDocument = reference.id; workspace.section = .documents }.buttonStyle(.link).lineLimit(1).truncationMode(.middle).help(reference.name)
+                        } else { Button("Añadir…") { workspace.chooseDocuments(role: .reference) }.buttonStyle(.link).disabled(workspace.busy != nil) }
+                        HelpButton(topic: .reference)
+                        Spacer(minLength: 0)
+                    }.font(.caption)
                     ReviewControls(workspace:workspace)
                     filters
                     if shown.isEmpty {
                         ContentUnavailableView("Sin pares visibles",systemImage:"doc.on.doc",description:Text("Prueba otro formato o filtro; incorpora dos DOCX/PDF o dos XLSX para comparar."))
                             .frame(height:max(200,geometry.size.height-260))
                     } else {
-                        GlobalPairTable(workspace:workspace,rows:shown).frame(height:max(200,geometry.size.height-260))
+                        GlobalPairTable(workspace:workspace,rows:shown).frame(height:max(220,geometry.size.height-340)).reviewPanel()
                     }
                     HStack {
                         Text("\(shown.count) pares visibles · contraste manual: \(summary.contrast) · marcadores: \(summary.bookmarks)").font(.caption)
@@ -47,14 +62,16 @@ struct GlobalDashboard:View {
         }.foregroundStyle(.primary)
     }
     private var header:some View {
-        HStack {
-            Text("Resumen global").font(.title2).fontWeight(.semibold);HelpButton(topic:.global);Spacer()
-            Button("Incorporar…") {workspace.chooseDocuments(role:.subject)}.disabled(workspace.busy != nil || workspace.subjects.count>=CorpusBudget.subjects)
-            Button("Guardar…") {workspace.save()}.disabled(workspace.busy != nil)
-            Menu("Exportar") {
-                Button("Informe PDF…") {workspace.export("pdf")};Button("Evidencias JSON…") {workspace.export("json")};Button("Matriz CSV…") {workspace.export("csv")}
-            }.fixedSize().disabled(!workspace.hasExport || workspace.busy != nil)
+        ReviewPageHeader(title: "Resumen del proyecto", subtitle: workspace.project.name, topic: .global) {
+            Button("Incorporar…") { workspace.chooseDocuments(role: .subject) }.disabled(workspace.busy != nil || workspace.subjects.count >= CorpusBudget.subjects)
+            Button("Guardar…") { workspace.save() }.disabled(workspace.busy != nil)
         }
+    }
+    private func projectCount(_ label: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(value).font(.system(size: 19, weight: .semibold)).monospacedDigit()
+        }.accessibilityElement(children: .combine)
     }
     private var filters:some View {
         ViewThatFits(in:.horizontal) {

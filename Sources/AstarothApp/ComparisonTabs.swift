@@ -6,23 +6,21 @@ struct ComparisonView: View {
     @Bindable var workspace: Workspace
     var body: some View {
         if let comparison = workspace.comparison, let left = workspace.leftDocument, let right = workspace.rightDocument {
+            GeometryReader { geometry in
             VStack(alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack {
-                        Text("Comparación").font(.title2).fontWeight(.semibold)
-                        HelpButton(topic: .dimension(workspace.comparisonTab))
-                        Spacer()
-                        Text(left.name + "  ↔  " + right.name).font(.callout).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
-                    }
+                VStack(alignment: .leading, spacing: 14) {
+                    ReviewPageHeader(title: "Comparación de documentos", subtitle: comparison.spreadsheet == nil ? "Texto compartido y fuentes verificables" : "Valores, fórmulas y fuentes verificables", topic: .dimension(workspace.comparisonTab)) { EmptyView() }
+                    ComparisonFileHeader(workspace: workspace)
+                    ComparisonMetricStrip(workspace: workspace, compact: geometry.size.height < 640)
                     ViewThatFits(in: .horizontal) {
                         Picker("Análisis", selection: $workspace.comparisonTab) {
-                            ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0.title).tag($0) }
+                            ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0 == .text ? "Coincidencias" : $0.title).tag($0) }
                         }.pickerStyle(.segmented).fixedSize(horizontal: true, vertical: false)
                         Picker("Análisis", selection: $workspace.comparisonTab) {
-                            ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0.title).tag($0) }
+                            ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0 == .text ? "Coincidencias" : $0.title).tag($0) }
                         }.pickerStyle(.menu).frame(maxWidth: 300)
                     }
-                    Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(workspace.comparisonTab == .resources ? Color.primary : Color.secondary)
+                    Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(.secondary)
                 }.padding(20)
                 Divider()
                 Group {
@@ -37,6 +35,7 @@ struct ComparisonView: View {
                     case .editing: EditingComparison(workspace: workspace, left: left, right: right)
                     }
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
             }
         } else {
             ContentUnavailableView {

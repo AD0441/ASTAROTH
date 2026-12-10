@@ -13,27 +13,28 @@ struct EvidenceView: View {
         if workspace.comparison == nil {
             ContentUnavailableView("Aún no hay evidencias", systemImage: "list.bullet.rectangle", description: Text("Compara dos documentos para generar hallazgos revisables."))
         } else {
-            VStack(spacing: 0) {
+            VStack(spacing: 14) {
+                ReviewPageHeader(title: "Evidencias", subtitle: "Hallazgos y ubicaciones verificables del par activo", topic: .evidence) { EmptyView() }
                 HStack {
                     Picker("Dimensión", selection: $workspace.evidenceDimension) { ForEach(dimensions, id: \.self) { Text($0).tag($0) } }.frame(maxWidth: 310)
                     TextField("Buscar hallazgos", text: $query).textFieldStyle(.roundedBorder)
                     Text("\(findings.count)").monospacedDigit().foregroundStyle(.secondary).accessibilityLabel("\(findings.count) hallazgos visibles")
-                }.padding(16)
-                Divider()
+                }
+
                 HSplitView {
                     List(findings, selection: $workspace.selectedFindingID) { finding in
                         VStack(alignment: .leading, spacing: 6) {
                             Text(finding.dimension).font(.caption).foregroundStyle(.secondary)
                             Text(finding.description).lineLimit(3)
                         }.padding(.vertical, 5).tag(finding.id)
-                    }.frame(minWidth: 240, idealWidth: 300, maxWidth: 370)
+                    }.listStyle(.inset).frame(minWidth: 190, idealWidth: 255, maxWidth: 320)
                     if let finding = findings.first(where: { $0.id == workspace.selectedFindingID }) ?? findings.first {
-                        FindingDetail(finding: finding, workspace: workspace).frame(minWidth: 350)
+                        FindingDetail(finding: finding, workspace: workspace).frame(minWidth: 330)
                     } else {
                         ContentUnavailableView("Sin resultados", systemImage: "magnifyingglass", description: Text("Prueba otra búsqueda o dimensión."))
                     }
-                }
-            }
+                }.reviewPanel()
+            }.padding(20)
         }
     }
 }
