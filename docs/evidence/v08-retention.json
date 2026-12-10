@@ -1,0 +1,18 @@
+{
+  "retainedVersions": [
+    "0.8.0",
+    "0.7.0"
+  ],
+  "removedLocalDistributions": [
+    "/Applications/.Astaroth-backup-20261205-170134.app",
+    "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/dist/Astaroth-0.6.0.zip"
+  ],
+  "retainedApplicationBackups": [
+    {
+      "path": "/Applications/.Astaroth-backup-20261210-114656.app",
+      "version": "0.7.0",
+      "identifier": "cl.sebastianpasten.astaroth"
+    }
+  ],
+  "scope": "Distribution ZIPs, installed app backups, GitHub releases and version tags; source history, branches and documentation retained."
+}

@@ -14,6 +14,10 @@ Instalada 0.8.0 build 9 en `/Applications/Astaroth.app`; firma estricta válida 
 
 Firma ad hoc; sin Developer ID ni notarización. Persisten aceptación amplia de editores reales, rendimiento de corpus máximos y accesibilidad integral. PDF sin OCR y Word sin paginación inventada. No se añade indicador ni calibración de plagio.
 
+Cierre de entrega: [PR #6 fusionado](https://github.com/AD0441/ASTAROTH/pull/6), tag `v0.8.0` sobre `995478b650ea47549d5115602ba9fd08de360e9d`, [publicación preliminar 0.8](https://github.com/AD0441/ASTAROTH/releases/tag/v0.8.0). Se descargaron los ocho assets publicados: ZIP/checksum y tres proyectos sintéticos con sus informes PDF. Hashes coincidentes con originales locales, checksum válido y ejecutable reextraído idéntico al instalado con firma estricta válida. [Prueba de descarga](evidence/v08-published-assets.json). Apertura de la app instalada observada, sin atribuirle otra aceptación de accesibilidad: [registro de ejecución](evidence/v08-installation-runtime.json).
+
+Retención completada: entregas y etiquetas 0.8/0.7, ZIPs locales 0.8/0.7, app 0.8 y respaldo 0.7. Retirados entrega/etiqueta 0.6, ZIP y respaldo instalable de esa versión; historia del código, ramas, ejemplos y documentación preservados. [Registro de retención](evidence/v08-retention.json).
+
 ## Evidencia actual 0.4
 
 Apple M1 / 8 GiB, macOS 27.3, Xcode 27.2, Swift 6.4.2. 82 pruebas / 13 suites Debug y Release locales. La CI final [47041842723](https://github.com/AD0441/ASTAROTH/actions/runs/47041842723) sobre `dce0168` pasa Debug, Release, construcción, firma del ZIP reextraído y artefacto Intel con Swift 6.2.4. La primera CI detectó una expresión de varianza demasiado compleja para Swift 6.2; se dividió en pasos aritméticos equivalentes. La descarga Apple Silicon se compila localmente; no se confunde con el artefacto Intel.

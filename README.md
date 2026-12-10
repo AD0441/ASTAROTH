@@ -24,7 +24,7 @@ Crea un proyecto, incorpora hasta 40 DOCX, PDF o XLSX y añade una guía o plant
 | Resumen global | Corpus, cobertura, pares calculados/pendientes, método elegido y atención manual; abre el par y las evidencias ya calculadas. |
 | Resumen del par | Documentos, referencia, métricas reales y cobertura por dimensión. |
 | Excel | Valores guardados, fórmulas exactas y patrones locales A1; fórmula/valor original, hoja y celda de cada ocurrencia. |
-| Texto | Pasajes consecutivos A/B, texto original, referencia visible y lectura por páginas. |
+| Coincidencias | Pasajes consecutivos A/B, texto original, referencia visible y lectura por páginas. |
 | Estructura | Párrafos, tablas y estilos explícitos en su orden de aparición. |
 | Metadatos | Valores registrados en ambos archivos, estados y fuentes. |
 | Identificadores | Marcas internas compartidas y número de apariciones. |
@@ -43,11 +43,11 @@ En DOCX, la referencia descuenta grupos de tres palabras del cuerpo actual. En X
 
 En **Documentos → Celdas** puedes buscar direcciones, valores o fórmulas y abrir el XML original. La app conserva valores y cachés sin recalcular ni convertir números a fechas; una caché puede estar desactualizada. Los patrones locales A1 mantienen anclajes y desplazamientos, con sintaxis acotada: no prueban equivalencia matemática. Los controles son OOXML programáticos propios. [Métodos, presupuestos y límites de Excel](docs/RELEASE_0_5.md).
 
-En **Resumen del par** y **Texto**, la cobertura cuenta las palabras de cada documento incluidas en grupos de tres compartidos. Cada lado tiene su propia base. El ajuste excluye las palabras cubiertas por la referencia tanto de la coincidencia como de la base. Sin base comparable, muestra N/D. Es independiente de Jaccard y no es probabilidad de plagio.
+En **Resumen del par** y **Coincidencias**, la cobertura cuenta las palabras de cada documento incluidas en grupos de tres compartidos. Cada lado tiene su propia base. El ajuste excluye las palabras cubiertas por la referencia tanto de la coincidencia como de la base. Sin base comparable, muestra N/D. Es independiente de Jaccard y no es probabilidad de plagio.
 
 En **Excel → Comparar rangos**, elige una hoja y un rango A1 por lado, de igual tamaño y hasta 20 × 20 posiciones. Puedes ver valores guardados, fórmulas exactas o patrones locales, seleccionar una posición y leer ambas fuentes. La alineación la decide el revisor, sin recalcular fórmulas ni aplicar la referencia. El resultado activo se guarda y se exporta. [Método y límites de 0.6](docs/RELEASE_0_6.md).
 
-En **Texto**, los pares PDF/PDF y Word/PDF muestran la página original con el pasaje seleccionado en amarillo. Usa **Anterior/Siguiente**, los botones de ampliación o **Abrir origen**. Word conserva su fragmento extraído, sin inventar paginación. Los grupos se calculan dentro de párrafos DOCX o páginas PDF, según el orden de lectura de PDFKit; no se recomponen columnas ni guiones.
+En **Coincidencias**, los pares PDF/PDF y Word/PDF muestran la página original con el pasaje seleccionado en amarillo. Usa **Anterior/Siguiente**, los botones de ampliación o **Abrir origen**. Word conserva su fragmento extraído, sin inventar paginación. Los grupos se calculan dentro de párrafos DOCX o páginas PDF, según el orden de lectura de PDFKit; no se recomponen columnas ni guiones.
 
 Las páginas sin texto extraíble reducen la cobertura. Si un PDF no ofrece grupos comparables, la similitud es **N/D**; una referencia sin texto también deja su ajuste N/D. Sin OCR. Los enlaces y acciones del visor permanecen inertes. [Método y límites de 0.7](docs/RELEASE_0_7.md).
 

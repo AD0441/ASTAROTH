@@ -4,7 +4,7 @@ Rediseño de los seis destinos, comparación compacta con inspector de origen, a
 
 140 pruebas / 21 suites Debug y Release locales y en [CI Swift 6.2.4](https://github.com/AD0441/ASTAROTH/actions/runs/48566653653), incluida construcción y firma del ZIP reextraído. Revisión estática independiente aprobada para `95b62b5`; 17 capturas nativas válidas. La reconstrucción visual material quedó resuelta. El usuario autorizó instalar y terminar; el registro automático de Impeccable conserva su 59,57 % y fase abierta, sin declararlo aprobado. Dictamen final y excepción de procedimiento en [RELEASE_0_8](RELEASE_0_8.md).
 
-App instalada en `/Applications/Astaroth.app`, con respaldo 0.7. Firma estricta válida y ejecutable idéntico al paquete verificado. Firma ad hoc, sin notarización. La publicación y la retención final se registran al cerrar la entrega. Persisten los límites de controles Office, accesibilidad integral y calibración académica; no se certifica plagio.
+App instalada y apertura observada desde `/Applications/Astaroth.app`, con respaldo 0.7. Firma estricta válida y ejecutable idéntico al paquete verificado. [Entrega 0.8 publicada](https://github.com/AD0441/ASTAROTH/releases/tag/v0.8.0); [PR #6 fusionado](https://github.com/AD0441/ASTAROTH/pull/6). Los ocho archivos descargados de GitHub coinciden con los originales locales y la firma del ZIP reextraído es válida. Solo se conservan las distribuciones 0.8 y 0.7, incluida la retención de entregas/etiquetas y respaldo instalado. Firma ad hoc, sin notarización. Persisten los límites de controles Office, accesibilidad integral y calibración académica; no se certifica plagio.
 
 ## Estado histórico 0.7
 
