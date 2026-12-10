@@ -108,6 +108,7 @@ private struct GlobalPairTable:View {
     var body:some View {
         if compact {
             List(rows) { row in
+                VStack(alignment: .leading, spacing: 7) {
                 HStack(alignment: .top, spacing: 14) {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(row.leftName).fontWeight(.medium).lineLimit(2)
@@ -118,8 +119,11 @@ private struct GlobalPairTable:View {
                         let metric = workspace.reviewMetric.metric(row, adjusted: workspace.effectiveReviewAdjustment)
                         Text(metric?.score.map { $0.formatted(.percent.precision(.fractionLength(1))) } ?? "N/D").monospacedDigit()
                         if let metric { Text("\(metric.shared) / \(metric.union) grupos").font(.caption).foregroundStyle(.secondary) }
-                        Button("Revisar") { workspace.openPair(row.leftID, row.rightID) }.disabled(!row.comparable || workspace.busy != nil)
+                        Button("Revisar") { openRow(row) }.disabled(!row.comparable || workspace.busy != nil)
                     }.frame(width: 130, alignment: .trailing)
+                }
+                DisclosureGroup("Detalles del par") { GlobalPairDetails(workspace: workspace, row: row) }
+                    .font(.caption)
                 }.padding(.vertical, 6)
             }.listStyle(.inset)
         } else {
@@ -141,9 +145,14 @@ private struct GlobalPairTable:View {
                 }.font(.caption)
             }.width(min:85,ideal:110)
             TableColumn("Detalles") {row in GlobalPairDetails(workspace:workspace,row:row)}.width(min:110,ideal:180)
-            TableColumn("") {row in Button("Revisar") {workspace.openPair(row.leftID,row.rightID)}.disabled(!row.comparable || workspace.busy != nil)}.width(65)
+            TableColumn("") {row in Button("Revisar") {openRow(row)}.disabled(!row.comparable || workspace.busy != nil)}.width(65)
         }
         }
+    }
+    private func openRow(_ row: GlobalReviewRow) {
+        if row.active, workspace.comparison != nil {
+            workspace.showActiveEvidence(row.spreadsheet == nil ? .text : .spreadsheet)
+        } else { workspace.openPair(row.leftID, row.rightID) }
     }
 }
 private struct GlobalPairDetails:View {
