@@ -10,7 +10,9 @@ struct MatrixView: View {
     private var pairs:[String:CorpusPair] { Dictionary(uniqueKeysWithValues:(workspace.project.corpus?.pairs ?? []).map { ($0.id,$0) }) }
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
-            HStack { Text("Matriz del corpus").font(.largeTitle).fontWeight(.semibold); HelpButton(topic:.matrix); Spacer(); Button("Calcular matriz",action:workspace.analyzeCorpus).buttonStyle(.borderedProminent).disabled(docs.count < 2 || workspace.busy != nil) }
+            ReviewPageHeader(title: "Matriz del corpus", subtitle: "Explora las coincidencias entre documentos y abre sus fuentes", topic: .matrix) {
+                Button("Calcular matriz", action: workspace.analyzeCorpus).buttonStyle(.borderedProminent).disabled(docs.count < 2 || workspace.busy != nil)
+            }
             Text("\(docs.count) documentos · \(docs.count * max(0,docs.count-1)/2) pares posibles. Hasta 40 sujetos, 64 MiB adquiridos y 500 000 tokens y celdas en los índices.").font(.callout).foregroundStyle(.primary)
             ReviewControls(workspace:workspace)
             TextField("Filtrar nombres",text:$query).textFieldStyle(.roundedBorder)
@@ -34,14 +36,14 @@ struct MatrixView: View {
                         Divider().padding(.vertical,10)
                         frequencyTable
                     }.padding(8)
-                }.background(Color(nsColor:.textBackgroundColor))
+                }.frame(minHeight: 80, maxHeight: .infinity).reviewPanel()
             }
             HStack {
                 Button("Gestionar documentos") { workspace.section = .project }
                 Spacer()
                 Menu("Exportar") { Button("Informe PDF…") { workspace.export("pdf") }; Button("Informe JSON…") { workspace.export("json") }; Button("Matriz CSV…") { workspace.export("csv") } }.fixedSize().disabled(workspace.project.corpus == nil || workspace.busy != nil)
             }
-        }.padding(24)
+        }.padding(20).frame(minHeight: 0, maxHeight: .infinity, alignment: .topLeading)
     }
     private func label(_ document:DocumentSnapshot)->String { String((docs.firstIndex { $0.id == document.id } ?? 0)+1) }
     private func cell(_ a:DocumentSnapshot,_ b:DocumentSnapshot,lookup:[String:CorpusPair])->some View {
@@ -65,12 +67,12 @@ struct MatrixView: View {
     }
     private var frequencyTable:some View {
         VStack(alignment:.leading,spacing:10) {
-            Text("Elementos textuales comunes DOCX/PDF").font(.title2).fontWeight(.semibold)
+            Text("Elementos textuales comunes DOCX/PDF").font(.headline).fontWeight(.semibold)
             Text("Primeros 200 grupos compartidos, ordenados por frecuencia. Cada documento cuenta una vez. La frecuencia no se descuenta automáticamente; solo la referencia ajusta el texto.").font(.caption).foregroundStyle(.primary).frame(maxWidth:680,alignment:.leading)
             ForEach(workspace.project.corpus?.frequencies ?? []) { item in
                 HStack {
-                    Text(item.text).textSelection(.enabled).frame(width:360,alignment:.leading)
-                    Text("\(item.documents) de \(workspace.subjects.filter { $0.parsed.workbook == nil && workspace.project.corpus?.indexedDocumentIDs.contains($0.id) == true }.count) documentos indexados").monospacedDigit()
+                    Text(item.text).textSelection(.enabled).frame(minWidth: 150, idealWidth: 320, maxWidth: 420, alignment: .leading)
+                    Text("\(item.documents) de \(workspace.subjects.filter { $0.parsed.workbook == nil && workspace.project.corpus?.indexedDocumentIDs.contains($0.id) == true }.count) documentos indexados").monospacedDigit().fixedSize(horizontal: false, vertical: true).frame(minWidth: 130, alignment: .leading)
                     if item.inReference { Label("Referencia",systemImage:"doc.text").foregroundStyle(.primary) }
                 }.font(.callout)
             }

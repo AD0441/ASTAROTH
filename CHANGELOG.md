@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 · 2026-12-10 · Espacio de revisión
+- Rediseño de los seis destinos con cabeceras, filtros y superficies de lectura comunes.
+- Archivos A/B y referencia visibles; cobertura de palabras y similitud por grupos separadas.
+- Inspector de origen desde las métricas, tabla de pasajes y lectura A/B; accesos a origen y anotación junto al fragmento.
+- Disposición compacta con origen desplegable, inventario buscable y cuaderno con historial.
+- Corrección del desplazamiento de cabecera/barra lateral en Matriz al reducir la ventana.
+- Conservación de notas al navegar; protección de rangos e informes visuales al elegir documentos; N/D explícito.
+- Motor, parsers, esquema e informes conservados. 140 pruebas / 21 suites Debug y Release; 17 capturas nativas y revisión independiente.
+
 ## 0.7.0 · 2026-12-05 · PDF y lectura A/B
 - Entrada PDF seleccionable, pares PDF/PDF y Word/PDF, con referencias textuales compatibles.
 - Página original, resaltado verificable, ampliación, navegación y ayudas; enlaces y acciones inertes.

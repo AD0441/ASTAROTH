@@ -1,0 +1,147 @@
+{
+  "regions": [
+    {
+      "id": "window-chrome",
+      "kind": "chrome",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.11
+      },
+      "note": "Native macOS title bar and project title."
+    },
+    {
+      "id": "sidebar",
+      "kind": "control",
+      "box": {
+        "x": 0,
+        "y": 0.11,
+        "w": 0.145,
+        "h": 0.81
+      },
+      "note": "Native source list, geometric seal, six destinations and author."
+    },
+    {
+      "id": "heading",
+      "kind": "text",
+      "box": {
+        "x": 0.16,
+        "y": 0.13,
+        "w": 0.4,
+        "h": 0.045
+      },
+      "note": "System semibold heading, pinned native macOS typography."
+    },
+    {
+      "id": "subtitle",
+      "kind": "text",
+      "box": {
+        "x": 0.16,
+        "y": 0.18,
+        "w": 0.43,
+        "h": 0.03
+      },
+      "note": "System callout, secondary semantic foreground."
+    },
+    {
+      "id": "files",
+      "kind": "control",
+      "box": {
+        "x": 0.16,
+        "y": 0.22,
+        "w": 0.82,
+        "h": 0.08
+      },
+      "note": "A/B selectors, actual format and byte count; no decorative assets."
+    },
+    {
+      "id": "reference",
+      "kind": "control",
+      "box": {
+        "x": 0.16,
+        "y": 0.31,
+        "w": 0.53,
+        "h": 0.035
+      },
+      "note": "Separate optional common reference and coverage."
+    },
+    {
+      "id": "word-coverage",
+      "kind": "control",
+      "box": {
+        "x": 0.16,
+        "y": 0.35,
+        "w": 0.35,
+        "h": 0.12
+      },
+      "note": "Independent word coverage per subject A and B."
+    },
+    {
+      "id": "group-metric",
+      "kind": "control",
+      "box": {
+        "x": 0.51,
+        "y": 0.35,
+        "w": 0.18,
+        "h": 0.12
+      },
+      "note": "Jaccard metric, count and adjustment; no plagiarism rating."
+    },
+    {
+      "id": "analysis-tabs",
+      "kind": "control",
+      "box": {
+        "x": 0.16,
+        "y": 0.49,
+        "w": 0.535,
+        "h": 0.045
+      },
+      "note": "Native tabs preserving applicable analysis dimensions."
+    },
+    {
+      "id": "passage-table",
+      "kind": "control",
+      "box": {
+        "x": 0.16,
+        "y": 0.545,
+        "w": 0.535,
+        "h": 0.185
+      },
+      "note": "Selectable native table of actual passages, words and locations."
+    },
+    {
+      "id": "selected-passage",
+      "kind": "control",
+      "box": {
+        "x": 0.16,
+        "y": 0.74,
+        "w": 0.535,
+        "h": 0.16
+      },
+      "note": "Verified A/B text and source links; annotations remain reachable."
+    },
+    {
+      "id": "source-preview",
+      "kind": "control",
+      "box": {
+        "x": 0.7,
+        "y": 0.35,
+        "w": 0.285,
+        "h": 0.55
+      },
+      "note": "Interactive native PDF page or extracted Word text, accessible zoom."
+    },
+    {
+      "id": "status-export",
+      "kind": "chrome",
+      "box": {
+        "x": 0,
+        "y": 0.925,
+        "w": 1,
+        "h": 0.075
+      },
+      "note": "Native status with actual operation and export action."
+    }
+  ]
+}

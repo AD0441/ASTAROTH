@@ -1,0 +1,28 @@
+{
+  "functionalSource": "95b62b54638d584cdedb236173d56e80df214a26",
+  "version": "0.8.0",
+  "build": "9",
+  "architecture": "arm64",
+  "archiveSHA256": "bfd3f267f7e724abb09e121f0e80a36769f1d9204e9767186067149f880216b3",
+  "extractedExecutableSHA256": "b963d65089d2d63af76dcd8ed2e200d8672afac8b8c5ecef93cb65f807fa7f99",
+  "strictSignatureVerified": true,
+  "signing": "ad hoc; not notarized",
+  "installation": "installed and verified",
+  "installedPath": "/Applications/Astaroth.app",
+  "installedExecutableSHA256": "b963d65089d2d63af76dcd8ed2e200d8672afac8b8c5ecef93cb65f807fa7f99",
+  "previousInstallations": [
+    {
+      "path": "/Applications/.Astaroth-backup-20261210-114656.app",
+      "identifier": "cl.sebastianpasten.astaroth",
+      "version": "0.7.0",
+      "build": "8"
+    },
+    {
+      "path": "/Applications/.Astaroth-backup-20261205-170134.app",
+      "identifier": "cl.sebastianpasten.astaroth",
+      "version": "0.6.0",
+      "build": "7"
+    }
+  ],
+  "userDeliveryAuthorization": "inslala y termina; 2026-12-10"
+}

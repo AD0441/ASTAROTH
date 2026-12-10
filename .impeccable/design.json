@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T14:25:14.030060+00:00",
+  "title": "Design System: ASTAROTH",
+  "extensions": {
+    "platform": "macOS 14+ · SwiftUI / AppKit / PDFKit",
+    "sourceCommit": "95b62b54638d584cdedb236173d56e80df214a26",
+    "colorMeta": {
+      "petroleum-light": {
+        "role": "primary",
+        "displayName": "Petróleo diurno"
+      },
+      "petroleum-dark": {
+        "role": "primary",
+        "displayName": "Petróleo nocturno"
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Título de página",
+        "purpose": "ReviewPageHeader; Font.system semibold."
+      },
+      "metric": {
+        "displayName": "Métrica principal",
+        "purpose": "Similitud por grupos; monospacedDigit."
+      },
+      "summary-value": {
+        "displayName": "Valor de resumen",
+        "purpose": "Recuentos del proyecto; monospacedDigit."
+      },
+      "brand": {
+        "displayName": "Marca",
+        "purpose": "ASTAROTH en BrandHeader."
+      },
+      "navigation": {
+        "displayName": "Navegación",
+        "purpose": "List sidebar con seis destinos."
+      },
+      "body": {
+        "displayName": "Texto nativo",
+        "purpose": "SwiftUI .body; .callout/.caption/.headline/.title2 conservan métricas del sistema."
+      },
+      "mono": {
+        "displayName": "Texto monoespaciado",
+        "purpose": "SwiftUI design: .monospaced; hashes, rutas y fórmulas."
+      }
+    },
+    "nativeColors": {
+      "canvas": {
+        "api": "NSColor.windowBackgroundColor",
+        "use": "Detalle de la ventana"
+      },
+      "paper": {
+        "api": "NSColor.textBackgroundColor",
+        "use": "Paneles y texto de origen"
+      },
+      "control": {
+        "api": "NSColor.controlBackgroundColor",
+        "use": "Pie y aviso de cobertura parcial"
+      },
+      "text": {
+        "api": "SwiftUI foregroundStyle(.primary/.secondary)",
+        "use": "Texto principal y contexto"
+      },
+      "separator": {
+        "api": "NSColor.separatorColor",
+        "use": "Divisores y bordes"
+      },
+      "panel-stroke": {
+        "api": "NSColor.separatorColor",
+        "opacity": 0.55,
+        "width": "0.7pt",
+        "use": "ReviewPanel"
+      },
+      "matrix-fill": {
+        "api": "Color.accentColor",
+        "opacity": "score × 0.25",
+        "use": "Intensidad Jaccard, nunca riesgo"
+      },
+      "pdf-highlight": {
+        "api": "NSColor.systemYellow.withAlphaComponent(0.45)",
+        "use": "Selección de texto PDFKit"
+      }
+    },
+    "nativeComponents": [
+      {
+        "name": "Acción principal",
+        "source": "Sources/AstarothApp/WorkspaceView.swift",
+        "api": "Button / Label; .buttonStyle(.borderedProminent)",
+        "states": "Hover, foco, pulsación y deshabilitado nativos."
+      },
+      {
+        "name": "Acciones auxiliares",
+        "source": "Sources/AstarothApp/ComparisonHeader.swift",
+        "api": "Button / Menu; .borderless / .link / .plain según contexto",
+        "states": "Menú, foco y disponibilidad nativos."
+      },
+      {
+        "name": "Campo de búsqueda",
+        "source": "Sources/AstarothApp/DocumentViews.swift",
+        "api": "TextField; .textFieldStyle(.roundedBorder)",
+        "states": "Foco y edición nativos."
+      },
+      {
+        "name": "Navegación",
+        "source": "Sources/AstarothApp/WorkspaceView.swift",
+        "api": "NavigationSplitView + List(.sidebar) + Label(SF Symbol)",
+        "states": "Selección y foco del sistema."
+      },
+      {
+        "name": "Panel de lectura",
+        "source": "Sources/AstarothApp/ReviewDesign.swift",
+        "api": "ReviewPanel: textBackgroundColor + RoundedRectangle + separatorColor stroke",
+        "states": "Sin sombra o animación propias; padding del contenido."
+      },
+      {
+        "name": "Cobertura parcial",
+        "source": "Sources/AstarothApp/ComparisonHeader.swift",
+        "api": "Label(info.circle) + Capsule + controlBackgroundColor",
+        "states": "Visible solo cuando la cobertura es parcial."
+      },
+      {
+        "name": "Origen",
+        "source": "Sources/AstarothApp/ComparisonTabs.swift; Sources/AstarothApp/PassageBrowser.swift; Sources/AstarothApp/PassageViews.swift",
+        "api": "ComparisonView decide inspector continuo lateral o DisclosureGroup tras el detalle; PassagePreview + Picker A/B; PDFKit o texto extraído",
+        "states": "Modo, filtro de referencia y lado en el padre; tabla, detalle e inspector usan la selección efectiva filtrada. Menú Lectura: Pasajes / Vista A/B / Fichas de texto. Abrir origen A/B y Anotar en cuaderno preceden los textos; anotar desplaza al editor del pasaje."
+      },
+      {
+        "name": "Nota",
+        "source": "Sources/AstarothApp/NotebookViews.swift",
+        "api": "TextEditor + separatorColor border",
+        "states": "Borrador y guardado manual separados de métricas."
+      }
+    ],
+    "nativeLayout": {
+      "windowDefault": "1380×880pt",
+      "contentMinimum": "940×640pt",
+      "sidebar": "190 / 205 / 245pt min / ideal / max",
+      "sidebarRowMinimum": "38pt",
+      "projectCompactThreshold": "850pt de ancho local",
+      "passageInspectorThreshold": "960pt de ancho y 640pt de alto locales en ComparisonView; modo Pasajes y selección efectiva disponible",
+      "passageInspectorWidth": "min(360pt, ancho local × 0.31)",
+      "passageInspectorPlacement": "Continuo desde las métricas; métricas, selector de análisis, tabla y detalle en columna izquierda",
+      "passageTableHeight": "128pt amplia / 80pt compacta",
+      "passageCompactOrder": "Tabla; lectura desplazable con detalle; origen en DisclosureGroup",
+      "comparisonMetricsCompactThreshold": "alto local <640pt",
+      "passageColumnsThreshold": "620pt de ancho local del detalle"
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [],
+    "serializationNotes": [
+      "El frontmatter posee los valores primitivos. Las APIs nativas permanecen aquí sin aproximaciones hexadecimales de fondos, foco o selección.",
+      "No se sintetizan rampas tonales: el acento tiene dos variantes de apariencia; las superficies semánticas son resueltas por macOS.",
+      "components queda vacío porque el panel HTML/CSS no ejecuta SwiftUI/AppKit/PDFKit. nativeComponents conserva componentes reales; inventar controles CSS o SVG de SF Symbols falsearía esta implementación.",
+      "Los tamaños tipográficos semánticos y los estados de controles son del sistema. Los valores en puntos corresponden al código, no a píxeles Retina."
+    ]
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "Espacio de revisión documental nativo",
+    "overview": "Un espacio de revisión documental nativo de macOS: compacto, sobrio y centrado en fuentes comprobables. La dirección aprobada en `.impeccable/briefs/redesign-v08.md` se concreta con controles SwiftUI/AppKit, tipografía del sistema y superficies semánticas que siguen la apariencia clara, oscura o del sistema.\n\nEl sello geométrico propio identifica la aplicación sobre la lista de destinos; la autoría y el apoyo voluntario permanecen discretos al pie. La jerarquía separa navegación, selección, resultados y lectura sin convertir la evidencia en una cuadrícula decorativa.",
+    "keyCharacteristics": [
+      "Seis destinos nativos con selección persistente y ayuda contextual.",
+      "Petróleo adaptativo, superficies semánticas y tipografía del sistema.",
+      "Resultados, denominadores, cobertura y fuentes legibles juntos.",
+      "Composición flexible y lectura desplazable al reducir la ventana."
+    ],
+    "rules": [
+      {
+        "name": "The Native Semantics Rule",
+        "body": "Los fondos, textos, separadores, selección y estados de controles se resuelven mediante SwiftUI/AppKit. No fijar sus colores a partir de una captura.",
+        "section": "colors"
+      },
+      {
+        "name": "The System Type Rule",
+        "body": "Usar la familia del sistema y sus roles semánticos; reservar tamaños explícitos para la cabecera, marca y cifras que ya los emplean. Monoespaciado para hashes, rutas, fórmulas y cifras comparables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Local Bounds Rule",
+        "body": "La lista de destinos y el detalle se ajustan a la geometría local disponible debajo de la barra de herramientas. Un contenido alto desplaza su región de lectura; no desplaza la cabecera ni el sello por encima del chrome.",
+        "section": "layout"
+      },
+      {
+        "name": "The Reading Surface Rule",
+        "body": "Separar la lectura con fondo semántico, borde tenue y espacio; dejar la elevación de ventanas y controles al sistema.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do mantener el sello propio sobre los seis destinos y «Creado por Sebastián Pastén F.» con el enlace Ko-fi C0C51WQ1T0 al pie.",
+      "Do usar controles, menús, atajos, selección y foco nativos, con SF Symbols e identificaciones accesibles para acciones sin texto.",
+      "Do mostrar cada métrica con su método, denominador, referencia y estado de cobertura; conservar N/D, pendiente, parcial y error como estados distintos.",
+      "Do probar claro, oscuro y tamaño mínimo después de cambios de geometría; verificar que sello, títulos y pie siguen dentro de sus regiones locales.",
+      "Do conservar el acceso al nombre completo y al origen cuando se abrevien archivos o pasajes."
+    ],
+    "donts": [
+      "Don't sustituir colores semánticos ni estados nativos por valores extraídos de píxeles, controles web simulados o una paleta clara fija.",
+      "Don't presentar texto extraído de Word como páginas renderizadas; PDFKit muestra las páginas PDF originales adquiridas.",
+      "Don't convertir similitud o intensidad de una celda en probabilidad de copia, veredicto de autoría o índice global.",
+      "Don't comprimir las columnas de lectura para conservar una composición amplia; usar la variante compacta y el desplazamiento existentes.",
+      "Don't añadir sombras decorativas, animaciones de exhibición o Liquid Glass propio a las superficies de revisión."
+    ]
+  }
+}

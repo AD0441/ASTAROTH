@@ -26,40 +26,71 @@ struct AnnotationEditor: View {
 }
 struct NotebookView: View {
     @Bindable var workspace: Workspace
-    @State private var query=""
-    @State private var onlyBookmarks=false
+    @State private var query = ""
+    @State private var onlyBookmarks = false
+    @State private var selection: UUID?
     private var latest: [ReviewEvent] {
-        var keys=Set<String>()
-        return (workspace.project.reviewEvents ?? []).reversed().filter { keys.insert($0.context.key).inserted }.filter { (!onlyBookmarks || $0.bookmarked) && (query.isEmpty || ($0.context.title+" "+$0.note+" "+$0.author).localizedCaseInsensitiveContains(query)) }
+        var keys = Set<String>()
+        return (workspace.project.reviewEvents ?? []).reversed()
+            .filter { keys.insert($0.context.key).inserted }
+            .filter { (!onlyBookmarks || $0.bookmarked) && (query.isEmpty || ($0.context.title + " " + $0.note + " " + $0.author).localizedCaseInsensitiveContains(query)) }
     }
     var body: some View {
-        VStack(alignment:.leading,spacing:14) {
-            HStack { Text("Cuaderno de revisión").font(.largeTitle).fontWeight(.semibold); HelpButton(topic:.notebook); Spacer(); HelpButton(topic:.report); Button("Informe PDF…") { workspace.export("pdf") }.disabled(!workspace.hasExport || workspace.busy != nil); Button("Guardar proyecto…",action:workspace.save).disabled(workspace.busy != nil) }
-            Text("Estados y notas manuales, separados de las evidencias. El historial registra cada guardado; los nombres de revisor son declarados.").foregroundStyle(.primary)
-            HStack { TextField("Buscar anotaciones",text:$query).textFieldStyle(.roundedBorder); Toggle("Solo marcadores",isOn:$onlyBookmarks) }
-            if latest.isEmpty { ContentUnavailableView("Sin anotaciones visibles",systemImage:"book.closed",description:Text("Abre un pasaje o una ficha de evidencia y añade tu revisión.")) }
-            else {
-                List(latest) { event in
-                    VStack(alignment:.leading,spacing:9) {
-                        HStack { if event.bookmarked { Image(systemName:"bookmark.fill").accessibilityLabel("Marcador") }; Text(event.context.title).font(.headline); Spacer(); Text(event.status.rawValue).font(.callout) }
-                        Text(event.note.isEmpty ? "Sin comentario escrito" : event.note).textSelection(.enabled)
-                        Text(event.author + " · " + event.recordedAt.formatted(date:.abbreviated,time:.shortened)).font(.caption).foregroundStyle(.primary)
-                        if event.context.isAvailable(in:workspace.project.documents) {
-                            Button("Abrir comparación") { workspace.openReviewedPair(event.context) }.disabled(workspace.busy != nil)
-                        } else { Text("El documento o la referencia de esta revisión ya no coincide con el proyecto actual. Se conserva la anotación histórica.").font(.caption).foregroundStyle(.primary) }
-                        DisclosureGroup("Historial de esta anotación") {
-                            ForEach((workspace.project.reviewEvents ?? []).filter { $0.context.key == event.context.key }) { revision in
-                                VStack(alignment:.leading,spacing:4) {
-                                    Text(revision.status.rawValue + " · " + revision.author).fontWeight(.medium)
-                                    Text(revision.recordedAt.formatted(date:.abbreviated,time:.standard)).font(.caption)
-                                    Text(revision.note.isEmpty ? "Sin comentario escrito" : revision.note).textSelection(.enabled)
-                                }.padding(.vertical,6)
-                            }
-                        }
-                    }.padding(.vertical,9)
-                }
+        VStack(alignment: .leading, spacing: 14) {
+            ReviewPageHeader(title: "Cuaderno de revisión", subtitle: "Notas y decisiones manuales, separadas de las evidencias", topic: .notebook) {
+                Button("Guardar proyecto…", action: workspace.save).disabled(workspace.busy != nil)
             }
-            Text("\(latest.count) anotaciones visibles · \(workspace.project.reviewEvents?.count ?? 0) registros históricos. El proyecto conserva texto y metadatos sensibles.").font(.caption).foregroundStyle(.primary)
-        }.padding(24).onAppear { workspace.commitReviewDraft() }
+            HStack {
+                TextField("Buscar anotaciones", text: $query).textFieldStyle(.roundedBorder)
+                Toggle("Solo marcadores", isOn: $onlyBookmarks)
+            }
+            if latest.isEmpty {
+                ContentUnavailableView("Sin anotaciones visibles", systemImage: "book.closed", description: Text("Abre un pasaje o una ficha de evidencia y añade tu revisión."))
+            } else {
+                HSplitView {
+                    List(latest, selection: $selection) { event in
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack(alignment: .top) {
+                                if event.bookmarked { Image(systemName: "bookmark.fill").foregroundStyle(.tint).accessibilityLabel("Marcador") }
+                                Text(event.context.title).fontWeight(.medium).lineLimit(3)
+                            }
+                            Text(event.status.rawValue).font(.caption).foregroundStyle(.secondary)
+                            Text(event.author).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        }.padding(.vertical, 6).tag(event.id)
+                    }.listStyle(.inset).frame(minWidth: 180, idealWidth: 250, maxWidth: 300)
+                    if let event = latest.first(where: { $0.id == selection }) ?? latest.first {
+                        NotebookEntryDetail(workspace: workspace, event: event).id(event.id).frame(minWidth: 330)
+                    }
+                }.reviewPanel()
+            }
+            ReviewNotice(text: "\(latest.count) anotaciones visibles · \(workspace.project.reviewEvents?.count ?? 0) registros históricos. Los nombres de revisor son declarados.")
+        }.padding(20).onAppear { workspace.commitReviewDraft() }
+    }
+}
+private struct NotebookEntryDetail: View {
+    let workspace: Workspace
+    let event: ReviewEvent
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(event.context.title).font(.title2).fontWeight(.semibold).textSelection(.enabled)
+                HStack { Text(event.status.rawValue).fontWeight(.medium); Spacer(); if event.bookmarked { Label("Marcador", systemImage: "bookmark.fill") } }
+                Text(event.note.isEmpty ? "Sin comentario escrito" : event.note).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+                Text(event.author + " · " + event.recordedAt.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+                if event.context.isAvailable(in: workspace.project.documents) {
+                    Button("Abrir comparación") { workspace.openReviewedPair(event.context) }.disabled(workspace.busy != nil)
+                } else { ReviewNotice(text: "El documento o la referencia ya no coincide con el proyecto. Se conserva esta anotación histórica.") }
+                Divider()
+                DisclosureGroup("Historial de esta anotación") {
+                    ForEach((workspace.project.reviewEvents ?? []).filter { $0.context.key == event.context.key }) { revision in
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(revision.status.rawValue + " · " + revision.author).fontWeight(.medium)
+                            Text(revision.recordedAt.formatted(date: .abbreviated, time: .standard)).font(.caption).foregroundStyle(.secondary)
+                            Text(revision.note.isEmpty ? "Sin comentario escrito" : revision.note).textSelection(.enabled)
+                        }.padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+            }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }

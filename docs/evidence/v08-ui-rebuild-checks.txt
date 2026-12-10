@@ -1,0 +1,68 @@
+Functional source 95b62b54638d584cdedb236173d56e80df214a26; native synthetic QA; 2026-12-10.
+ROW Comparación 0
+PLACE 0 0
+PRESS Coincidencias 0
+CAPTURE 1211 0 {
+CAPTURE 1211 0 {
+PRESS Siguiente -25200
+CAPTURE 1211 0 {
+PLACE 0 -25200
+CAPTURE 1211 0 {
+PASS_BOUND ASTAROTH (52.49886131286621, 113.0, 118.00113677978516, 24.0) (30.0, 40.0, 940.0, 692.0)
+PASS_BOUND Proyecto (47.0, 164.579833984375, 77.0, 16.0) (30.0, 40.0, 940.0, 692.0)
+PASS_BOUND Matriz (48.0, 309.0, 60.0, 16.079833984375) (30.0, 40.0, 940.0, 692.0)
+PASS_BOUND Exportar informe (834.0, 702.0, 116.0, 20.0) (30.0, 40.0, 940.0, 692.0)
+PASS_BOUND Comparación de documentos (256.0, 108.0, 307.0, 27.0) (30.0, 40.0, 940.0, 692.0)
+ROW Cuaderno 0
+CAPTURE 1211 0 {
+PLACE 0 0
+CAPTURE 1211 0 {
+ROW Proyecto 0
+CAPTURE 1211 0 {
+PLACE 0 0
+CAPTURE 1211 0 {
+ROW Documentos 0
+CAPTURE 1211 0 {
+PLACE 0 0
+CAPTURE 1211 0 {
+ROW Evidencias 0
+CAPTURE 1211 0 {
+ROW Matriz 0
+PLACE 0 0
+CAPTURE 1211 0 {
+PASS_BOUND ASTAROTH (52.49886131286621, 113.0, 118.00113677978516, 24.0) (30.0, 40.0, 940.0, 692.0)
+PASS_BOUND Proyecto (47.0, 164.579833984375, 77.0, 16.0) (30.0, 40.0, 940.0, 692.0)
+PASS_BOUND Matriz (48.0, 309.0, 62.0, 16.079833984375) (30.0, 40.0, 940.0, 692.0)
+PASS_BOUND Exportar informe (834.0, 702.0, 116.0, 20.0) (30.0, 40.0, 940.0, 692.0)
+PASS_BOUND Matriz del corpus (256.0, 112.0, 180.0, 27.0) (30.0, 40.0, 940.0, 692.0)
+ROW Comparación 0
+PLACE 0 0
+PRESS ¿Qué puedo revisar en un PDF? 0
+CAPTURE 1213 0 {
+PRESS Cerrar ayuda 0
+QA normal termination true
+QA terminated true
+ROW Comparación 0
+PLACE 0 0
+CAPTURE 1238 0 {
+PLACE 0 0
+CAPTURE 1238 0 {
+QA normal termination true
+QA terminated true
+ROW Comparación 0
+PRESS Coincidencias 0
+PLACE 0 0
+CAPTURE 1247 0 {
+QA normal termination true
+QA terminated true
+ROW Comparación 0
+PRESS Coincidencias 0
+PLACE 0 0
+CAPTURE 1257 0 {
+QA normal termination true
+QA terminated true
+ROW Proyecto 0
+PLACE 0 0
+CAPTURE 1267 0 {
+FINAL_CAPTURE_COMPLETE
+Help recaptured separately: visible own popover1273,376x329; helper selects onscreen popover instead of invisible SwiftUI auxiliary window.

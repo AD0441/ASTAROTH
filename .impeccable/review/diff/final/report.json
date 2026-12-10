@@ -1,0 +1,542 @@
+{
+  "tool": "comp-diff",
+  "version": 1,
+  "createdAt": "2026-12-10T14:22:26.736Z",
+  "label": "hero-repro",
+  "comp": ".impeccable/mocks/v08/approved.png",
+  "build": ".impeccable/review/hero-repro.png",
+  "spec": ".impeccable/build/spec.json",
+  "compSize": "1586x992",
+  "buildSize": "2760x1720",
+  "align": "top",
+  "overall": 0.5957,
+  "verdict": "contradicted",
+  "scores": {
+    "overall": 0.5957,
+    "structure": 0.4936,
+    "color": 0.7655,
+    "colorIntersection": 0.593,
+    "paletteMatch": 0.8584,
+    "detail": 0.4021,
+    "detailRaw": 0.449,
+    "detailAdded": 0.0938,
+    "bands": 0.8737
+  },
+  "palette": {
+    "comp": [
+      {
+        "hex": "#f4f6f7",
+        "coverage": 0.9227
+      },
+      {
+        "hex": "#cbd0dc",
+        "coverage": 0.0327
+      },
+      {
+        "hex": "#0f0f11",
+        "coverage": 0.016
+      },
+      {
+        "hex": "#f8f4c5",
+        "coverage": 0.0121
+      },
+      {
+        "hex": "#0b4964",
+        "coverage": 0.0084
+      },
+      {
+        "hex": "#515155",
+        "coverage": 0.008
+      }
+    ],
+    "build": [
+      {
+        "hex": "#f1f1ee",
+        "coverage": 0.9636
+      },
+      {
+        "hex": "#afafaf",
+        "coverage": 0.014
+      },
+      {
+        "hex": "#282828",
+        "coverage": 0.0079
+      },
+      {
+        "hex": "#7a7a7a",
+        "coverage": 0.0059
+      },
+      {
+        "hex": "#484848",
+        "coverage": 0.0058
+      },
+      {
+        "hex": "#284858",
+        "coverage": 0.0028
+      }
+    ]
+  },
+  "regions": [
+    {
+      "id": "window-chrome",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.11,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.5387,
+        "structure": 0.9128,
+        "color": 0.7659,
+        "colorIntersection": 0.5607,
+        "paletteMatch": 0.8763,
+        "detail": 0.1111,
+        "detailRaw": 0.1788,
+        "detailAdded": 0.1354,
+        "bands": 0
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 1586,
+          "h": 100
+        },
+        "build": {
+          "x": 23,
+          "y": 80,
+          "w": 1545,
+          "h": 24
+        }
+      }
+    },
+    {
+      "id": "sidebar",
+      "x": 0,
+      "y": 0.11,
+      "w": 0.145,
+      "h": 0.81,
+      "kind": "control",
+      "score": {
+        "overall": 0.5841,
+        "structure": 0.8595,
+        "color": 0.3597,
+        "colorIntersection": 0.0131,
+        "paletteMatch": 0.5464,
+        "detail": 0.357,
+        "detailRaw": 0.3726,
+        "detailAdded": 0.0313,
+        "bands": 0.82
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 31,
+          "y": 35,
+          "w": 168,
+          "h": 303
+        },
+        "build": {
+          "x": 12,
+          "y": 37,
+          "w": 212,
+          "h": 244
+        }
+      }
+    },
+    {
+      "id": "heading",
+      "x": 0.16,
+      "y": 0.13,
+      "w": 0.4,
+      "h": 0.045,
+      "kind": "text",
+      "score": {
+        "overall": 0.587,
+        "structure": 0.677,
+        "color": 0.501,
+        "colorIntersection": 0.0591,
+        "paletteMatch": 0.739,
+        "detail": 0.3819,
+        "detailRaw": 0.4028,
+        "detailAdded": 0.0417,
+        "bands": 0.66
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": {
+          "x": 6,
+          "y": 8,
+          "w": 459,
+          "h": 32
+        },
+        "build": {
+          "x": 7,
+          "y": 16,
+          "w": 380,
+          "h": 25
+        }
+      }
+    },
+    {
+      "id": "subtitle",
+      "x": 0.16,
+      "y": 0.18,
+      "w": 0.43,
+      "h": 0.03,
+      "kind": "text",
+      "score": {
+        "overall": 0.627,
+        "structure": 0.848,
+        "color": 0.5577,
+        "colorIntersection": 0.1685,
+        "paletteMatch": 0.7673,
+        "detail": 0.1901,
+        "detailRaw": 0.3047,
+        "detailAdded": 0.2292,
+        "bands": 0.35
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": {
+          "x": 6,
+          "y": 0,
+          "w": 382,
+          "h": 21
+        },
+        "build": {
+          "x": 7,
+          "y": 3,
+          "w": 254,
+          "h": 13
+        }
+      }
+    },
+    {
+      "id": "files",
+      "x": 0.16,
+      "y": 0.22,
+      "w": 0.82,
+      "h": 0.08,
+      "kind": "control",
+      "score": {
+        "overall": 0.6815,
+        "structure": 0.8533,
+        "color": 0.8012,
+        "colorIntersection": 0.6103,
+        "paletteMatch": 0.904,
+        "detail": 0.0853,
+        "detailRaw": 0.1999,
+        "detailAdded": 0.2292,
+        "bands": 0.3
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": {
+          "x": 34,
+          "y": 15,
+          "w": 1242,
+          "h": 43
+        },
+        "build": {
+          "x": 7,
+          "y": 3,
+          "w": 859,
+          "h": 75
+        }
+      }
+    },
+    {
+      "id": "reference",
+      "x": 0.16,
+      "y": 0.31,
+      "w": 0.53,
+      "h": 0.035,
+      "kind": "control",
+      "score": {
+        "overall": 0.6632,
+        "structure": 0.8592,
+        "color": 0.7903,
+        "colorIntersection": 0.7576,
+        "paletteMatch": 0.8079,
+        "detail": 0,
+        "detailRaw": 0.0376,
+        "detailAdded": 0.1875,
+        "bands": 0.35
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 12,
+          "y": 0,
+          "w": 504,
+          "h": 23
+        },
+        "build": {
+          "x": 166,
+          "y": 26,
+          "w": 477,
+          "h": 8
+        }
+      }
+    },
+    {
+      "id": "word-coverage",
+      "x": 0.16,
+      "y": 0.35,
+      "w": 0.35,
+      "h": 0.12,
+      "kind": "control",
+      "score": {
+        "overall": 0.4516,
+        "structure": 0.3421,
+        "color": 0.7819,
+        "colorIntersection": 0.6736,
+        "paletteMatch": 0.8403,
+        "detail": 0.1198,
+        "detailRaw": 0.3021,
+        "detailAdded": 0.3646,
+        "bands": 0.803
+      },
+      "verdict": "contradicted",
+      "inkBox": {
+        "comp": {
+          "x": 34,
+          "y": 22,
+          "w": 521,
+          "h": 83
+        },
+        "build": {
+          "x": 8,
+          "y": 0,
+          "w": 545,
+          "h": 118
+        }
+      }
+    },
+    {
+      "id": "group-metric",
+      "x": 0.51,
+      "y": 0.35,
+      "w": 0.18,
+      "h": 0.12,
+      "kind": "control",
+      "score": {
+        "overall": 0.5644,
+        "structure": 0.5734,
+        "color": 0.8265,
+        "colorIntersection": 0.701,
+        "paletteMatch": 0.8941,
+        "detail": 0.0856,
+        "detailRaw": 0.1273,
+        "detailAdded": 0.0833,
+        "bands": 0.4667
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 36,
+          "y": 22,
+          "w": 236,
+          "h": 72
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 119,
+          "h": 65
+        }
+      }
+    },
+    {
+      "id": "analysis-tabs",
+      "x": 0.16,
+      "y": 0.49,
+      "w": 0.535,
+      "h": 0.045,
+      "kind": "control",
+      "score": {
+        "overall": 0.5671,
+        "structure": 0.8556,
+        "color": 0.5202,
+        "colorIntersection": 0.0882,
+        "paletteMatch": 0.7528,
+        "detail": 0,
+        "detailRaw": 0.1073,
+        "detailAdded": 0.2292,
+        "bands": 0.4667
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 4,
+          "w": 646,
+          "h": 35
+        },
+        "build": {
+          "x": 7,
+          "y": 0,
+          "w": 841,
+          "h": 38
+        }
+      }
+    },
+    {
+      "id": "passage-table",
+      "x": 0.16,
+      "y": 0.545,
+      "w": 0.535,
+      "h": 0.185,
+      "kind": "control",
+      "score": {
+        "overall": 0.5176,
+        "structure": 0.52,
+        "color": 0.7053,
+        "colorIntersection": 0.5192,
+        "paletteMatch": 0.8055,
+        "detail": 0.1836,
+        "detailRaw": 0.3242,
+        "detailAdded": 0.2813,
+        "bands": 0.8356
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": {
+          "x": 32,
+          "y": 17,
+          "w": 771,
+          "h": 149
+        },
+        "build": {
+          "x": 23,
+          "y": 6,
+          "w": 825,
+          "h": 177
+        }
+      }
+    },
+    {
+      "id": "selected-passage",
+      "x": 0.16,
+      "y": 0.74,
+      "w": 0.535,
+      "h": 0.16,
+      "kind": "control",
+      "score": {
+        "overall": 0.584,
+        "structure": 0.5143,
+        "color": 0.8277,
+        "colorIntersection": 0.7694,
+        "paletteMatch": 0.8591,
+        "detail": 0.3147,
+        "detailRaw": 0.4188,
+        "detailAdded": 0.2083,
+        "bands": 0.5972
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": {
+          "x": 27,
+          "y": 11,
+          "w": 802,
+          "h": 129
+        },
+        "build": {
+          "x": 22,
+          "y": 23,
+          "w": 826,
+          "h": 136
+        }
+      }
+    },
+    {
+      "id": "source-preview",
+      "x": 0.7,
+      "y": 0.35,
+      "w": 0.285,
+      "h": 0.55,
+      "kind": "control",
+      "score": {
+        "overall": 0.6103,
+        "structure": 0.6127,
+        "color": 0.9165,
+        "colorIntersection": 0.8687,
+        "paletteMatch": 0.9423,
+        "detail": 0.0691,
+        "detailRaw": 0.0899,
+        "detailAdded": 0.0417,
+        "bands": 0.2375
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 26,
+          "y": 17,
+          "w": 410,
+          "h": 508
+        },
+        "build": {
+          "x": 1,
+          "y": 0,
+          "w": 430,
+          "h": 145
+        }
+      }
+    },
+    {
+      "id": "status-export",
+      "x": 0,
+      "y": 0.925,
+      "w": 1,
+      "h": 0.075,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.4662,
+        "structure": 0.8401,
+        "color": 0.6885,
+        "colorIntersection": 0.4765,
+        "paletteMatch": 0.8027,
+        "detail": 0,
+        "detailRaw": 0.0806,
+        "detailAdded": 0.1875,
+        "bands": 0
+      },
+      "verdict": "missing",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 0,
+          "w": 1584,
+          "h": 74
+        },
+        "build": {
+          "x": 262,
+          "y": 0,
+          "w": 718,
+          "h": 61
+        }
+      }
+    }
+  ],
+  "files": {
+    "sideBySide": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/side-by-side.png",
+    "heatmap": "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/heatmap.png",
+    "regionFiles": [
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/window-chrome.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/sidebar.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/heading.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/subtitle.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/files.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/reference.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/word-coverage.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/group-metric.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/analysis-tabs.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/passage-table.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/selected-passage.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/source-preview.png",
+      "/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.impeccable/review/diff/final/regions/status-export.png"
+    ]
+  }
+}

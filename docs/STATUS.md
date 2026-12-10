@@ -1,4 +1,14 @@
-# Estado · 0.7.0 build 8 · 2026-12-05
+# Estado · 0.8.0 build 9 · 2026-12-10
+
+Rediseño de los seis destinos, comparación compacta con inspector de origen, archivos A/B y referencia visibles, inventario buscable y cuaderno con historial. Corregido el desplazamiento vertical de cabecera/barra lateral observado en Matriz. Motor, parsers, esquema e informes conservan el comportamiento de 0.7. [Alcance y límites](RELEASE_0_8.md).
+
+140 pruebas / 21 suites Debug y Release locales y en [CI Swift 6.2.4](https://github.com/AD0441/ASTAROTH/actions/runs/48566653653), incluida construcción y firma del ZIP reextraído. Revisión estática independiente aprobada para `95b62b5`; 17 capturas nativas válidas. La reconstrucción visual material quedó resuelta. El usuario autorizó instalar y terminar; el registro automático de Impeccable conserva su 59,57 % y fase abierta, sin declararlo aprobado. Dictamen final y excepción de procedimiento en [RELEASE_0_8](RELEASE_0_8.md).
+
+App instalada en `/Applications/Astaroth.app`, con respaldo 0.7. Firma estricta válida y ejecutable idéntico al paquete verificado. Firma ad hoc, sin notarización. La publicación y la retención final se registran al cerrar la entrega. Persisten los límites de controles Office, accesibilidad integral y calibración académica; no se certifica plagio.
+
+## Estado histórico 0.7
+
+### 0.7.0 build 8 · 2026-12-05
 
 Entrada PDF con texto seleccionable y comparación PDF/PDF o DOCX/PDF. Visor nativo A/B de páginas originales, resaltado exacto verificado, zoom, navegación y ayuda «?». Las páginas sin texto y las referencias parciales se declaran; PDF sin grupos comparables devuelve N/D. Sin OCR. Se conservan las capacidades Word y Excel de 0.6. [Contrato y límites](RELEASE_0_7.md).
 

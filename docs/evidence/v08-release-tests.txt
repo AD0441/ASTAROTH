@@ -1,0 +1,432 @@
+warning: 'zipfoundation': /Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/.build/checkouts/ZIPFoundation/Package@swift-5.9.swift:23:61: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+21 |     name: "ZIPFoundation",
+22 |     platforms: [
+23 |         .macOS(.v10_13), .iOS(.v12), .tvOS(.v12), .watchOS(.v4), .visionOS(.v1)
+   |                                                             `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+24 |     ],
+25 |     products: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Building for production...
+[Computing dependencies]
+[8 / 30]
+[10 / 32] AstarothCore
+[14 / 34] AstarothCore
+[19 / 37] AstarothAnalysis
+[20 / 38] ZIPFoundation
+[26 / 43] AstarothParsers
+[28 / 44] AstarothParsers
+[33 / 43] AstarothAnalysis
+[40 / 49] AstarothReports
+[43 / 51] AstarothStorage
+[48 / 54] AstarothReports
+[55 / 60] AstarothBench-product
+[59 / 66]
+[62 / 66] AstarothBench-product
+[64 / 67] AstarothBench-product
+[64 / 67] AstarothTests-product
+[67 / 72] AstarothTests-product
+[69 / 72] AstarothTests-product
+/Users/sebastian/Desktop/CODEX/Aplicaciones_mias/ASTAROTH/Sources/AstarothApp/MatrixViews.swift:80:65: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+78 |             }
+79 |             if workspace.project.corpus == nil { Text("Calcula la matriz para obtener frecuencias.").foregroundStyle(.primary) }
+80 |             if workspace.project.corpus != nil && docs.contains { workspace.project.corpus?.indexedDocumentIDs.contains($0.id) != true } { Text("Hay documentos sin índice: sus pares muestran Error. Las frecuencias solo cuentan los archivos indexados correctamente.").font(.caption).foregroundStyle(.primary) }
+   |                                                                 `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+81 |         }
+82 |     }
+[70 / 71] Astaroth-product
+[73 / 75] Astaroth-product
+[74 / 75] Astaroth-product
+[77 / 78] AstarothBench-product
+Build complete! (28,69 s)
+Test Suite 'All tests' started at 2026-12-10 11:21:30.805.
+Test Suite 'All tests' passed at 2026-12-10 11:21:30.807.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite GlobalReviewTests started.
+◇ Suite XLSXParserTests started.
+◇ Suite SpreadsheetRangeTests started.
+◇ Suite SpreadsheetComparisonTests started.
+◇ Suite SpreadsheetReportTests started.
+◇ Suite ControlledHistoryTests started.
+◇ Suite ComparisonTests started.
+◇ Suite ReviewPDFTests started.
+◇ Suite ReviewProjectionTests started.
+◇ Suite ReviewIntegrityTests started.
+◇ Suite ReviewRegressionTests started.
+◇ Suite PDFParserTests started.
+◇ Suite SourceContextTests started.
+◇ Suite ProjectStoreTests started.
+◇ Suite PassageCorpusTests started.
+◇ Suite DOCXParserTests started.
+◇ Suite ReportTests started.
+◇ Suite VisualComparisonTests started.
+◇ Suite CorpusReportTests started.
+◇ Suite ReviewWorkspaceReportTests started.
+◇ Suite TextCoverageTests started.
+◇ Test cancelsBeforePublishingWorkbook() started.
+◇ Test keepsFormulaCacheRawValuesAndSheetLocationsSeparate() started.
+◇ Test largeDimensionDoesNotMaterializeEmptyCells() started.
+◇ Test externalLinkIsRecordedWithoutOpeningIt() started.
+◇ Test refusesInvalidWorkbook(_:) started.
+◇ Test sharedFormulaAndBadSharedStringAreExplicit() started.
+◇ Test valuesRemainTypedAndMissingCachesAreNotEqualToBlank() started.
+◇ Test spreadsheetEscapesAreDecodedOnceAndKeepSharedStringSource(_:_:) started.
+◇ Test rangeRoundTripAndTamperAreVerifiedAgainstOriginals() started.
+◇ Test preservesExplicitEmptyCellsAndRejectsDuplicateProgrammaticModels() started.
+◇ Test presentEmptyTextCachesAreReadableAndMissingCachesAreNot() started.
+◇ Test mismatchedSizesMissingSheetsAndDeadlineFail() started.
+◇ Test unsupportedFormulasRemainUnavailableAndBlankIsNotAZero() started.
+◇ Test fullExcelBoundsDoNotMaterializeWholeSheets() started.
+◇ Test alignsExplicitOffsetsAndKeepsBothSources() started.
+◇ Test selectedSourcesKeepSheetIdentityWhenAddressesRepeat() started.
+◇ Test transformationsPreserveCurrentTextNotBinaryIdentity(_:) started.
+◇ Test exportsExcelMethodsSourcesAndGlobalSummaryWithoutWordPercentages() started.
+◇ Test sharedTemplateIsExplainedWithoutErasingIdentifiers() started.
+◇ Test rasterPreviewIsBoundedAndDoesNotAlterBytes() started.
+◇ Test knownJaccardAndReferenceExclusion() started.
+◇ Test acceptedViewDoesNotImplyNoEditing() started.
+◇ Test retainsCompleteMultipagePassagesHashesAndLatestManualNote() started.
+◇ Test copiedParagraphIsLocatedAfterAnExtraParagraph() started.
+◇ Test unicodeNormalizationIsCanonical() started.
+◇ Test legacyVersionOneExportsReconstructedPassages() started.
+◇ Test duplicateFilenamesRemainDistinguishableInMatrixPDF() started.
+◇ Test invalidRasterProducesFailure() started.
+◇ Test rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test independentDocumentsHaveZeroSharedTrigrams() started.
+◇ Test shiftedFormulasPreserveLogicPatternAndOriginalLocations() started.
+◇ Test exactResourcesAndIdentifiersHaveSources() started.
+◇ Test removingWholeReferenceCannotBecomePerfectMatch() started.
+◇ Test referenceUsesExcelKeysAndDoesNotChangeRawResults() started.
+◇ Test projectReconstructsSpreadsheetAndRejectsAlteredMetrics() started.
+◇ Test deterministicResultsExcludeAcquisitionIdentifiers() started.
+◇ Test segmentLookupPrefersExactParagraphOverNestedInsertion() started.
+◇ Test unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test textDifferencesAreLocatable() started.
+◇ Test refusesPageAndTextBudgetsInsteadOfReturningPartialPDF() started.
+◇ Test unreadableIsNotMisreportedAsAbsent() started.
+◇ Test annotatingRetiredDocumentsStillExportsHistoricalContext() started.
+◇ Test binaryAndTextIdentityAreDifferent() started.
+◇ Test emptyUnionIsUnavailable(_:) started.
+◇ Test failedOrCancelledExportPreservesDestination() started.
+◇ Test identifierOccurrencesAreGroupedByKindAndOriginalValue() started.
+◇ Test dimensionsUseExistingEvidenceWithoutChangingMetrics() started.
+◇ Test excelHonorsTheComparisonDeadline() started.
+◇ Test resourcesUseExactHashWithoutInferringVisualEquivalence() started.
+◇ Test partialAndMixedCorpusAreNeverReportedAsZero() started.
+◇ Test expandedSSTBudgetIsChargedBeforeModelSerialization() started.
+◇ Test differentFormulasAndRenamedSheetsDoNotHideSources() started.
+◇ Test localSignaturesRespectOffsetsAndAnchors(_:_:_:) started.
+◇ Test everyPatternOccurrenceKeepsItsActualFormulaAndCell() started.
+◇ Test customPropertiesRequireTheSameDeclaredName() started.
+◇ Test metadataUnionRetainsMissingAndOriginalValues() started.
+◇ Test imageInventoryAndHyperlinkHaveDimensionSpecificCoverage() started.
+◇ Test cannotAttachHistoryToAnotherEvidence() started.
+◇ Test legacyDOCXRestoresWithItsHistoricalParser() started.
+◇ Test nativeReaderDataRetainsLongPassage() started.
+◇ Test pageBoundaryAndPartial() started.
+◇ Test cappedRepeatedPositionsStillExtendRetainedSeedCompletely() started.
+◇ Test crossFormatRangesAndReference() started.
+◇ Test corpusCancellationIsPropagated() started.
+◇ Test compoundPropertyBoundariesCannotCreateFalseExactMatches() started.
+◇ Test persistenceExportsAndTamper() started.
+◇ Test compactSchemaReconstructsParsedSourceRatherThanPersistingIt() started.
+◇ Test opensSelectedRangeBeyondInitialPreview() started.
+◇ Test rejectsAlteredPassageEvenIfJaccardIsIntact() started.
+◇ Test historyRejectsSecondRootAndFork() started.
+◇ Test corpusErrorIsNotZero() started.
+◇ Test opensActualVersionOneProjectWithoutNewFields() started.
+◇ Test encryptedCorruptAndBudgets() started.
+◇ Test originalPunctuationAndDecomposedUnicodeArePreserved() started.
+◇ Test pageInspectionIndependentOfIndexAndReferenceCSV() started.
+◇ Test normalizationBeforeSplittingMatchesHistoricalMetric() started.
+◇ Test cancellation() started.
+◇ Test refusesOversizedRetainedModelsBeforePublishingCorpus() started.
+◇ Test referenceGroupsMayBeInSeparateParagraphs() started.
+◇ Test failedIndexHasExplicitDenominatorAndUnknownExclusions() started.
+◇ Test pageSourcesAndUnicode() started.
+◇ Test reverseNotesCountInPairAndChangedReferenceIsHistorical() started.
+◇ Test referenceCoverageAndPreciseGramSources() started.
+◇ Test noTextIsUnavailableAndPaginationIsNotDifference() started.
+◇ Test distinguishesMixedPendingAndCalculatedPairs() started.
+◇ Test countsLatestCurrentContextsRatherThanJournalEventsOrReviewedPairs() started.
+◇ Test reverseActivePairKeepsDisplayedDenominatorsCorrect() started.
+◇ Test cancelledSaveKeepsPreviousFile() started.
+◇ Test utf16LocatorAndBudgets() started.
+◇ Test globalDetailsRetainActiveVisualAndPassageEvidence() started.
+◇ Test neutralizesCSVFormulas(_:) started.
+◇ Test exportsExactlyTheDisplayedMetricsAndFindings() started.
+◇ Test rejectsTamperedBytes() started.
+◇ Test roundTripVerifiesBytesAndResults() started.
+◇ Test missingRelatedImageKeepsValidResourcesAndPartialCoverage() started.
+◇ Test rejectsFutureSchema() started.
+◇ Test rejectsTamperedResults() started.
+◇ Test hyperlinkDoesNotReduceEmbeddedImageCoverage() started.
+◇ Test visualResultRoundTripsAndRejectsTampering() started.
+◇ Test corpusMetricsMatchPairEngineWithUnicodeAndReference() started.
+◇ Test findsControlledTransformations(_:) started.
+◇ Test flatAndInvalidAreUnavailableNotZeroSimilarity() started.
+◇ Test sameBytesKeepExactIdentityEvenWithoutVisualDetail() started.
+◇ Test referenceMarkingDoesNotChangeJaccardAndAllMarkedIsNotFullExclusion() started.
+◇ Test completePassageIsIndependentOfTwoHundredFindingLimit() started.
+◇ Test capsInputsAndRetainedMatches() started.
+◇ Test cannotJoinAcrossParagraphsOrNonAdjacentCounterparts() started.
+◇ Test cancelledIndexDoesNotReturnPartialResult() started.
+◇ Test escapesCSV() started.
+◇ Test frequencyCountsDocumentsRatherThanOccurrences() started.
+◇ Test joinsOverlappingGramsWithPunctuationAndReference() started.
+◇ Test verifiesNewPairCorpusAndManualHistory() started.
+◇ Test differentImageDoesNotMatchTheseControls() started.
+◇ Test rejectsUnsafeOrDamaged(_:) started.
+◇ Test detectsMutationDuringAcquisition() started.
+◇ Test opensLegacySchemaOneExample() started.
+◇ Test oversizedNamespaceCannotAmplifyProvenanceMemory() started.
+◇ Test repeatedPositionsAreBoundedAndDeterministic() started.
+◇ Test case passing 1 argument variant → "duplicate" to refusesInvalidWorkbook(_:) started.
+◇ Test case passing 1 argument variant → "invalid-address" to refusesInvalidWorkbook(_:) started.
+◇ Test case passing 1 argument variant → "dtd" to refusesInvalidWorkbook(_:) started.
+◇ Test case passing 1 argument variant → "unsafe" to refusesInvalidWorkbook(_:) started.
+◇ Test case passing 1 argument variant → "surrogate" to refusesInvalidWorkbook(_:) started.
+◇ Test rejectsLimits(_:) started.
+◇ Test exportsEveryPairAndManualEventsWithoutEmbeddingOriginalBytes() started.
+◇ Test case passing 2 arguments name → "escapes", expected → "A_x0042_ de control" to spreadsheetEscapesAreDecodedOnceAndKeepSharedStringSource(_:_:) started.
+◇ Test case passing 2 arguments name → "unicode", expected → "😀 de control" to spreadsheetEscapesAreDecodedOnceAndKeepSharedStringSource(_:_:) started.
+◇ Test case passing 2 arguments name → "uppercase", expected → "_X0041_ de control" to spreadsheetEscapesAreDecodedOnceAndKeepSharedStringSource(_:_:) started.
+◇ Test currentTextAndOriginalHash() started.
+◇ Test optionalMissingAndDamagedHaveDistinctStates() started.
+◇ Test revisionsAndHiddenTextAreSeparate() started.
+◇ Test resolvesMainPartByRelationship() started.
+◇ Test case passing 1 argument name → "control-clean" to transformationsPreserveCurrentTextNotBinaryIdentity(_:) started.
+◇ Test case passing 1 argument name → "control-format" to transformationsPreserveCurrentTextNotBinaryIdentity(_:) started.
+◇ Test case passing 1 argument name → "control-repacked" to transformationsPreserveCurrentTextNotBinaryIdentity(_:) started.
+◇ Test cancellationStopsBeforeParsing() started.
+◇ Test coverageIsExportedWithItsOwnBasesAndDirectedSources() started.
+◇ Test originalRemainsIntact() started.
+◇ Test oldResultsDoNotAcquireInventedWordCoverage() started.
+◇ Test namespacePrefixDoesNotChangeMeaning() started.
+◇ Test case passing 1 argument text → "A0" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test rangeCellsAndOriginalFormulasAppearInExports() started.
+◇ Test customLimitsAreEnforced() started.
+◇ Test case passing 1 argument text → "XFE1" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test templateWordsNeedNotBeSharedWithTheOtherDocument() started.
+◇ Test normalizesLikeTextOneAndIgnoresAnExcelReference() started.
+◇ Test case passing 1 argument text → "A01" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test case passing 1 argument text → "A1:B21" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test case passing 1 argument text → "A1:U2" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test case passing 1 argument text → "C2:A1" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test case passing 1 argument text → "A1:" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test case passing 1 argument text → "A1:B2:C3" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test referenceExcludesPositionsFromBothNumeratorAndDenominator() started.
+◇ Test savedCoverageIsOptionalForOldProjectsAndVerifiedWhenPresent() started.
+◇ Test case passing 1 argument text → "ß1" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test case passing 1 argument text → "$A$1" to rejectsInvalidOrOversizedRanges(_:) started.
+◇ Test countsPositionsOnceAndKeepsEachSideDenominator() started.
+◇ Test case passing 1 argument formula → ""A1"" to unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test case passing 1 argument formula → "Sheet1!A1" to unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test case passing 1 argument formula → "SUM(Table1[Data])" to unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test case passing 1 argument formula → "NamedRange+A1" to unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test case passing 1 argument formula → "A1 B1" to unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test case passing 1 argument formula → "$A$$1" to unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test case passing 1 argument formula → "A01" to unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test cancelledCoverageNeverReturnsAResult() started.
+◇ Test case passing 1 argument formula → "SUM(A1" to unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) started.
+◇ Test refusesExpiredDeadlinesAndTokenBudgets() started.
+◇ Test coverageDoesNotDependOnTheFiveHundredPassageCap() started.
+◇ Test case passing 1 argument name → "empty" to emptyUnionIsUnavailable(_:) started.
+◇ Test case passing 1 argument name → "short" to emptyUnionIsUnavailable(_:) started.
+◇ Test shortParagraphsAndNonCurrentTextStayExplicit() started.
+◇ Test case passing 3 arguments left → "A1+B1", right → "A4+B4", equal → true to localSignaturesRespectOffsetsAndAnchors(_:_:_:) started.
+◇ Test case passing 3 arguments left → "$A$1+B1", right → "$A$1+B4", equal → true to localSignaturesRespectOffsetsAndAnchors(_:_:_:) started.
+◇ Test case passing 3 arguments left → "A$1+$B1", right → "A$1+$B4", equal → true to localSignaturesRespectOffsetsAndAnchors(_:_:_:) started.
+◇ Test case passing 3 arguments left → "A1*B1", right → "A4+B4", equal → false to localSignaturesRespectOffsetsAndAnchors(_:_:_:) started.
+◇ Test case passing 3 arguments left → "LOG10(A1)", right → "LOG10(A4)", equal → true to localSignaturesRespectOffsetsAndAnchors(_:_:_:) started.
+◇ Test case passing 3 arguments left → "1E10+A1", right → "1E10+A4", equal → true to localSignaturesRespectOffsetsAndAnchors(_:_:_:) started.
+CoreGraphics PDF has logged an error. Set environment variable "CG_PDF_VERBOSE" to learn more.
+◇ Test case passing 1 argument value → "=1+1" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "+SUM(A1)" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "-2+3" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "@formula" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "  =1" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "	text" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "text" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument value → "
+text" to neutralizesCSVFormulas(_:) started.
+◇ Test case passing 1 argument variant → "scaled" to findsControlledTransformations(_:) started.
+◇ Test case passing 1 argument variant → "jpeg" to findsControlledTransformations(_:) started.
+◇ Test case passing 1 argument variant → "cropped" to findsControlledTransformations(_:) started.
+◇ Test case passing 1 argument name → "traversal" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "absolute" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "symlink" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "duplicate" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "encrypted" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "xxe" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "xxe-utf16" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "malformed" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "crc" to rejectsUnsafeOrDamaged(_:) started.
+◇ Test case passing 1 argument name → "truncated" to rejectsUnsafeOrDamaged(_:) started.
+✔ Test refusesInvalidWorkbook(_:) with 5 test cases passed after 0.352 seconds.
+✔ Test externalLinkIsRecordedWithoutOpeningIt() passed after 0.352 seconds.
+✔ Test valuesRemainTypedAndMissingCachesAreNotEqualToBlank() passed after 0.352 seconds.
+✔ Test largeDimensionDoesNotMaterializeEmptyCells() passed after 0.352 seconds.
+◇ Test case passing 1 argument name → "deep" to rejectsLimits(_:) started.
+◇ Test case passing 1 argument name → "bomb" to rejectsLimits(_:) started.
+✔ Test keepsFormulaCacheRawValuesAndSheetLocationsSeparate() passed after 0.354 seconds.
+✔ Test sharedFormulaAndBadSharedStringAreExplicit() passed after 0.355 seconds.
+✔ Test spreadsheetEscapesAreDecodedOnceAndKeepSharedStringSource(_:_:) with 3 test cases passed after 0.355 seconds.
+✔ Test preservesExplicitEmptyCellsAndRejectsDuplicateProgrammaticModels() passed after 0.359 seconds.
+✔ Test fullExcelBoundsDoNotMaterializeWholeSheets() passed after 0.359 seconds.
+✔ Test transformationsPreserveCurrentTextNotBinaryIdentity(_:) with 3 test cases passed after 0.359 seconds.
+✔ Test mismatchedSizesMissingSheetsAndDeadlineFail() passed after 0.359 seconds.
+✔ Test alignsExplicitOffsetsAndKeepsBothSources() passed after 0.359 seconds.
+✔ Test unsupportedFormulasRemainUnavailableAndBlankIsNotAZero() passed after 0.359 seconds.
+✔ Test selectedSourcesKeepSheetIdentityWhenAddressesRepeat() passed after 0.364 seconds.
+✔ Test sharedTemplateIsExplainedWithoutErasingIdentifiers() passed after 0.364 seconds.
+✔ Test acceptedViewDoesNotImplyNoEditing() passed after 0.365 seconds.
+✔ Test unicodeNormalizationIsCanonical() passed after 0.366 seconds.
+✔ Test knownJaccardAndReferenceExclusion() passed after 0.366 seconds.
+✔ Test presentEmptyTextCachesAreReadableAndMissingCachesAreNot() passed after 0.366 seconds.
+✔ Test rasterPreviewIsBoundedAndDoesNotAlterBytes() passed after 0.366 seconds.
+✔ Test independentDocumentsHaveZeroSharedTrigrams() passed after 0.366 seconds.
+✔ Test rejectsInvalidOrOversizedRanges(_:) with 10 test cases passed after 0.366 seconds.
+✔ Test copiedParagraphIsLocatedAfterAnExtraParagraph() passed after 0.377 seconds.
+✔ Test exactResourcesAndIdentifiersHaveSources() passed after 0.376 seconds.
+✔ Test removingWholeReferenceCannotBecomePerfectMatch() passed after 0.377 seconds.
+✔ Test shiftedFormulasPreserveLogicPatternAndOriginalLocations() passed after 0.377 seconds.
+✔ Test segmentLookupPrefersExactParagraphOverNestedInsertion() passed after 0.391 seconds.
+✔ Test rangeRoundTripAndTamperAreVerifiedAgainstOriginals() passed after 0.391 seconds.
+✔ Test deterministicResultsExcludeAcquisitionIdentifiers() passed after 0.393 seconds.
+✔ Test textDifferencesAreLocatable() passed after 0.393 seconds.
+✔ Test unsupportedSyntaxDoesNotAcquireAnInventedSignature(_:) with 8 test cases passed after 0.393 seconds.
+✔ Test referenceUsesExcelKeysAndDoesNotChangeRawResults() passed after 0.393 seconds.
+✔ Test binaryAndTextIdentityAreDifferent() passed after 0.393 seconds.
+✔ Test unreadableIsNotMisreportedAsAbsent() passed after 0.393 seconds.
+✔ Test projectReconstructsSpreadsheetAndRejectsAlteredMetrics() passed after 0.393 seconds.
+✔ Test identifierOccurrencesAreGroupedByKindAndOriginalValue() passed after 0.393 seconds.
+✔ Test dimensionsUseExistingEvidenceWithoutChangingMetrics() passed after 0.395 seconds.
+✔ Test excelHonorsTheComparisonDeadline() passed after 0.394 seconds.
+✔ Test resourcesUseExactHashWithoutInferringVisualEquivalence() passed after 0.395 seconds.
+✔ Test emptyUnionIsUnavailable(_:) with 2 test cases passed after 0.423 seconds.
+✔ Test expandedSSTBudgetIsChargedBeforeModelSerialization() passed after 0.423 seconds.
+✔ Test partialAndMixedCorpusAreNeverReportedAsZero() passed after 0.423 seconds.
+✔ Test everyPatternOccurrenceKeepsItsActualFormulaAndCell() passed after 0.423 seconds.
+✔ Test differentFormulasAndRenamedSheetsDoNotHideSources() passed after 0.423 seconds.
+✔ Test metadataUnionRetainsMissingAndOriginalValues() passed after 0.425 seconds.
+✔ Test localSignaturesRespectOffsetsAndAnchors(_:_:_:) with 6 test cases passed after 0.425 seconds.
+✔ Test cannotAttachHistoryToAnotherEvidence() passed after 0.425 seconds.
+✔ Test customPropertiesRequireTheSameDeclaredName() passed after 0.425 seconds.
+✔ Test pageBoundaryAndPartial() passed after 0.425 seconds.
+✔ Test annotatingRetiredDocumentsStillExportsHistoricalContext() passed after 0.425 seconds.
+✔ Test imageInventoryAndHyperlinkHaveDimensionSpecificCoverage() passed after 0.425 seconds.
+✔ Test duplicateFilenamesRemainDistinguishableInMatrixPDF() passed after 0.425 seconds.
+✔ Test cappedRepeatedPositionsStillExtendRetainedSeedCompletely() passed after 0.425 seconds.
+✔ Test crossFormatRangesAndReference() passed after 0.425 seconds.
+✔ Test nativeReaderDataRetainsLongPassage() passed after 0.425 seconds.
+✔ Test legacyDOCXRestoresWithItsHistoricalParser() passed after 0.425 seconds.
+✔ Test compoundPropertyBoundariesCannotCreateFalseExactMatches() passed after 0.425 seconds.
+✔ Test opensSelectedRangeBeyondInitialPreview() passed after 0.425 seconds.
+✔ Test compactSchemaReconstructsParsedSourceRatherThanPersistingIt() passed after 0.425 seconds.
+✔ Test rejectsAlteredPassageEvenIfJaccardIsIntact() passed after 0.425 seconds.
+✔ Test historyRejectsSecondRootAndFork() passed after 0.425 seconds.
+✔ Test exportsExcelMethodsSourcesAndGlobalSummaryWithoutWordPercentages() passed after 0.425 seconds.
+✔ Test originalPunctuationAndDecomposedUnicodeArePreserved() passed after 0.425 seconds.
+✔ Test normalizationBeforeSplittingMatchesHistoricalMetric() passed after 0.425 seconds.
+✔ Test opensActualVersionOneProjectWithoutNewFields() passed after 0.425 seconds.
+✔ Test referenceGroupsMayBeInSeparateParagraphs() passed after 0.425 seconds.
+✔ Test pageInspectionIndependentOfIndexAndReferenceCSV() passed after 0.425 seconds.
+✔ Test encryptedCorruptAndBudgets() passed after 0.425 seconds.
+✔ Test pageSourcesAndUnicode() passed after 0.425 seconds.
+✔ Test reverseNotesCountInPairAndChangedReferenceIsHistorical() passed after 0.425 seconds.
+✔ Test persistenceExportsAndTamper() passed after 0.425 seconds.
+✔ Test referenceCoverageAndPreciseGramSources() passed after 0.425 seconds.
+✔ Test countsLatestCurrentContextsRatherThanJournalEventsOrReviewedPairs() passed after 0.425 seconds.
+✔ Test distinguishesMixedPendingAndCalculatedPairs() passed after 0.425 seconds.
+✔ Test noTextIsUnavailableAndPaginationIsNotDifference() passed after 0.425 seconds.
+✔ Test utf16LocatorAndBudgets() passed after 0.425 seconds.
+✔ Test reverseActivePairKeepsDisplayedDenominatorsCorrect() passed after 0.425 seconds.
+✔ Test rejectsTamperedBytes() passed after 0.425 seconds.
+✔ Test exportsExactlyTheDisplayedMetricsAndFindings() passed after 0.425 seconds.
+✔ Test neutralizesCSVFormulas(_:) with 8 test cases passed after 0.425 seconds.
+✔ Test roundTripVerifiesBytesAndResults() passed after 0.425 seconds.
+✔ Test missingRelatedImageKeepsValidResourcesAndPartialCoverage() passed after 0.425 seconds.
+✔ Test globalDetailsRetainActiveVisualAndPassageEvidence() passed after 0.425 seconds.
+✔ Test rejectsFutureSchema() passed after 0.425 seconds.
+✔ Test rejectsTamperedResults() passed after 0.425 seconds.
+✔ Test hyperlinkDoesNotReduceEmbeddedImageCoverage() passed after 0.425 seconds.
+✔ Test corpusMetricsMatchPairEngineWithUnicodeAndReference() passed after 0.425 seconds.
+✔ Test retainsCompleteMultipagePassagesHashesAndLatestManualNote() passed after 0.426 seconds.
+✔ Test referenceMarkingDoesNotChangeJaccardAndAllMarkedIsNotFullExclusion() passed after 0.425 seconds.
+✔ Test sameBytesKeepExactIdentityEvenWithoutVisualDetail() passed after 0.425 seconds.
+✔ Test findsControlledTransformations(_:) with 3 test cases passed after 0.425 seconds.
+✔ Test flatAndInvalidAreUnavailableNotZeroSimilarity() passed after 0.425 seconds.
+✔ Test refusesPageAndTextBudgetsInsteadOfReturningPartialPDF() passed after 0.426 seconds.
+✔ Test visualResultRoundTripsAndRejectsTampering() passed after 0.425 seconds.
+✔ Test escapesCSV() passed after 0.425 seconds.
+✔ Test cannotJoinAcrossParagraphsOrNonAdjacentCounterparts() passed after 0.425 seconds.
+✔ Test capsInputsAndRetainedMatches() passed after 0.425 seconds.
+✔ Test frequencyCountsDocumentsRatherThanOccurrences() passed after 0.425 seconds.
+✔ Test joinsOverlappingGramsWithPunctuationAndReference() passed after 0.425 seconds.
+✔ Test completePassageIsIndependentOfTwoHundredFindingLimit() passed after 0.425 seconds.
+✔ Test detectsMutationDuringAcquisition() passed after 0.425 seconds.
+✔ Test rejectsUnsafeOrDamaged(_:) with 10 test cases passed after 0.425 seconds.
+✔ Test oversizedNamespaceCannotAmplifyProvenanceMemory() passed after 0.425 seconds.
+✔ Test opensLegacySchemaOneExample() passed after 0.425 seconds.
+✔ Test rejectsLimits(_:) with 2 test cases passed after 0.415 seconds.
+✔ Test repeatedPositionsAreBoundedAndDeterministic() passed after 0.425 seconds.
+✔ Test currentTextAndOriginalHash() passed after 0.413 seconds.
+✔ Test exportsEveryPairAndManualEventsWithoutEmbeddingOriginalBytes() passed after 0.415 seconds.
+✔ Test optionalMissingAndDamagedHaveDistinctStates() passed after 0.412 seconds.
+✔ Test resolvesMainPartByRelationship() passed after 0.410 seconds.
+✔ Test revisionsAndHiddenTextAreSeparate() passed after 0.410 seconds.
+✔ Test differentImageDoesNotMatchTheseControls() passed after 0.426 seconds.
+✔ Test verifiesNewPairCorpusAndManualHistory() passed after 0.426 seconds.
+✔ Test namespacePrefixDoesNotChangeMeaning() passed after 0.401 seconds.
+✔ Test invalidRasterProducesFailure() passed after 0.427 seconds.
+✔ Test originalRemainsIntact() passed after 0.402 seconds.
+✔ Test customLimitsAreEnforced() passed after 0.394 seconds.
+✔ Test templateWordsNeedNotBeSharedWithTheOtherDocument() passed after 0.394 seconds.
+✔ Test normalizesLikeTextOneAndIgnoresAnExcelReference() passed after 0.394 seconds.
+✔ Test referenceExcludesPositionsFromBothNumeratorAndDenominator() passed after 0.385 seconds.
+✔ Test savedCoverageIsOptionalForOldProjectsAndVerifiedWhenPresent() passed after 0.385 seconds.
+✔ Test countsPositionsOnceAndKeepsEachSideDenominator() passed after 0.381 seconds.
+✔ Test refusesExpiredDeadlinesAndTokenBudgets() passed after 0.354 seconds.
+✔ Test oldResultsDoNotAcquireInventedWordCoverage() passed after 0.401 seconds.
+✔ Test shortParagraphsAndNonCurrentTextStayExplicit() passed after 0.314 seconds.
+✔ Suite SpreadsheetRangeTests passed after 0.428 seconds.
+✔ Test cancelsBeforePublishingWorkbook() passed after 0.428 seconds.
+✔ Suite ComparisonTests passed after 0.428 seconds.
+✔ Suite SpreadsheetComparisonTests passed after 0.428 seconds.
+✔ Suite ReviewProjectionTests passed after 0.428 seconds.
+✔ Test failedOrCancelledExportPreservesDestination() passed after 0.427 seconds.
+✔ Test corpusCancellationIsPropagated() passed after 0.427 seconds.
+✔ Suite SourceContextTests passed after 0.428 seconds.
+✔ Suite SpreadsheetReportTests passed after 0.428 seconds.
+✔ Test cancellation() passed after 0.427 seconds.
+✔ Suite GlobalReviewTests passed after 0.428 seconds.
+✔ Test cancelledSaveKeepsPreviousFile() passed after 0.427 seconds.
+✔ Suite ReportTests passed after 0.428 seconds.
+✔ Suite PassageCorpusTests passed after 0.428 seconds.
+✔ Test cancelledIndexDoesNotReturnPartialResult() passed after 0.427 seconds.
+✔ Suite CorpusReportTests passed after 0.428 seconds.
+✔ Test cancellationStopsBeforeParsing() passed after 0.407 seconds.
+✔ Suite ControlledHistoryTests passed after 0.428 seconds.
+✔ Test cancelledCoverageNeverReturnsAResult() passed after 0.355 seconds.
+✔ Suite XLSXParserTests passed after 0.429 seconds.
+✔ Suite PDFParserTests passed after 0.428 seconds.
+✔ Suite ProjectStoreTests passed after 0.428 seconds.
+✔ Suite VisualComparisonTests passed after 0.428 seconds.
+✔ Suite DOCXParserTests passed after 0.429 seconds.
+✔ Test corpusErrorIsNotZero() passed after 0.443 seconds.
+✔ Suite ReviewIntegrityTests passed after 0.444 seconds.
+✔ Test coverageIsExportedWithItsOwnBasesAndDirectedSources() passed after 0.427 seconds.
+✔ Test failedIndexHasExplicitDenominatorAndUnknownExclusions() passed after 0.471 seconds.
+✔ Test coverageDoesNotDependOnTheFiveHundredPassageCap() passed after 0.394 seconds.
+✔ Suite TextCoverageTests passed after 0.479 seconds.
+✔ Test rangeCellsAndOriginalFormulasAppearInExports() passed after 0.446 seconds.
+✔ Suite ReviewWorkspaceReportTests passed after 0.479 seconds.
+✔ Test legacyVersionOneExportsReconstructedPassages() passed after 0.635 seconds.
+✔ Suite ReviewPDFTests passed after 0.636 seconds.
+✔ Test refusesOversizedRetainedModelsBeforePublishingCorpus() passed after 1.761 seconds.
+✔ Suite ReviewRegressionTests passed after 1.762 seconds.
+✔ Test run with 140 tests in 21 suites passed after 1.762 seconds.

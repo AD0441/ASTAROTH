@@ -8,26 +8,41 @@ extension FieldState {
 }
 struct DocumentsView: View {
     @Bindable var workspace: Workspace
+    @State private var query = ""
+    private var documents: [DocumentSnapshot] {
+        workspace.project.documents.filter { query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) || $0.format.localizedCaseInsensitiveContains(query) }
+    }
     var body: some View {
-        if workspace.project.documents.isEmpty {
-            ContentUnavailableView {
-                Label("Aún no hay documentos", systemImage: "doc.on.doc")
-            } description: { Text("Incorpora DOCX, PDF o XLSX para inspeccionar texto, celdas, propiedades y estructura.") }
-            actions: { Button("Incorporar documentos…") { workspace.chooseDocuments(role: .subject) }.disabled(workspace.busy != nil) }
-        } else {
-            HSplitView {
-                List(workspace.project.documents, selection: $workspace.selectedDocument) { document in
-                    VStack(alignment: .leading, spacing: 5) {
-                        Label(document.name, systemImage: document.role == .reference ? "doc.text" : "doc").lineLimit(2)
-                        Text((document.role == .reference ? "Referencia · ":"Documento · ")+document.format).font(.caption).foregroundStyle(.secondary)
-                        Text("\(document.bytes.count.formatted()) bytes · \(document.parsed.issues.isEmpty ? "Inspeccionado" : "Parcial")").font(.caption).foregroundStyle(.secondary)
-                    }.padding(.vertical, 5).tag(document.id)
-                }.frame(minWidth: 220, idealWidth: 245, maxWidth: 300)
-                if let document = workspace.project.documents.first(where: { $0.id == workspace.selectedDocument }) ?? workspace.project.documents.first {
-                    DocumentInspector(document: document).id(document.id).frame(minWidth: 420)
-                }
+        VStack(alignment: .leading, spacing: 14) {
+            ReviewPageHeader(title: "Documentos", subtitle: "Archivos adquiridos, propiedades y fuentes originales", topic: .coverage) {
+                Button("Incorporar…") { workspace.chooseDocuments(role: .subject) }.disabled(workspace.busy != nil || workspace.subjects.count >= CorpusBudget.subjects)
             }
-        }
+            HStack {
+                TextField("Buscar por nombre o formato", text: $query).textFieldStyle(.roundedBorder).frame(maxWidth: 360)
+                Spacer()
+                Text("\(documents.count) archivos").font(.caption).foregroundStyle(.secondary)
+            }
+            if workspace.project.documents.isEmpty {
+                ContentUnavailableView("Aún no hay documentos", systemImage: "doc.on.doc", description: Text("Incorpora DOCX, PDF o XLSX para revisar sus fuentes."))
+            } else if documents.isEmpty {
+                ContentUnavailableView("Sin documentos visibles", systemImage: "magnifyingglass", description: Text("Prueba otro nombre o formato."))
+            } else {
+                HSplitView {
+                    List(documents, selection: $workspace.selectedDocument) { document in
+                        HStack(alignment: .top, spacing: 9) {
+                            DocumentFormatIcon(format: document.format)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(document.name).fontWeight(.medium).lineLimit(2)
+                                Text((document.role == .reference ? "Referencia · " : "") + document.format).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }.padding(.vertical, 7).tag(document.id)
+                    }.listStyle(.inset).frame(minWidth: 180, idealWidth: 220, maxWidth: 275)
+                    if let document = documents.first(where: { $0.id == workspace.selectedDocument }) ?? documents.first {
+                        DocumentInspector(document: document).id(document.id).frame(minWidth: 360)
+                    }
+                }.reviewPanel()
+            }
+        }.padding(20)
     }
 }
 struct DocumentInspector: View {
@@ -37,12 +52,12 @@ struct DocumentInspector: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 8) {
-                HStack { Text(document.name).font(.title2).fontWeight(.semibold).textSelection(.enabled); HelpButton(topic: tab == "Texto" ? .text : tab == "Estructura" ? .structure : tab == "Cobertura" ? .coverage : .metadata) }
+                HStack { DocumentFormatIcon(format: document.format); Text(document.name).font(.title2).fontWeight(.semibold).lineLimit(2).help(document.name).textSelection(.enabled); HelpButton(topic: tab == "Texto" ? .text : tab == "Estructura" ? .structure : tab == "Cobertura" ? .coverage : .metadata) }
                 Text(document.role == .reference ? "Referencia común · copia adquirida" : "Documento sujeto a comparación · copia adquirida").foregroundStyle(.secondary)
                 Text("SHA-256  " + document.sha256).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
                 Text("Adquisición: \(document.acquiredAt.formatted(date: .abbreviated, time: .standard)) · \(document.bytes.count.formatted()) bytes").font(.caption).foregroundStyle(.secondary)
                 if let modified = document.fileModifiedAt { Text("Modificación en sistema de archivos: \(modified.formatted(date: .abbreviated, time: .standard))").font(.caption).foregroundStyle(.secondary) }
-            }.padding(.horizontal, 20).padding(.top, 20)
+            }.padding(.horizontal, 18).padding(.top, 16)
             Picker("Inspección", selection: $tab) {
                 ForEach((document.parsed.pdf != nil ? ["Propiedades","Texto","Cobertura"] : ["Propiedades", document.parsed.workbook == nil ? "Texto":"Celdas", "Estructura", "Cobertura"]), id: \.self) { Text(LocalizedStringKey($0)).tag($0) }
             }.pickerStyle(.segmented).padding(.horizontal, 20)
