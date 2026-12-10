@@ -17,9 +17,10 @@ struct PairSelectors: View {
 }
 struct PassageComparisonView: View {
     @Bindable var workspace: Workspace
-    @State private var hideReference = false
-    @State private var mode = "Coincidencias"
-    @State private var previewSide = "A"
+    @Binding var hideReference: Bool
+    @Binding var mode: String
+    @Binding var previewSide: String
+    var includePreview = true
     private var report: PassageReport? { workspace.passages }
     private var visible: [MatchedPassage] { (report?.passages ?? []).filter { !hideReference || !$0.allGramsInReference } }
     private var selected: MatchedPassage? { visible.first { $0.id == workspace.selectedPassageID } ?? visible.first }
@@ -37,7 +38,7 @@ struct PassageComparisonView: View {
                 } else if mode == "Vista A/B", let selected {
                     PassageDetail(workspace: workspace, passage: selected, visible: visible).id(selected.id).reviewPanel()
                 } else {
-                    PassageBrowser(workspace: workspace, passages: visible, previewSide: $previewSide)
+                    PassageBrowser(workspace: workspace, passages: visible, previewSide: $previewSide, includePreview: includePreview)
                 }
                 DisclosureGroup("\(visible.count) de \(report.passages.count) pasajes · cobertura y límites") {
                     VStack(alignment: .leading, spacing: 10) {
@@ -48,14 +49,14 @@ struct PassageComparisonView: View {
             } else {
                 ContentUnavailableView("Actualiza la comparación", systemImage: "text.magnifyingglass", description: Text("Calcula el par para obtener pasajes completos."))
             }
-        }.padding(16)
+        }
     }
     private var modes: some View {
-        Picker("Lectura de coincidencias", selection: $mode) {
-            Text("Coincidencias (\(visible.count))").tag("Coincidencias")
+        Picker("Lectura", selection: $mode) {
+            Text("Pasajes (\(visible.count))").tag("Coincidencias")
             Text("Vista A/B").tag("Vista A/B")
             Text("Fichas de texto").tag("Fichas")
-        }.pickerStyle(.segmented).labelsHidden().fixedSize()
+        }.pickerStyle(.menu).labelsHidden().frame(width: 160)
     }
     private var referenceFilter: some View {
         Toggle("Ocultar grupos de referencia", isOn: $hideReference).font(.caption)
@@ -73,6 +74,7 @@ struct PassageDetail: View {
     private var index: Int { visible.firstIndex { $0.id == passage.id } ?? 0 }
     var body: some View {
         GeometryReader { geometry in
+            ScrollViewReader { reader in
             ScrollView {
                 VStack(alignment:.leading,spacing:12) {
                     HStack {
@@ -82,6 +84,16 @@ struct PassageDetail: View {
                         Button("Anterior") { if workspace.commitReviewDraft() { workspace.selectedPassageID=visible[index-1].id; workspace.reviewDraft=nil } }.disabled(index == 0)
                         Button("Siguiente") { if workspace.commitReviewDraft() { workspace.selectedPassageID=visible[index+1].id; workspace.reviewDraft=nil } }.disabled(index+1 == visible.count)
                     }
+                    HStack(spacing: 12) {
+                        if let document = workspace.leftDocument {
+                            Button("Abrir origen A") { workspace.sourceSelection = SourceSelection(document: document, location: passage.left.location) }.buttonStyle(.link)
+                        }
+                        if let document = workspace.rightDocument {
+                            Button("Abrir origen B") { workspace.sourceSelection = SourceSelection(document: document, location: passage.right.location) }.buttonStyle(.link)
+                        }
+                        Spacer(minLength: 0)
+                        Button("Anotar en cuaderno") { reader.scrollTo("annotation", anchor: .top) }
+                    }.font(.caption)
                     Text("\(passage.words) palabras consecutivas en ambos documentos. Coincidencia normalizada; puntuación original conservada.").font(.callout).foregroundStyle(.primary)
                     if textPages > 1 {
                         HStack {
@@ -107,8 +119,9 @@ struct PassageDetail: View {
                         }
                     }
                     Divider()
-                    if let context=workspace.makeReviewContext(passage.id,title:"Pasaje de \(passage.words) palabras · " + String(passage.left.text.prefix(100))) { AnnotationEditor(workspace:workspace,context:context) }
+                    if let context=workspace.makeReviewContext(passage.id,title:"Pasaje de \(passage.words) palabras · " + String(passage.left.text.prefix(100))) { AnnotationEditor(workspace:workspace,context:context).id("annotation") }
                 }.padding(14)
+            }
             }
         }
     }
@@ -124,7 +137,6 @@ struct PassageDetail: View {
             Text(attributed(value.runs)).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading)
             if value.text.count > 12000 { Text("Usa Más texto para leer el pasaje completo en páginas de 12 000 caracteres.").font(.caption).foregroundStyle(.primary) }
             Text("Palabras \((value.location.tokenStart ?? 0)+1)…\((value.location.tokenStart ?? 0)+(value.location.tokenCount ?? 0)) · " + value.location.part).font(.caption).foregroundStyle(.primary)
-            if let document { Button("Abrir origen " + side) { workspace.sourceSelection=SourceSelection(document:document,location:value.location) }.buttonStyle(.link) }
         }.frame(maxWidth:.infinity,alignment:.leading)
     }
     private func attributed(_ runs:[PassageTextRun]) -> AttributedString {

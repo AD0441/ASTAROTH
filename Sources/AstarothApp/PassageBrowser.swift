@@ -5,6 +5,7 @@ struct PassageBrowser: View {
     @Bindable var workspace: Workspace
     let passages: [MatchedPassage]
     @Binding var previewSide: String
+    var includePreview = true
     private var selected: MatchedPassage? { passages.first { $0.id == workspace.selectedPassageID } ?? passages.first }
     private var selection: Binding<String?> {
         Binding(get: { selected?.id }, set: { value in
@@ -15,22 +16,18 @@ struct PassageBrowser: View {
     var body: some View {
         GeometryReader { geometry in
             if let selected {
-                if geometry.size.width >= 860 {
-                    HStack(alignment: .top, spacing: 14) {
-                        reading(selected).frame(maxWidth: .infinity)
-                        PassagePreview(workspace: workspace, passage: selected, side: $previewSide)
-                            .frame(width: min(380, geometry.size.width * 0.34)).reviewPanel()
-                    }
+                if !includePreview {
+                    reading(selected)
                 } else {
                     VStack(spacing: 12) {
-                        matches(compact: true).frame(height: 112).reviewPanel()
+                        matches(compact: true).frame(height: 92).reviewPanel()
                         ScrollView {
                             VStack(spacing: 12) {
+                                PassageDetail(workspace: workspace, passage: selected, visible: passages, showPDFPages: false)
+                                    .id(selected.id).frame(minHeight: 500).reviewPanel()
                                 DisclosureGroup("Vista previa del origen") {
                                     PassagePreview(workspace: workspace, passage: selected, side: $previewSide).frame(height: 420)
                                 }.padding(12).reviewPanel()
-                                PassageDetail(workspace: workspace, passage: selected, visible: passages, showPDFPages: false)
-                                    .id(selected.id).frame(minHeight: 500).reviewPanel()
                             }
                         }
                     }
@@ -40,7 +37,7 @@ struct PassageBrowser: View {
     }
     private func reading(_ passage: MatchedPassage) -> some View {
         VStack(spacing: 12) {
-            matches(compact: false).frame(height: 145).reviewPanel()
+            matches(compact: false).frame(height: 112).reviewPanel()
             PassageDetail(workspace: workspace, passage: passage, visible: passages, showPDFPages: false)
                 .id(passage.id).reviewPanel()
         }

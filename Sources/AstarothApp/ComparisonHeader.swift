@@ -17,7 +17,7 @@ struct ComparisonFileHeader: View {
                 fileMenu(side: "B", document: workspace.rightDocument)
             }
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) { reference; Spacer(minLength: 0); coverage }
+                HStack(spacing: 8) { reference; coverage; Spacer(minLength: 0) }
                 VStack(alignment: .leading, spacing: 6) { reference; coverage }
             }
         }

@@ -4,22 +4,41 @@ import AstarothAnalysis
 
 struct ComparisonView: View {
     @Bindable var workspace: Workspace
+    @State private var readingMode = "Coincidencias"
+    @State private var hideReference = false
+    @State private var previewSide = "A"
+    private var visiblePassages: [MatchedPassage] {
+        (workspace.passages?.passages ?? []).filter { !hideReference || !$0.allGramsInReference }
+    }
+    private var selectedPassage: MatchedPassage? {
+        visiblePassages.first { $0.id == workspace.selectedPassageID } ?? visiblePassages.first
+    }
     var body: some View {
         if let comparison = workspace.comparison, let left = workspace.leftDocument, let right = workspace.rightDocument {
             GeometryReader { geometry in
             VStack(alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 8) {
                     ReviewPageHeader(title: "Comparación de documentos", subtitle: comparison.spreadsheet == nil ? "Texto compartido y fuentes verificables" : "Valores, fórmulas y fuentes verificables", topic: .dimension(workspace.comparisonTab)) { EmptyView() }
                     ComparisonFileHeader(workspace: workspace)
+                }.padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 12)
+                if workspace.comparisonTab == .text {
+                    let hasInspector = geometry.size.width >= 960 && geometry.size.height >= 640 && readingMode == "Coincidencias" && selectedPassage != nil
+                    HStack(alignment: .top, spacing: 14) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            ComparisonMetricStrip(workspace: workspace, compact: geometry.size.height < 640)
+                            analysisPicker(left: left, right: right)
+                            PassageComparisonView(workspace: workspace, hideReference: $hideReference, mode: $readingMode, previewSide: $previewSide, includePreview: !hasInspector)
+                                .frame(minHeight: 0, maxHeight: .infinity)
+                        }.frame(minWidth: 0, maxWidth: .infinity)
+                        if hasInspector, let selectedPassage {
+                            PassagePreview(workspace: workspace, passage: selectedPassage, side: $previewSide)
+                                .frame(width: min(360, geometry.size.width * 0.31)).reviewPanel()
+                        }
+                    }.padding(.horizontal, 20).padding(.bottom, 16)
+                } else {
+                VStack(alignment: .leading, spacing: 10) {
                     ComparisonMetricStrip(workspace: workspace, compact: geometry.size.height < 640)
-                    ViewThatFits(in: .horizontal) {
-                        Picker("Análisis", selection: $workspace.comparisonTab) {
-                            ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0 == .text ? "Coincidencias" : $0.title).tag($0) }
-                        }.pickerStyle(.segmented).labelsHidden().fixedSize(horizontal: true, vertical: false)
-                        Picker("Análisis", selection: $workspace.comparisonTab) {
-                            ForEach(ReviewProjection.dimensions(for:left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed:left.parsed)) { Text($0 == .text ? "Coincidencias" : $0.title).tag($0) }
-                        }.pickerStyle(.menu).frame(maxWidth: 300)
-                    }
+                    analysisPicker(left: left, right: right)
                     if workspace.comparisonTab != .text { Text(workspace.comparisonTab.scope).font(.caption).foregroundStyle(.secondary) }
                 }.padding(20)
                 Divider()
@@ -27,7 +46,7 @@ struct ComparisonView: View {
                     switch workspace.comparisonTab {
                     case .spreadsheet: SpreadsheetComparisonView(workspace:workspace)
                     case .overview: ComparisonOverview(workspace: workspace, comparison: comparison)
-                    case .text: PassageComparisonView(workspace: workspace)
+                    case .text: EmptyView()
                     case .structure: StructureComparison(workspace: workspace, left: left, right: right)
                     case .metadata: MetadataComparison(workspace: workspace, left: left, right: right)
                     case .identifiers: IdentifierComparison(workspace: workspace, left: left, right: right)
@@ -35,6 +54,7 @@ struct ComparisonView: View {
                     case .editing: EditingComparison(workspace: workspace, left: left, right: right)
                     }
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             }
             }
         } else {
@@ -42,6 +62,17 @@ struct ComparisonView: View {
                 Label("Prepara una comparación", systemImage: "rectangle.split.2x1")
             } description: { Text("Necesitas dos DOCX/PDF o dos XLSX. La referencia común es opcional.") }
             actions: { Button("Ir a Proyecto") { workspace.section = .project } }
+        }
+    }
+    private func analysisPicker(left: DocumentSnapshot, right: DocumentSnapshot) -> some View {
+        let dimensions = ReviewProjection.dimensions(for: left.parsed.pdf != nil ? left.parsed : right.parsed.pdf != nil ? right.parsed : left.parsed)
+        return ViewThatFits(in: .horizontal) {
+            Picker("Análisis", selection: $workspace.comparisonTab) {
+                ForEach(dimensions) { Text($0 == .text ? "Coincidencias" : $0.title).tag($0) }
+            }.pickerStyle(.segmented).labelsHidden().fixedSize(horizontal: true, vertical: false)
+            Picker("Análisis", selection: $workspace.comparisonTab) {
+                ForEach(dimensions) { Text($0 == .text ? "Coincidencias" : $0.title).tag($0) }
+            }.pickerStyle(.menu).frame(maxWidth: 300)
         }
     }
 }
