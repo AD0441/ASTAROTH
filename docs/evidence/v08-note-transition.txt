@@ -1,0 +1,221 @@
+ROW Cuaderno 0
+AXStaticText |  |  | ASTAROTH | 
+AXStaticText |  |  | Proyecto | 
+AXStaticText |  |  | Documentos | 
+AXStaticText |  |  | Comparación | 
+AXStaticText |  |  | Evidencias | 
+AXStaticText |  |  | Cuaderno | 
+AXStaticText |  |  | Matriz | 
+AXStaticText |  |  | Creado por Sebastián Pastén F. | 
+AXLink |  | Apoyar en Ko-fi |  | 
+AXStaticText |  |  | Cuaderno de revisión | 
+AXButton |  | ¿Para qué sirve el cuaderno? |  | 
+AXButton |  | Guardar proyecto… |  | 
+AXStaticText |  |  | Notas y decisiones manuales, separadas de las evidencias | 
+AXTextField |  |  |  | Buscar anotaciones
+AXCheckBox |  | Solo marcadores |  | 
+AXStaticText |  |  | Pasaje de 14 palabras · Control sintético ASTAROTH 0.7
+El análisis local conserva los datos originales del documento | 
+AXStaticText |  |  | Requiere contraste | 
+AXStaticText |  |  | Revisor sintético | 
+AXStaticText |  |  | Pasaje de 14 palabras · Control sintético ASTAROTH 0.7
+El análisis local conserva los datos originales del documento | 
+AXStaticText |  |  | Requiere contraste | 
+AXStaticText |  |  | Marcador | 
+AXStaticText |  |  | Control sintético 0.8: composición reconstruida y nota conservada. | 
+AXStaticText |  |  | Revisor sintético · 10 dic. 2026, 11:18 a.m. | 
+AXButton |  | Abrir comparación |  | 
+AXDisclosureTriangle |  | Historial de esta anotación |  | 
+AXStaticText |  |  | 1 anotaciones visibles · 2 registros históricos. Los nombres de revisor son declarados. | 
+AXStaticText |  |  | Proyecto reabierto e integridad verificada. | 
+AXStaticText |  |  | Sin guardar | 
+AXButton |  | Exportar informe |  | 
+AXButton |  | Ocultar barra lateral |  | 
+AXButton |  | Incorporar archivos |  | 
+AXButton |  | Comparar |  | 
+AXMenuButton | Compartir |  |  | 
+AXButton |  |  |  | 
+AXButton |  |  |  | 
+AXButton |  |  |  | 
+AXStaticText |  |  | Revisión sintética 0.7 · PDF | 
+AXMenuItem | Acerca de esta Mac |  |  | 
+AXMenuItem | Información del Sistema |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Configuración del Sistema…, 1 actualización |  |  | 
+AXMenuItem | App Store |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Elementos recientes |  |  | 
+AXMenuItem | Aplicaciones |  |  | 
+AXMenuItem | Astaroth.app |  |  | 
+AXMenuItem | Mostrar “Astaroth.app” en el Finder |  |  | 
+AXMenuItem | Bael.app |  |  | 
+AXMenuItem | Mostrar “Bael.app” en el Finder |  |  | 
+AXMenuItem | ChatGPT.app |  |  | 
+AXMenuItem | Mostrar “ChatGPT.app” en el Finder |  |  | 
+AXMenuItem | Configuración del Sistema.app |  |  | 
+AXMenuItem | Mostrar “Configuración del Sistema.app” en el Finder |  |  | 
+AXMenuItem | Consejos.app |  |  | 
+AXMenuItem | Mostrar “Consejos.app” en el Finder |  |  | 
+AXMenuItem | Finder.app |  |  | 
+AXMenuItem | Mostrar “Finder.app” en el Finder |  |  | 
+AXMenuItem | Google Chrome.app |  |  | 
+AXMenuItem | Mostrar “Google Chrome.app” en el Finder |  |  | 
+AXMenuItem | Microsoft Outlook.app |  |  | 
+AXMenuItem | Mostrar “Microsoft Outlook.app” en el Finder |  |  | 
+AXMenuItem | Microsoft Word.app |  |  | 
+AXMenuItem | Mostrar “Microsoft Word.app” en el Finder |  |  | 
+AXMenuItem | Safari.app |  |  | 
+AXMenuItem | Mostrar “Safari.app” en el Finder |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Documentos |  |  | 
+AXMenuItem | Copia de Formulario_Antecedentes_Seguro_Practica_USS_CRISTOBAL CASTRO.docx |  |  | 
+AXMenuItem | Mostrar “Copia de Formulario_Antecedentes_Seguro_Practica_USS_CRISTOBAL CASTRO.docx” en el Finder |  |  | 
+AXMenuItem | Formulario_Antecedentes_Seguro_Practica_USS_CRISTOBAL CASTRO.docx |  |  | 
+AXMenuItem | Mostrar “Formulario_Antecedentes_Seguro_Practica_USS_CRISTOBAL CASTRO.docx” en el Finder |  |  | 
+AXMenuItem | Inasistencias_clasificadas_ago-dic_2026.xlsx |  |  | 
+AXMenuItem | Mostrar “Inasistencias_clasificadas_ago-dic_2026.xlsx” en el Finder |  |  | 
+AXMenuItem | Programación academica (5).xlsx |  |  | 
+AXMenuItem | Mostrar “Programación academica (5).xlsx” en el Finder |  |  | 
+AXMenuItem | Programación academica (12) (1).xlsx |  |  | 
+AXMenuItem | Mostrar “Programación academica (12) (1).xlsx” en el Finder |  |  | 
+AXMenuItem | Programación academica (12).xlsx |  |  | 
+AXMenuItem | Mostrar “Programación academica (12).xlsx” en el Finder |  |  | 
+AXMenuItem | Revision-06-Excel.astaroth |  |  | 
+AXMenuItem | Mostrar “Revision-06-Excel.astaroth” en el Finder |  |  | 
+AXMenuItem | Revision-07-PDF.astaroth |  |  | 
+AXMenuItem | Mostrar “Revision-07-PDF.astaroth” en el Finder |  |  | 
+AXMenuItem | Revision-07-Word-PDF.astaroth |  |  | 
+AXMenuItem | Mostrar “Revision-07-Word-PDF.astaroth” en el Finder |  |  | 
+AXMenuItem | Validaciones_pendientes_DCEX_09-12-2026.xlsx |  |  | 
+AXMenuItem | Mostrar “Validaciones_pendientes_DCEX_09-12-2026.xlsx” en el Finder |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Servidores |  |  | 
+AXMenuItem | Macintosh HD |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Vaciar menú |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Forzar salida… |  |  | 
+AXMenuItem | Forzar salida de ASTAROTH |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Reposo |  |  | 
+AXMenuItem | Reiniciar… |  |  | 
+AXMenuItem | Reiniciar |  |  | 
+AXMenuItem | Apagar equipo… |  |  | 
+AXMenuItem | Apagar |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Bloquear pantalla  |  |  | 
+AXMenuItem | Cerrar sesión de Sebastián Pastén Fuenzalida… |  |  | 
+AXMenuItem | Cerrar sesión de Sebastián Pastén Fuenzalida |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Acerca de ASTAROTH |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Ajustes… |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Servicios |  |  | 
+AXMenuItem | Activity Monitor |  |  | 
+AXMenuItem | Allocations & Leaks |  |  | 
+AXMenuItem | File Activity |  |  | 
+AXMenuItem | System Trace |  |  | 
+AXMenuItem | Ajustes de los servicios… |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Ocultar ASTAROTH |  |  | 
+AXMenuItem | Ocultar otras apps |  |  | 
+AXMenuItem | Mostrar todo |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Salir de ASTAROTH |  |  | 
+AXMenuItem | Nuevo proyecto |  |  | 
+AXMenuItem | Abrir proyecto… |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Guardar proyecto… |  |  | 
+AXMenuItem | Deshacer |  |  | 
+AXMenuItem | Rehacer |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Cortar |  |  | 
+AXMenuItem | Copiar |  |  | 
+AXMenuItem | Pegar |  |  | 
+AXMenuItem | Eliminar |  |  | 
+AXMenuItem | Seleccionar todo |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Autorrelleno |  |  | 
+AXMenuItem | Contactos… |  |  | 
+AXMenuItem | Contraseñas… |  |  | 
+AXMenuItem | Tarjeta de crédito… |  |  | 
+AXMenuItem | Iniciar dictado |  |  | 
+AXMenuItem | Emojis y símbolos |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Proyecto |  |  | 
+AXMenuItem | Documentos |  |  | 
+AXMenuItem | Comparación |  |  | 
+AXMenuItem | Evidencias |  |  | 
+AXMenuItem | Cuaderno |  |  | 
+AXMenuItem | Matriz |  |  | 
+AXMenuItem | Usar pantalla completa |  |  | 
+AXMenuItem | Incorporar documentos… |  |  | 
+AXMenuItem | Incorporar referencia… |  |  | 
+AXMenuItem | Calcular matriz |  |  | 
+AXMenuItem | Comparar |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Informe PDF… |  |  | 
+AXMenuItem | Exportar JSON… |  |  | 
+AXMenuItem | Exportar CSV… |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Ver Resumen |  |  | 
+AXMenuItem | Ver Texto |  |  | 
+AXMenuItem | Ver Metadatos |  |  | 
+AXMenuItem | Cancelar operación |  |  | 
+AXMenuItem | Minimizar |  |  | 
+AXMenuItem | Minimizar todo |  |  | 
+AXMenuItem | Zoom |  |  | 
+AXMenuItem | Aplicar zoom a todas las ventanas |  |  | 
+AXMenuItem | Rellenar |  |  | 
+AXMenuItem | Centrar |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Trasladar y redimensionar |  |  | 
+AXMenuItem | Mitades |  |  | 
+AXMenuItem | Izquierda |  |  | 
+AXMenuItem | Derecha |  |  | 
+AXMenuItem | Superior |  |  | 
+AXMenuItem | Inferior |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Cuartos |  |  | 
+AXMenuItem | Parte superior izquierda |  |  | 
+AXMenuItem | Parte superior derecha |  |  | 
+AXMenuItem | Parte inferior izquierda |  |  | 
+AXMenuItem | Parte inferior derecha |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Disposición |  |  | 
+AXMenuItem | Izquierda y derecha |  |  | 
+AXMenuItem | Izquierda y cuartos |  |  | 
+AXMenuItem | Derecha e izquierda |  |  | 
+AXMenuItem | Derecha y cuartos |  |  | 
+AXMenuItem | Superior e inferior |  |  | 
+AXMenuItem | Superior y cuartos |  |  | 
+AXMenuItem | Inferior y superior |  |  | 
+AXMenuItem | Inferior y cuartos |  |  | 
+AXMenuItem | Cuartos |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Volver al tamaño anterior |  |  | 
+AXMenuItem | Ventana a pantalla completa |  |  | 
+AXMenuItem | Izquierda de la pantalla |  |  | 
+AXMenuItem | Derecha de la pantalla |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Traer todo al frente |  |  | 
+AXMenuItem | Traer al frente |  |  | 
+AXMenuItem | Eliminar ventana del grupo |  |  | 
+AXMenuItem | Enviar opinión sobre ASTAROTH a Apple |  |  | 
+AXMenuItem |  |  |  | 
+AXMenuItem | Ayuda de ASTAROTH |  |  | 
+CAPTURE 1142 0 {
+    Height = 692;
+    Width = 940;
+    X = "-1472";
+    Y = 40;
+}
+PLACE 0 0
+CAPTURE 1142 0 {
+    Height = 860;
+    Width = 1380;
+    X = 30;
+    Y = 40;
+}

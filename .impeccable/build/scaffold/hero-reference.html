@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scaffold reference: approved.png</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarala:wght@700&display=swap">
+  <link rel="stylesheet" href="layout.css">
+  <style>html,body{margin:0}body{background:#f4f6f7}.region{box-sizing:border-box}.region.text p{white-space:pre-wrap}</style>
+</head>
+<body>
+<!-- Reference only. Every region sits at its measured box inside a comp-aspect frame. Take the boxes (layout.css), keep your own semantic structure. -->
+<main class="comp-frame" style="max-width:1586px">
+  <div class="r-window-chrome region chrome" data-region="window-chrome"><!-- Native macOS title bar and project title. --></div>
+  <div class="r-sidebar region control" data-region="sidebar"><!-- Native source list, geometric seal, six destinations and author.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop sidebar); a control need not have button chrome --></div>
+  <div class="r-heading region text" data-region="heading"><!-- System semibold heading, pinned native macOS typography. --><p style="font-size:var(--r-heading-font);font-family:var(--r-heading-family),sans-serif;font-weight:var(--r-heading-weight);line-height:1.05;margin:0">heading</p></div>
+  <div class="r-subtitle region text" data-region="subtitle"><!-- System callout, secondary semantic foreground. --><p style="font-size:var(--r-subtitle-font);line-height:1.05;margin:0">subtitle</p></div>
+  <div class="r-files region control" data-region="files"><!-- A/B selectors, actual format and byte count; no decorative assets.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop files); a control need not have button chrome --></div>
+  <div class="r-reference region control" data-region="reference"><!-- Separate optional common reference and coverage.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop reference); a control need not have button chrome --></div>
+  <div class="r-word-coverage region control" data-region="word-coverage"><!-- Independent word coverage per subject A and B.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop word-coverage); a control need not have button chrome --></div>
+  <div class="r-group-metric region control" data-region="group-metric"><!-- Jaccard metric, count and adjustment; no plagiarism rating.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop group-metric); a control need not have button chrome --></div>
+  <div class="r-analysis-tabs region control" data-region="analysis-tabs"><!-- Native tabs preserving applicable analysis dimensions.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop analysis-tabs); a control need not have button chrome --></div>
+  <div class="r-passage-table region control" data-region="passage-table"><!-- Selectable native table of actual passages, words and locations.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop passage-table); a control need not have button chrome --></div>
+  <div class="r-selected-passage region control" data-region="selected-passage"><!-- Verified A/B text and source links; annotations remain reachable.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop selected-passage); a control need not have button chrome --></div>
+  <div class="r-source-preview region control" data-region="source-preview"><!-- Interactive native PDF page or extracted Word text, accessible zoom.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop source-preview); a control need not have button chrome --></div>
+  <div class="r-status-export region chrome" data-region="status-export"><!-- Native status with actual operation and export action. --></div>
+</main>
+</body>
+</html>

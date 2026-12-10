@@ -1,4 +1,12 @@
-# Pruebas · 0.3.0 · 2026-12-02
+# Pruebas
+
+## Rediseño 0.8 · 2026-12-10
+
+140 pruebas en 21 suites pasan localmente en Debug y Release para el código funcional `95b62b5`. Registros: [Debug](evidence/v08-debug-tests.txt), [Release](evidence/v08-release-tests.txt) y [CI final Swift 6.2.4](https://github.com/AD0441/ASTAROTH/actions/runs/48566653653), que también construye el paquete y verifica su firma tras reextraerlo; su conclusión está en el registro de evidencia. Las pruebas existentes no cambian: esta entrega modifica presentación y recorridos de revisión, sin alterar los métodos del motor.
+
+Comprobaciones nativas adicionales con datos sintéticos: límites de navegación, título y exportación en ventana mínima; cambio de pasaje y página PDF; conservación de una nota al navegar; seis destinos y Excel con rango guardado. La copia QA comparte las 40 secciones Mach-O respaldadas por archivo con el binario de distribución. Véanse [equivalencia](evidence/v08-qa-code-equivalence.json), [límites de Matriz](evidence/v08-bounds-matrix.txt) y [transición de nota](evidence/v08-note-transition.txt). No equivalen a una suite XCTestUI completa ni a una certificación de accesibilidad. La fidelidad visual y sus pendientes se registran en [RELEASE_0_8](RELEASE_0_8.md).
+
+## Antecedentes de 0.3 · 2026-12-02
 
 **67 pruebas en 11 suites pasan en Debug y Release** con Swift 6.4.2. Ejecutar `./script/test.sh` y `./script/test.sh -c release`. Registros actuales: `docs/evidence/v03-debug-tests.txt` y `v03-release-tests.txt`.
 
